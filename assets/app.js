@@ -89,6 +89,22 @@
       .replace(/"/g, "&quot;");
   }
 
+  function linkifyInline(str) {
+    return escapeHtml(str)
+      .replace(
+        /@the_contrarianism/g,
+        '<a href="https://t.me/the_contrarianism" target="_blank" rel="noopener noreferrer" dir="ltr">@the_contrarianism</a>'
+      )
+      .replace(
+        /@r_aref_f/g,
+        '<a href="https://t.me/r_aref_f" target="_blank" rel="noopener noreferrer" dir="ltr">@r_aref_f</a>'
+      )
+      .replace(
+        /arshid\.tech/g,
+        '<a href="https://arshid.tech/" target="_blank" rel="noopener noreferrer" dir="ltr">arshid.tech</a>'
+      );
+  }
+
   // Convert YYYY-MM-DD to Jalali (Solar Hijri) string for Persian mode
   function formatDisplayDate(dateStr, isPersian) {
     if (!dateStr) return "";
@@ -148,8 +164,8 @@
   }
 
   async function fetchAllBlogPosts() {
-    const cacheKey = "pg_blog_posts_cache_v2";
-    const cacheTimeKey = "pg_blog_posts_cache_time_v2";
+    const cacheKey = "pg_blog_posts_cache_v3";
+    const cacheTimeKey = "pg_blog_posts_cache_time_v3";
     const now = Date.now();
 
     try {
@@ -160,7 +176,6 @@
       }
     } catch (e) {}
 
-    // 1. Try pre-generated static blog/index.json first (instant & zero API limits)
     const staticIndex = await fetchJsonSafe("blog/index.json");
     if (Array.isArray(staticIndex) && staticIndex.length > 0) {
       const posts = staticIndex
@@ -173,7 +188,6 @@
       return posts;
     }
 
-    // 2. Fallback to GitHub API discovery for newly pushed posts
     let fileList = [];
     try {
       const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/blog?ref=${GITHUB_BRANCH}`;
@@ -191,7 +205,7 @@
     } catch (e) {}
 
     if (fileList.length === 0) {
-      fileList = [{ slug: "welcome", path: "blog/welcome.json", downloadUrl: null }];
+      fileList = [{ slug: "university-years", path: "blog/university-years.json", downloadUrl: null }];
     }
 
     const posts = await Promise.all(
@@ -311,7 +325,7 @@
         homeBio.innerHTML = profile.home_paragraphs
           .map(
             (p) =>
-              `<p><span class="en">${escapeHtml(p.en)}</span><span class="fa">${escapeHtml(p.fa)}</span></p>`
+              `<p><span class="en">${linkifyInline(p.en)}</span><span class="fa">${linkifyInline(p.fa)}</span></p>`
           )
           .join("");
       }
@@ -478,12 +492,15 @@
           contactIntro.innerHTML = `<span class="en">${escapeHtml(profile.contact_intro_en)}</span><span class="fa">${escapeHtml(profile.contact_intro_fa)}</span>`;
         }
         const c = profile.contact;
+        const channelLi = c.telegram_channel_url
+          ? `<li><span class="en"><strong>Telegram Channel:</strong> <a href="${escapeHtml(c.telegram_channel_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.telegram_channel_label)}</a></span><span class="fa"><strong>کانال تلگرام:</strong> <a href="${escapeHtml(c.telegram_channel_url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${escapeHtml(c.telegram_channel_label)}</a></span></li>`
+          : "";
         contactList.innerHTML = `
           <li><span class="en"><strong>Email:</strong> <a href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a></span><span class="fa"><strong>ایمیل:</strong> <a href="mailto:${escapeHtml(c.email)}" dir="ltr">${escapeHtml(c.email)}</a></span></li>
+          <li><span class="en"><strong>Telegram (Direct):</strong> <a href="${escapeHtml(c.telegram_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.telegram_label)}</a></span><span class="fa"><strong>تلگرام (ارتباط مستقیم):</strong> <a href="${escapeHtml(c.telegram_url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${escapeHtml(c.telegram_label)}</a></span></li>
+          ${channelLi}
           <li><span class="en"><strong>GitHub:</strong> <a href="${escapeHtml(c.github_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.github_label)}</a></span><span class="fa"><strong>گیت‌هاب:</strong> <a href="${escapeHtml(c.github_url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${escapeHtml(c.github_label)}</a></span></li>
           <li><span class="en"><strong>LinkedIn:</strong> <a href="${escapeHtml(c.linkedin_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.linkedin_label)}</a></span><span class="fa"><strong>لینکدین:</strong> <a href="${escapeHtml(c.linkedin_url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${escapeHtml(c.linkedin_label)}</a></span></li>
-          <li><span class="en"><strong>Telegram:</strong> <a href="${escapeHtml(c.telegram_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.telegram_label)}</a></span><span class="fa"><strong>تلگرام:</strong> <a href="${escapeHtml(c.telegram_url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${escapeHtml(c.telegram_label)}</a></span></li>
-          <li><span class="en"><strong>Instagram / X:</strong> ${escapeHtml(c.social_handle)}</span><span class="fa"><strong>اینستاگرام و ایکس:</strong> <span dir="ltr">${escapeHtml(c.social_handle)}</span></span></li>
           <li><span class="en"><strong>Phone:</strong> ${escapeHtml(c.phone_en)}</span><span class="fa"><strong>تلفن:</strong> <span dir="ltr">${escapeHtml(c.phone_fa)}</span></span></li>
           <li><span class="en"><strong>Location:</strong> ${escapeHtml(profile.location_full_en)}</span><span class="fa"><strong>موقعیت:</strong> ${escapeHtml(profile.location_full_fa)}</span></li>
         `;
