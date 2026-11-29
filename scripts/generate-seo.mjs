@@ -85,9 +85,10 @@ function makeExcerpt(post, isFa) {
 function buildPostHtml(post) {
   const titleEn = post.title_en || post.title_fa || post.slug;
   const titleFa = post.title_fa || titleEn;
+  const descFa = makeExcerpt(post, true);
   const descEn = makeExcerpt(post, false);
   const canonical = `${SITE_URL}/posts/${encodeURIComponent(post.slug)}.html`;
-  const keywords = post.keywords || "Aref Asadi, HealthTech, Pharmacy, AI";
+  const keywords = post.keywords || "Aref Asadi, عارف اسدی, HealthTech, Pharmacy, AI";
   const coverUrl = post.cover_image
     ? post.cover_image.startsWith("http")
       ? post.cover_image
@@ -97,12 +98,12 @@ function buildPostHtml(post) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: titleEn,
-    alternativeHeadline: titleFa,
-    description: descEn,
+    headline: titleFa,
+    alternativeHeadline: titleEn,
+    description: descFa || descEn,
     datePublished: post.date || undefined,
-    inLanguage: ["en", "fa"],
-    author: { "@type": "Person", name: "Aref Asadi", url: `${SITE_URL}/` },
+    inLanguage: ["fa", "en"],
+    author: { "@type": "Person", name: "Aref Asadi", alternateName: "عارف اسدی", url: `${SITE_URL}/` },
     publisher: { "@type": "Person", name: "Aref Asadi" },
     mainEntityOfPage: canonical,
     ...(coverUrl ? { image: coverUrl } : {}),
@@ -113,22 +114,22 @@ function buildPostHtml(post) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(titleEn)} — Aref Asadi</title>
-  <meta name="description" content="${escapeHtml(descEn)}">
+  <title>${escapeHtml(titleFa)} — Aref Asadi</title>
+  <meta name="description" content="${escapeHtml(descFa || descEn)}">
   <meta name="keywords" content="${escapeHtml(keywords)}">
   <meta name="author" content="Aref Asadi">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Aref Asadi">
-  <meta property="og:title" content="${escapeHtml(titleEn)} — Aref Asadi">
-  <meta property="og:description" content="${escapeHtml(descEn)}">
+  <meta property="og:title" content="${escapeHtml(titleFa)} — Aref Asadi">
+  <meta property="og:description" content="${escapeHtml(descFa || descEn)}">
   <meta property="og:url" content="${canonical}">
   ${post.date ? `<meta property="article:published_time" content="${escapeHtml(post.date)}">` : ""}
   ${coverUrl ? `<meta property="og:image" content="${escapeHtml(coverUrl)}">` : ""}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtml(titleEn)} — Aref Asadi">
-  <meta name="twitter:description" content="${escapeHtml(descEn)}">
+  <meta name="twitter:title" content="${escapeHtml(titleFa)} — Aref Asadi">
+  <meta name="twitter:description" content="${escapeHtml(descFa || descEn)}">
   <script type="application/ld+json">
   ${JSON.stringify(jsonLd, null, 2)}
   </script>
@@ -141,9 +142,8 @@ function buildPostHtml(post) {
   <div class="shell">
     <div class="sticky-top">
       <div class="topline">
-        <span class="topline-label"><span class="en">Aref Asadi · Notebook</span><span class="fa">عارف اسدی · دفتر یادداشت</span></span>
+        <span class="topline-label"><span class="en">A small corner of the web</span><span class="fa">گوشه‌ای کوچک از وب</span></span>
         <div class="controls">
-          <a class="pdf-btn" href="../resume-pdf.html" target="_blank" rel="noopener"><span class="en">PDF CV</span><span class="fa">رزومه PDF</span></a>
           <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark</span><span class="fa">تاریک</span></button>
           <button id="language-toggle" type="button" lang="fa" aria-label="Switch language">فارسی</button>
         </div>
@@ -151,12 +151,14 @@ function buildPostHtml(post) {
 
       <header class="top-nav-wrap">
         <div class="brand-row">
-          <a class="site-brand" href="../blog.html"><span class="en">Aref's Notebook</span><span class="fa">دفتر یادداشت‌های عارف</span></a>
-          <div style="display: flex; gap: 12px; font-size: 11px;">
-            <a href="../blog.html"><span class="en">← All posts</span><span class="fa">همه نوشته‌ها →</span></a>
-            <a href="../index.html"><span class="en">Home</span><span class="fa">خانه</span></a>
-          </div>
+          <a class="site-brand" href="../index.html"><span class="en">Aref Asadi</span><span class="fa">عارف اسدی</span></a>
+          <span class="muted" style="font-size: 11px;"><span class="en">Robat Karim, Tehran</span><span class="fa">رباط کریم، تهران</span></span>
         </div>
+        <nav class="nav-bar" aria-label="Site navigation">
+          <a href="../index.html"><span class="en">Home</span><span class="fa">خانه</span></a>
+          <a href="../about.html"><span class="en">About</span><span class="fa">درباره من</span></a>
+          <a href="../contact.html"><span class="en">Contact</span><span class="fa">ارتباط با من</span></a>
+        </nav>
       </header>
     </div>
 
@@ -181,8 +183,8 @@ function buildPostHtml(post) {
     </main>
 
     <footer class="site-footer">
-      <span><a href="../blog.html"><span class="en">← Back to blog</span><span class="fa">بازگشت به وبلاگ →</span></a></span>
-      <span><a href="../index.html"><span class="en">Aref Asadi</span><span class="fa">عارف اسدی</span></a></span>
+      <span><a href="../index.html"><span class="en">← All posts</span><span class="fa">همه نوشته‌ها →</span></a></span>
+      <span><a href="../about.html"><span class="en">About</span><span class="fa">درباره من</span></a></span>
     </footer>
   </div>
 
@@ -244,13 +246,9 @@ function main() {
   const today = new Date().toISOString().slice(0, 10);
   const staticPages = [
     { loc: "/", priority: "1.0" },
-    { loc: "/experience.html", priority: "0.8" },
-    { loc: "/projects.html", priority: "0.9" },
-    { loc: "/education.html", priority: "0.7" },
-    { loc: "/skills.html", priority: "0.7" },
+    { loc: "/about.html", priority: "0.9" },
     { loc: "/contact.html", priority: "0.7" },
     { loc: "/resume-pdf.html", priority: "0.8" },
-    { loc: "/blog.html", priority: "0.9" },
   ];
 
   const sitemapUrls = [
@@ -259,7 +257,7 @@ function main() {
     ),
     ...posts.map(
       (p) =>
-        `  <url>\n    <loc>${SITE_URL}/posts/${encodeURIComponent(p.slug)}.html</loc>\n    <lastmod>${p.date || today}</lastmod>\n    <priority>0.8</priority>\n  </url>`
+        `  <url>\n    <loc>${SITE_URL}/posts/${encodeURIComponent(p.slug)}.html</loc>\n    <lastmod>${p.date || today}</lastmod>\n    <priority>0.9</priority>\n  </url>`
     ),
   ].join("\n");
 
@@ -271,11 +269,11 @@ function main() {
       const link = `${SITE_URL}/posts/${encodeURIComponent(p.slug)}.html`;
       const pubDate = p.date ? new Date(`${p.date}T00:00:00Z`).toUTCString() : new Date().toUTCString();
       return `    <item>
-      <title>${escapeXml(p.title_en)}</title>
+      <title>${escapeXml(p.title_fa || p.title_en)}</title>
       <link>${link}</link>
       <guid>${link}</guid>
       <pubDate>${pubDate}</pubDate>
-      <description>${escapeXml(makeExcerpt(p, false))}</description>
+      <description>${escapeXml(makeExcerpt(p, true) || makeExcerpt(p, false))}</description>
     </item>`;
     })
     .join("\n");
@@ -283,10 +281,10 @@ function main() {
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Aref Asadi — Notebook &amp; Essays</title>
-    <link>${SITE_URL}/blog.html</link>
-    <description>Essays and notes on clinical pharmacy, HealthTech, applied AI, startups, and software by Aref Asadi.</description>
-    <language>en</language>
+    <title>Aref Asadi — Blog &amp; Notes</title>
+    <link>${SITE_URL}/</link>
+    <description>Personal blog and essays by Aref Asadi on clinical pharmacy, HealthTech, AI, startups, and software.</description>
+    <language>fa</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
 ${feedItems}
   </channel>

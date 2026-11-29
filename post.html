@@ -15,9 +15,8 @@
   <div class="shell">
     <div class="sticky-top">
       <div class="topline">
-        <span class="topline-label"><span class="en">Aref Asadi · Notebook</span><span class="fa">عارف اسدی · دفتر یادداشت</span></span>
+        <span class="topline-label"><span class="en">A small corner of the web</span><span class="fa">گوشه‌ای کوچک از وب</span></span>
         <div class="controls">
-          <a class="pdf-btn" href="resume-pdf.html" target="_blank" rel="noopener"><span class="en">PDF CV</span><span class="fa">رزومه PDF</span></a>
           <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark</span><span class="fa">تاریک</span></button>
           <button id="language-toggle" type="button" lang="fa" aria-label="Switch language">فارسی</button>
         </div>
@@ -25,12 +24,14 @@
 
       <header class="top-nav-wrap">
         <div class="brand-row">
-          <a class="site-brand" href="blog.html"><span class="en">Aref's Notebook</span><span class="fa">دفتر یادداشت‌های عارف</span></a>
-          <div style="display: flex; gap: 12px; font-size: 11px;">
-            <a href="blog.html"><span class="en">← All posts</span><span class="fa">همه نوشته‌ها →</span></a>
-            <a href="index.html"><span class="en">Home</span><span class="fa">خانه</span></a>
-          </div>
+          <a class="site-brand" href="index.html"><span class="en">Aref Asadi</span><span class="fa">عارف اسدی</span></a>
+          <span class="muted" style="font-size: 11px;"><span class="en">Robat Karim, Tehran</span><span class="fa">رباط کریم، تهران</span></span>
         </div>
+        <nav class="nav-bar" aria-label="Site navigation">
+          <a href="index.html"><span class="en">Home</span><span class="fa">خانه</span></a>
+          <a href="about.html"><span class="en">About</span><span class="fa">درباره من</span></a>
+          <a href="contact.html"><span class="en">Contact</span><span class="fa">ارتباط با من</span></a>
+        </nav>
       </header>
     </div>
 
@@ -41,8 +42,8 @@
     </main>
 
     <footer class="site-footer">
-      <span><a href="blog.html"><span class="en">← Back to blog</span><span class="fa">بازگشت به وبلاگ →</span></a></span>
-      <span><a href="index.html"><span class="en">Aref Asadi</span><span class="fa">عارف اسدی</span></a></span>
+      <span><a href="index.html"><span class="en">← All posts</span><span class="fa">همه نوشته‌ها →</span></a></span>
+      <span><a href="about.html"><span class="en">About</span><span class="fa">درباره من</span></a></span>
     </footer>
   </div>
 
@@ -65,7 +66,7 @@
               <h1>${isPersian ? "نوشته پیدا نشد" : "Post not found"}</h1>
             </header>
             <p class="muted">${isPersian ? "این نوشته وجود ندارد یا هنوز منتشر نشده است." : "This post does not exist or has not been published yet."}</p>
-            <p><a href="blog.html">${isPersian ? "بازگشت به وبلاگ ←" : "← Back to blog"}</a></p>
+            <p><a href="index.html">${isPersian ? "بازگشت به خانه ←" : "← Back to home"}</a></p>
           `;
           return;
         }
