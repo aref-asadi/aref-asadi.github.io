@@ -68,15 +68,12 @@
   setTheme(savedTheme === "dark" ? "dark" : "light", false);
   setLanguage(savedLanguage === "fa" ? "fa" : "en", false);
 
-  // Highlight active navigation link
+  // Highlight active navigation link (Home, About, Contact)
   const currentPath = window.location.pathname.split("/").pop() || "index.html";
+  const isPostPage = currentPath === "post.html" || window.location.pathname.includes("/posts/");
   document.querySelectorAll(".nav-bar a").forEach(function (link) {
     const href = (link.getAttribute("href") || "").replace(/^\.\.\//, "");
-    if (
-      href === currentPath ||
-      ((currentPath === "post.html" || window.location.pathname.includes("/posts/")) &&
-        href === "blog.html")
-    ) {
+    if (href === currentPath || (isPostPage && href === "index.html")) {
       link.setAttribute("aria-current", "page");
     }
   });
@@ -105,7 +102,6 @@
       );
   }
 
-  // Convert YYYY-MM-DD to Jalali (Solar Hijri) string for Persian mode
   function formatDisplayDate(dateStr, isPersian) {
     if (!dateStr) return "";
     if (!isPersian) return dateStr;
@@ -164,8 +160,8 @@
   }
 
   async function fetchAllBlogPosts() {
-    const cacheKey = "pg_blog_posts_cache_v3";
-    const cacheTimeKey = "pg_blog_posts_cache_time_v3";
+    const cacheKey = "pg_blog_posts_cache_v4";
+    const cacheTimeKey = "pg_blog_posts_cache_time_v4";
     const now = Date.now();
 
     try {
@@ -317,7 +313,7 @@
 
   // Hydrate CMS-managed pages dynamically from data/*.json
   async function hydrateCmsPages() {
-    // 1. Home bio paragraphs
+    // 1. Home welcome paragraphs
     const homeBio = document.getElementById("home-bio-container");
     if (homeBio) {
       const profile = await fetchJsonSafe("data/profile.json");
@@ -331,7 +327,16 @@
       }
     }
 
-    // 2. Experience page
+    // 2. About page bio
+    const aboutBio = document.getElementById("about-bio-container");
+    if (aboutBio) {
+      const profile = await fetchJsonSafe("data/profile.json");
+      if (profile && (profile.about_bio_en || profile.about_bio_fa)) {
+        aboutBio.innerHTML = `<p><span class="en">${linkifyInline(profile.about_bio_en)}</span><span class="fa">${linkifyInline(profile.about_bio_fa)}</span></p>`;
+      }
+    }
+
+    // 3. Experience & Volunteer
     const workList = document.getElementById("work-experience-list");
     const volList = document.getElementById("volunteer-list");
     if (workList || volList) {
@@ -380,7 +385,7 @@
       }
     }
 
-    // 3. Projects page
+    // 4. Projects
     const projectsList = document.getElementById("projects-list");
     if (projectsList) {
       const data = await fetchJsonSafe("data/projects.json");
@@ -407,7 +412,7 @@
       }
     }
 
-    // 4. Education page
+    // 5. Education & Certifications
     const degreesList = document.getElementById("degrees-list");
     const certsList = document.getElementById("certs-list");
     if (degreesList || certsList) {
@@ -439,7 +444,7 @@
       }
     }
 
-    // 5. Skills page
+    // 6. Skills & Languages
     const techContainer = document.getElementById("skills-technical-container");
     const softList = document.getElementById("skills-soft-list");
     const langList = document.getElementById("skills-languages-list");
@@ -482,7 +487,7 @@
       }
     }
 
-    // 6. Contact page
+    // 7. Contact page
     const contactIntro = document.getElementById("contact-intro-container");
     const contactList = document.getElementById("contact-list-container");
     if (contactList) {
