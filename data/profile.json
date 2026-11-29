@@ -1,0 +1,51 @@
+{
+  "name_en": "Aref Asadi",
+  "name_fa": "عارف اسدی",
+  "headline_en": "PharmD Student · HealthTech Founder & AI Product Builder",
+  "headline_fa": "دانشجوی دکترای داروسازی · بنیان‌گذار هلث‌تک و توسعه‌دهنده محصولات هوش مصنوعی",
+  "location_short_en": "Tehran",
+  "location_short_fa": "تهران",
+  "location_full_en": "Tehran, Iran",
+  "location_full_fa": "تهران، ایران",
+  "topline_en": "A small corner of the web",
+  "topline_fa": "گوشه‌ای کوچک از وب",
+  "pdf_summary_en": "PharmD candidate and HealthTech founder building clinical decision-support tools, digital pharmacy platforms, and applied AI software. Experienced in startup leadership, product management, and full-stack web development.",
+  "pdf_summary_fa": "دانشجوی دکترای حرفه‌ای داروسازی و بنیان‌گذار حوزه سلامت دیجیتال با تمرکز بر ساخت ابزارهای تصمیم‌یار بالینی، پلتفرم‌های داروسازی و نرم‌افزارهای مبتنی بر هوش مصنوعی. دارای تجربه در راهبری استارتاپ، مدیریت محصول و توسعه وب.",
+  "home_paragraphs": [
+    {
+      "en": "Hey, I'm Aref.",
+      "fa": "سلام، من عارفم."
+    },
+    {
+      "en": "I study pharmacy at Alborz University of Medical Sciences and live in Tehran. Most days I spend my time building software for healthcare and pharmacy, experimenting with AI, and trying to turn messy clinical problems into simple tools people actually enjoy using.",
+      "fa": "داروسازی می‌خوانم و در تهران زندگی می‌کنم. بیشتر روزهایم به ساختن نرم‌افزار برای داروسازی و سلامت، بازی کردن با هوش مصنوعی و تبدیل کردن دردسرهای واقعی بالینی به ابزارهای ساده و به درد بخور می‌گذرد."
+    },
+    {
+      "en": "Right now I'm running Arshid Tech, where we're building tools like GeriaPharm (for safer prescriptions in older adults), RheumaPharm, Antibiotic Play, and Hamrah IV.",
+      "fa": "این روزها مشغول اداره آرشید تک هستم و روی چیزهایی مثل جریافارم (برای تجویز امن‌تر دارو در سالمندان)، روماتوفارم، آنتی‌بیوتیک پلی و همراه تزریقی کار می‌کنیم."
+    },
+    {
+      "en": "Before this, I started Hambaha, co-founded MedX, worked on product at NeuroBI, ran the data science and pharmacy groups at the Iran Elites Network, and helped out on the scientific team at CS50x Iran.",
+      "fa": "قبل از این هم استارتاپ هم‌بها را راه انداختم، یکی از بنیان‌گذاران مدایکس بودم، در نوروبی‌آی روی محصول کار کردم، انجمن‌های علم داده و داروسازی شبکه نخبگان ایران را اداره کردم و در تیم علمی دوره علوم کامپیوتر هاروارد در ایران بودم."
+    },
+    {
+      "en": "When I'm away from pharmacy and code, I'm usually reading, listening to podcasts and music, or thinking about how businesses work.",
+      "fa": "وقتی هم سراغ درس و کدنویسی نیستم، معمولاً کتاب می‌خوانم، پادکست و موسیقی گوش می‌دهم یا به این فکر می‌کنم که کسب‌وکارها چطور کار می‌کنند."
+    }
+  ],
+  "contact_intro_en": "Got a question, an idea, or working on something interesting in health and software? Drop me a message anytime.",
+  "contact_intro_fa": "اگر سوالی دارید، ایده‌ای در ذهن‌تان است یا روی موضوع جالبی در حوزه سلامت و نرم‌افزار کار می‌کنید، خوشحال می‌شوم پیام بدهید.",
+  "contact": {
+    "email": "rf.aref.asadi@gmail.com",
+    "phone_en": "+98 919-9959228",
+    "phone_fa": "۰۹۱۹-۹۹۵۹۲۲۸",
+    "github_url": "https://github.com/aref-asadi",
+    "github_label": "github.com/aref-asadi",
+    "linkedin_url": "https://www.linkedin.com/in/aref-asadi/",
+    "linkedin_label": "linkedin.com/in/aref-asadi",
+    "telegram_url": "https://t.me/r_aref_f",
+    "telegram_label": "@r_aref_f",
+    "social_handle": "@r_aref_f",
+    "website": "https://aref-asadi.github.io"
+  }
+}

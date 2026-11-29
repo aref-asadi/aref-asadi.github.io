@@ -3,8 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aref Asadi — Pharmacy student, founder, and software builder in Tehran.">
-  <title>Aref Asadi</title>
+  <title>Aref Asadi — PharmD Student, HealthTech Founder &amp; AI Builder</title>
+  <meta name="description" content="Aref Asadi — Pharmacy student (PharmD) at Alborz University of Medical Sciences, HealthTech founder (Arshid Tech), and AI software builder in Tehran.">
+  <meta name="keywords" content="Aref Asadi, عارف اسدی, PharmD, HealthTech, Arshid Tech, GeriaPharm, RheumaPharm, Antibiotic Play, Clinical AI, Pharmacy Software, Tehran">
+  <meta name="author" content="Aref Asadi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aref-asadi.github.io/">
+  <link rel="alternate" hreflang="en" href="https://aref-asadi.github.io/">
+  <link rel="alternate" hreflang="fa" href="https://aref-asadi.github.io/">
+  <link rel="alternate" hreflang="x-default" href="https://aref-asadi.github.io/">
+  <link rel="alternate" type="application/rss+xml" title="Aref Asadi — Blog RSS" href="https://aref-asadi.github.io/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aref Asadi">
+  <meta property="og:title" content="Aref Asadi — PharmD Student, HealthTech Founder &amp; AI Builder">
+  <meta property="og:description" content="Pharmacy student, HealthTech founder, and AI software builder in Tehran. Creator of GeriaPharm, RheumaPharm, and Antibiotic Play.">
+  <meta property="og:url" content="https://aref-asadi.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Aref Asadi — PharmD Student, HealthTech Founder &amp; AI Builder">
+  <meta name="twitter:description" content="Pharmacy student, HealthTech founder, and AI software builder in Tehran.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Aref Asadi",
+        "alternateName": "عارف اسدی",
+        "url": "https://aref-asadi.github.io/",
+        "jobTitle": "PharmD Student & HealthTech Founder",
+        "worksFor": { "@type": "Organization", "name": "Arshid Tech" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Alborz University of Medical Sciences" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Tehran", "addressCountry": "IR" },
+        "email": "mailto:rf.aref.asadi@gmail.com",
+        "sameAs": [
+          "https://github.com/aref-asadi",
+          "https://www.linkedin.com/in/aref-asadi/",
+          "https://t.me/r_aref_f"
+        ],
+        "knowsAbout": ["Clinical Pharmacy", "HealthTech", "Artificial Intelligence", "Product Management", "Full-Stack Web Development"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Aref Asadi",
+        "url": "https://aref-asadi.github.io/",
+        "inLanguage": ["en", "fa"]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +62,8 @@
       <div class="topline">
         <span class="topline-label"><span class="en">A small corner of the web</span><span class="fa">گوشه‌ای کوچک از وب</span></span>
         <div class="controls">
-          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark mode</span><span class="fa">حالت تاریک</span></button>
+          <a class="pdf-btn" href="resume-pdf.html" target="_blank" rel="noopener"><span class="en">PDF CV</span><span class="fa">رزومه PDF</span></a>
+          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark</span><span class="fa">تاریک</span></button>
           <button id="language-toggle" type="button" lang="fa" aria-label="Switch language">فارسی</button>
         </div>
       </div>
@@ -41,7 +88,7 @@
     </div>
 
     <main class="pg-main">
-      <section>
+      <section id="home-bio-container">
         <p><span class="en">Hey, I'm Aref.</span><span class="fa">سلام، من عارفم.</span></p>
 
         <p>
@@ -71,43 +118,57 @@
           <a href="blog.html" style="font-size: 11px;"><span class="en">All posts →</span><span class="fa">همه نوشته‌ها ←</span></a>
         </div>
         <div id="home-posts-container" aria-live="polite">
-          <p class="muted" style="font-size: 12px;"><span class="en">Loading…</span><span class="fa">در حال بارگذاری…</span></p>
+          <div style="padding: 6px 0; border-top: 1px dashed var(--rule); font-size: 12.5px;">
+            <a href="posts/welcome.html" style="font-weight: 600; display: block;"><span class="en">Welcome to my Retro Weblog</span><span class="fa">به وبلاگ شخصی من خوش آمدید</span></a>
+            <time datetime="2026-11-16" style="font-size: 11px;">2026-11-16</time>
+          </div>
         </div>
       </aside>
     </main>
 
     <footer class="site-footer">
       <span><span class="en">© 2026 Aref Asadi</span><span class="fa">© ۱۴۰۵ عارف اسدی</span></span>
-      <span><a href="mailto:rf.aref.asadi@gmail.com">rf.aref.asadi@gmail.com</a></span>
+      <span><a href="resume-pdf.html" target="_blank" rel="noopener"><span class="en">Resume PDF</span><span class="fa">دانلود رزومه</span></a> · <a href="mailto:rf.aref.asadi@gmail.com">rf.aref.asadi@gmail.com</a></span>
     </footer>
   </div>
 
   <script src="assets/app.js"></script>
   <script>
-    async function renderHomePosts() {
-      const container = document.getElementById("home-posts-container");
-      const posts = await window.SiteBlog.fetchAllBlogPosts();
-      const isPersian = document.documentElement.lang === "fa";
+    (function () {
+      let cachedPosts = [];
 
-      if (!posts.length) {
-        container.innerHTML = `<p class="muted" style="font-size:12px;">${isPersian ? "هنوز نوشته‌ای منتشر نشده است." : "No posts yet."}</p>`;
-        return;
+      function renderHomePosts(posts) {
+        const container = document.getElementById("home-posts-container");
+        if (!container) return;
+        const isPersian = document.documentElement.lang === "fa";
+
+        if (!posts.length) {
+          container.innerHTML = `<p class="muted" style="font-size:12px;">${isPersian ? "هنوز نوشته‌ای منتشر نشده است." : "No posts yet."}</p>`;
+          return;
+        }
+
+        container.innerHTML = posts.slice(0, 3).map(function (post) {
+          const title = window.SiteBlog.escapeHtml(isPersian ? post.title_fa : post.title_en);
+          const date = window.SiteBlog.escapeHtml(window.SiteBlog.formatDisplayDate(post.date, isPersian));
+          const url = window.SiteBlog.getPostUrl(post);
+          return `
+            <div style="padding: 6px 0; border-top: 1px dashed var(--rule); font-size: 12.5px;">
+              <a href="${url}" style="font-weight: 600; display: block;">${title}</a>
+              <time datetime="${window.SiteBlog.escapeHtml(post.date)}" style="font-size: 11px;">${date}</time>
+            </div>
+          `;
+        }).join("");
       }
 
-      container.innerHTML = posts.slice(0, 3).map(function (post) {
-        const title = window.SiteBlog.escapeHtml(isPersian ? post.title_fa : post.title_en);
-        const date = window.SiteBlog.escapeHtml(window.SiteBlog.formatDisplayDate(post.date, isPersian));
-        return `
-          <div style="padding: 6px 0; border-top: 1px dashed var(--rule); font-size: 12.5px;">
-            <a href="post.html?slug=${encodeURIComponent(post.slug)}" style="font-weight: 600; display: block;">${title}</a>
-            <time datetime="${window.SiteBlog.escapeHtml(post.date)}" style="font-size: 11px;">${date}</time>
-          </div>
-        `;
-      }).join("");
-    }
+      window.SiteBlog.fetchAllBlogPosts().then(function (posts) {
+        cachedPosts = posts;
+        renderHomePosts(posts);
+      });
 
-    renderHomePosts();
-    window.addEventListener("site:languagechange", renderHomePosts);
+      window.addEventListener("site:languagechange", function () {
+        if (cachedPosts.length) renderHomePosts(cachedPosts);
+      });
+    })();
   </script>
 </body>
 </html>

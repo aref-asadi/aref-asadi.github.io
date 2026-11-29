@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Essay by Aref Asadi">
+  <meta name="robots" content="index, follow">
   <title>Post — Aref Asadi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +17,8 @@
       <div class="topline">
         <span class="topline-label"><span class="en">Aref Asadi · Notebook</span><span class="fa">عارف اسدی · دفتر یادداشت</span></span>
         <div class="controls">
-          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark mode</span><span class="fa">حالت تاریک</span></button>
+          <a class="pdf-btn" href="resume-pdf.html" target="_blank" rel="noopener"><span class="en">PDF CV</span><span class="fa">رزومه PDF</span></a>
+          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark</span><span class="fa">تاریک</span></button>
           <button id="language-toggle" type="button" lang="fa" aria-label="Switch language">فارسی</button>
         </div>
       </div>
@@ -47,46 +49,54 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="assets/app.js"></script>
   <script>
-    async function renderSinglePost() {
-      const container = document.getElementById("single-post-container");
+    (function () {
       const params = new URLSearchParams(window.location.search);
       const slug = params.get("slug");
-      const isPersian = document.documentElement.lang === "fa";
+      let activePost = null;
 
-      const posts = await window.SiteBlog.fetchAllBlogPosts();
-      const post = slug ? posts.find((p) => p.slug === slug) : posts[0];
+      function renderSinglePost(post) {
+        const container = document.getElementById("single-post-container");
+        if (!container) return;
+        const isPersian = document.documentElement.lang === "fa";
 
-      if (!post) {
+        if (!post) {
+          container.innerHTML = `
+            <header class="page-header">
+              <h1>${isPersian ? "نوشته پیدا نشد" : "Post not found"}</h1>
+            </header>
+            <p class="muted">${isPersian ? "این نوشته وجود ندارد یا هنوز منتشر نشده است." : "This post does not exist or has not been published yet."}</p>
+            <p><a href="blog.html">${isPersian ? "بازگشت به وبلاگ ←" : "← Back to blog"}</a></p>
+          `;
+          return;
+        }
+
+        const title = isPersian ? post.title_fa : post.title_en;
+        const bodyMarkdown = isPersian ? post.body_fa : post.body_en;
+        const renderedHtml = window.SiteBlog.renderSimpleMarkdown(bodyMarkdown);
+        const formattedDate = window.SiteBlog.formatDisplayDate(post.date, isPersian);
+
+        window.SiteBlog.updatePostSeoMeta(post, isPersian);
+
         container.innerHTML = `
           <header class="page-header">
-            <h1>${isPersian ? "نوشته پیدا نشد" : "Post not found"}</h1>
+            <h1>${window.SiteBlog.escapeHtml(title)}</h1>
+            <p class="subtitle">
+              <time datetime="${window.SiteBlog.escapeHtml(post.date)}">${window.SiteBlog.escapeHtml(formattedDate)}</time>
+            </p>
           </header>
-          <p class="muted">${isPersian ? "این نوشته وجود ندارد یا هنوز منتشر نشده است." : "This post does not exist or has not been published yet."}</p>
-          <p><a href="blog.html">${isPersian ? "بازگشت به وبلاگ ←" : "← Back to blog"}</a></p>
+          <div class="essay-body">${renderedHtml}</div>
         `;
-        return;
       }
 
-      const title = isPersian ? post.title_fa : post.title_en;
-      const bodyMarkdown = isPersian ? post.body_fa : post.body_en;
-      const renderedHtml = window.SiteBlog.renderSimpleMarkdown(bodyMarkdown);
-      const formattedDate = window.SiteBlog.formatDisplayDate(post.date, isPersian);
+      window.SiteBlog.fetchAllBlogPosts().then(function (posts) {
+        activePost = slug ? posts.find((p) => p.slug === slug) : posts[0];
+        renderSinglePost(activePost || null);
+      });
 
-      document.title = `${title} — Aref Asadi`;
-
-      container.innerHTML = `
-        <header class="page-header">
-          <h1>${window.SiteBlog.escapeHtml(title)}</h1>
-          <p class="subtitle">
-            <time datetime="${window.SiteBlog.escapeHtml(post.date)}">${window.SiteBlog.escapeHtml(formattedDate)}</time>
-          </p>
-        </header>
-        <div class="essay-body">${renderedHtml}</div>
-      `;
-    }
-
-    renderSinglePost();
-    window.addEventListener("site:languagechange", renderSinglePost);
+      window.addEventListener("site:languagechange", function () {
+        if (activePost) renderSinglePost(activePost);
+      });
+    })();
   </script>
 </body>
 </html>

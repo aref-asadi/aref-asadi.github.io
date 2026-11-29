@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "welcome",
+    "title_en": "Welcome to my Retro Weblog",
+    "title_fa": "به وبلاگ شخصی من خوش آمدید",
+    "date": "2026-11-16",
+    "published": true,
+    "category": "Essay",
+    "summary_en": "Why I built a quiet Web 1.0 corner of the internet to write about pharmacy, clinical AI, and building software.",
+    "summary_fa": "چرا گوشه‌ای آرام با حال‌وهوای وب ۱.۰ ساختم تا درباره داروسازی، هوش مصنوعی بالینی و ساخت نرم‌افزار بنویسم.",
+    "keywords": "Aref Asadi, Web 1.0, HealthTech, Clinical Pharmacy, AI",
+    "static_url": "posts/welcome.html"
+  }
+]

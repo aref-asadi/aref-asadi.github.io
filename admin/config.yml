@@ -1,14 +1,177 @@
 backend:
   name: github
-  repo: aref-asadi/portfolio
+  repo: contrarianist/aref-asadi.github.io
   branch: main
 
+site_url: "https://aref-asadi.github.io"
 media_folder: "assets/img"
 public_folder: "/assets/img"
 
 collections:
+  - name: "resume_pages"
+    label: "Site & Resume Pages (بدون کد)"
+    delete: false
+    files:
+      - name: "profile"
+        label: "Home, Profile & Contact"
+        file: "data/profile.json"
+        format: "json"
+        fields:
+          - { label: "Name (English)", name: "name_en", widget: "string" }
+          - { label: "نام (فارسی)", name: "name_fa", widget: "string" }
+          - { label: "Headline / Title (English)", name: "headline_en", widget: "string" }
+          - { label: "عنوان حرفه‌ای (فارسی)", name: "headline_fa", widget: "string" }
+          - { label: "Location Short (English)", name: "location_short_en", widget: "string" }
+          - { label: "شهر (فارسی)", name: "location_short_fa", widget: "string" }
+          - { label: "Location Full (English)", name: "location_full_en", widget: "string" }
+          - { label: "موقعیت کامل (فارسی)", name: "location_full_fa", widget: "string" }
+          - { label: "Top Bar Tagline (English)", name: "topline_en", widget: "string" }
+          - { label: "متن بالای سایت (فارسی)", name: "topline_fa", widget: "string" }
+          - { label: "1-Page PDF Resume Summary (English)", name: "pdf_summary_en", widget: "text" }
+          - { label: "خلاصه رزومه PDF (فارسی)", name: "pdf_summary_fa", widget: "text" }
+          - label: "Home Page Bio Paragraphs"
+            name: "home_paragraphs"
+            widget: "list"
+            fields:
+              - { label: "Paragraph (English)", name: "en", widget: "text" }
+              - { label: "پاراگراف (فارسی)", name: "fa", widget: "text" }
+          - { label: "Contact Intro (English)", name: "contact_intro_en", widget: "text" }
+          - { label: "متن مقدمه تماس (فارسی)", name: "contact_intro_fa", widget: "text" }
+          - label: "Contact Links & Info"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Phone (English)", name: "phone_en", widget: "string" }
+              - { label: "تلفن (فارسی)", name: "phone_fa", widget: "string" }
+              - { label: "GitHub URL", name: "github_url", widget: "string" }
+              - { label: "GitHub Label", name: "github_label", widget: "string" }
+              - { label: "LinkedIn URL", name: "linkedin_url", widget: "string" }
+              - { label: "LinkedIn Label", name: "linkedin_label", widget: "string" }
+              - { label: "Telegram URL", name: "telegram_url", widget: "string" }
+              - { label: "Telegram Label", name: "telegram_label", widget: "string" }
+              - { label: "Instagram / X Handle", name: "social_handle", widget: "string" }
+              - { label: "Website URL", name: "website", widget: "string" }
+
+      - name: "experience"
+        label: "Experience & Volunteer"
+        file: "data/experience.json"
+        format: "json"
+        fields:
+          - label: "Work & Startups"
+            name: "work"
+            widget: "list"
+            summary: "{{fields.role_en}} · {{fields.company_en}} ({{fields.period_en}})"
+            fields:
+              - { label: "Role (English)", name: "role_en", widget: "string" }
+              - { label: "سمت (فارسی)", name: "role_fa", widget: "string" }
+              - { label: "Company / Startup (English)", name: "company_en", widget: "string" }
+              - { label: "شرکت / استارتاپ (فارسی)", name: "company_fa", widget: "string" }
+              - { label: "Period (English)", name: "period_en", widget: "string" }
+              - { label: "بازه زمانی (فارسی)", name: "period_fa", widget: "string" }
+              - { label: "Description / Bullets (English)", name: "bullets_en", widget: "list", field: { label: "Item", name: "item", widget: "text" } }
+              - { label: "توضیحات / موارد (فارسی)", name: "bullets_fa", widget: "list", field: { label: "مورد", name: "item", widget: "text" } }
+              - { label: "Include in 1-Page PDF Resume", name: "show_in_pdf", widget: "boolean", default: true }
+          - label: "Volunteer & Community Roles"
+            name: "volunteer"
+            widget: "list"
+            summary: "{{fields.role_en}} – {{fields.org_en}}"
+            fields:
+              - { label: "Role (English)", name: "role_en", widget: "string" }
+              - { label: "سمت (فارسی)", name: "role_fa", widget: "string" }
+              - { label: "Organization (English)", name: "org_en", widget: "string" }
+              - { label: "سازمان / انجمن (فارسی)", name: "org_fa", widget: "string" }
+              - { label: "Period (English)", name: "period_en", widget: "string" }
+              - { label: "بازه زمانی (فارسی)", name: "period_fa", widget: "string" }
+              - { label: "Include in 1-Page PDF Resume", name: "show_in_pdf", widget: "boolean", default: false }
+
+      - name: "projects"
+        label: "Projects"
+        file: "data/projects.json"
+        format: "json"
+        fields:
+          - label: "Projects List"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.name_en}}"
+            fields:
+              - { label: "Project Name (English)", name: "name_en", widget: "string" }
+              - { label: "نام پروژه (فارسی)", name: "name_fa", widget: "string" }
+              - label: "Links"
+                name: "links"
+                widget: "list"
+                fields:
+                  - { label: "Label (English)", name: "label_en", widget: "string" }
+                  - { label: "عنوان لینک (فارسی)", name: "label_fa", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
+              - { label: "Description (English)", name: "description_en", widget: "text" }
+              - { label: "توضیحات (فارسی)", name: "description_fa", widget: "text" }
+              - { label: "Include in 1-Page PDF Resume", name: "show_in_pdf", widget: "boolean", default: true }
+
+      - name: "education"
+        label: "Education & Certifications"
+        file: "data/education.json"
+        format: "json"
+        fields:
+          - label: "Academic Degrees"
+            name: "degrees"
+            widget: "list"
+            summary: "{{fields.title_en}} — {{fields.institution_en}}"
+            fields:
+              - { label: "Degree (English)", name: "title_en", widget: "string" }
+              - { label: "مدرک (فارسی)", name: "title_fa", widget: "string" }
+              - { label: "Institution (English)", name: "institution_en", widget: "string" }
+              - { label: "دانشگاه / مدرسه (فارسی)", name: "institution_fa", widget: "string" }
+              - { label: "Period (English)", name: "period_en", widget: "string" }
+              - { label: "بازه زمانی (فارسی)", name: "period_fa", widget: "string" }
+          - label: "Courses & Certifications"
+            name: "certifications"
+            widget: "list"
+            summary: "{{fields.title_en}} ({{fields.date_en}})"
+            fields:
+              - { label: "Course / Certificate (English)", name: "title_en", widget: "string" }
+              - { label: "دوره / گواهینامه (فارسی)", name: "title_fa", widget: "string" }
+              - { label: "Issuer (English)", name: "issuer_en", widget: "string" }
+              - { label: "برگزارکننده (فارسی)", name: "issuer_fa", widget: "string" }
+              - { label: "Date (English)", name: "date_en", widget: "string" }
+              - { label: "تاریخ (فارسی)", name: "date_fa", widget: "string" }
+              - { label: "Include in 1-Page PDF Resume", name: "show_in_pdf", widget: "boolean", default: true }
+
+      - name: "skills"
+        label: "Skills & Languages"
+        file: "data/skills.json"
+        format: "json"
+        fields:
+          - label: "Technical Skill Groups"
+            name: "technical_groups"
+            widget: "list"
+            summary: "{{fields.title_en}}"
+            fields:
+              - { label: "Group Title (English)", name: "title_en", widget: "string" }
+              - { label: "عنوان دسته (فارسی)", name: "title_fa", widget: "string" }
+              - label: "Skills"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Skill (English)", name: "en", widget: "string" }
+                  - { label: "مهارت (فارسی)", name: "fa", widget: "string" }
+          - label: "Leadership & Soft Skills"
+            name: "soft_skills"
+            widget: "list"
+            fields:
+              - { label: "Skill (English)", name: "en", widget: "string" }
+              - { label: "مهارت (فارسی)", name: "fa", widget: "string" }
+          - label: "Languages"
+            name: "languages"
+            widget: "list"
+            fields:
+              - { label: "Language (English)", name: "name_en", widget: "string" }
+              - { label: "زبان (فارسی)", name: "name_fa", widget: "string" }
+              - { label: "Proficiency (English)", name: "level_en", widget: "string" }
+              - { label: "سطح تسلط (فارسی)", name: "level_fa", widget: "string" }
+
   - name: "blog"
-    label: "Blog Posts & Essays"
+    label: "Blog Posts & Essays (SEO)"
     label_singular: "Essay"
     folder: "blog"
     create: true
@@ -37,7 +200,9 @@ collections:
           options: ["Essay", "HealthTech", "AI & Software", "Startups", "Pharmacy", "Notes"],
           default: "Essay"
         }
-      - { label: "Summary (English)", name: "summary_en", widget: "text", required: false }
-      - { label: "خلاصه کوتاه (فارسی)", name: "summary_fa", widget: "text", required: false }
+      - { label: "SEO Meta Description (English, 140-160 chars)", name: "summary_en", widget: "text", required: false }
+      - { label: "توضیحات سئو / خلاصه کوتاه (فارسی، ۱۴۰ تا ۱۶۰ کاراکتر)", name: "summary_fa", widget: "text", required: false }
+      - { label: "SEO Keywords (comma-separated)", name: "keywords", widget: "string", required: false, hint: "e.g. clinical AI, pharmacy software, healthtech" }
+      - { label: "Cover Image (for Google / Social Share OG)", name: "cover_image", widget: "image", required: false }
       - { label: "Body (English - Markdown)", name: "body_en", widget: "markdown", required: true }
       - { label: "متن کامل (فارسی - Markdown)", name: "body_fa", widget: "markdown", required: true }

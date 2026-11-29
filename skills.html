@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Skills and languages of Aref Asadi.">
   <title>Skills — Aref Asadi</title>
+  <meta name="description" content="Technical skills, AI &amp; software development stack, leadership skills, and languages of Aref Asadi.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aref-asadi.github.io/skills.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Skills — Aref Asadi">
+  <meta property="og:description" content="AI integration, full-stack web development, product management, and languages of Aref Asadi.">
+  <meta property="og:url" content="https://aref-asadi.github.io/skills.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +22,8 @@
       <div class="topline">
         <span class="topline-label"><span class="en">A small corner of the web</span><span class="fa">گوشه‌ای کوچک از وب</span></span>
         <div class="controls">
-          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark mode</span><span class="fa">حالت تاریک</span></button>
+          <a class="pdf-btn" href="resume-pdf.html" target="_blank" rel="noopener"><span class="en">PDF CV</span><span class="fa">رزومه PDF</span></a>
+          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark</span><span class="fa">تاریک</span></button>
           <button id="language-toggle" type="button" lang="fa" aria-label="Switch language">فارسی</button>
         </div>
       </div>
@@ -48,51 +55,27 @@
 
       <section>
         <h2><span class="number">۰۱</span><span class="en">Technical &amp; AI</span><span class="fa">توسعه فنی و هوش مصنوعی</span></h2>
-        <p><strong><span class="en">AI &amp; Data Science:</span><span class="fa">هوش مصنوعی و علم داده:</span></strong></p>
-        <ul class="tag-list">
-          <li><span class="en">AI Integration</span><span class="fa">یکپارچه‌سازی هوش مصنوعی</span></li>
-          <li><span class="en">LLM Applications</span><span class="fa">اپلیکیشن‌های مدل زبانی</span></li>
-          <li><span class="en">Prompt Engineering</span><span class="fa">مهندسی پرامپت</span></li>
-          <li><span class="en">Data Analysis</span><span class="fa">تحلیل داده</span></li>
-          <li><span class="en">Python</span><span class="fa">پایتون</span></li>
-          <li><span class="en">SQL</span><span class="fa">پایگاه داده</span></li>
-        </ul>
-
-        <p><strong><span class="en">Web &amp; App Development:</span><span class="fa">توسعه وب و اپلیکیشن:</span></strong></p>
-        <ul class="tag-list">
-          <li><span class="en">Full-Stack Web</span><span class="fa">توسعه فول‌استک وب</span></li>
-          <li><span class="en">React &amp; TypeScript</span><span class="fa">ری‌اکت و تایپ‌اسکریپت</span></li>
-          <li><span class="en">Tailwind CSS</span><span class="fa">تیلویند</span></li>
-          <li><span class="en">Django</span><span class="fa">جنگو</span></li>
-          <li><span class="en">React Native / Expo</span><span class="fa">ری‌اکت نیتیو</span></li>
-          <li><span class="en">SQLite</span><span class="fa">اس‌کیوال‌لایت</span></li>
-          <li><span class="en">WordPress</span><span class="fa">وردپرس</span></li>
-          <li><span class="en">UI/UX Design</span><span class="fa">طراحی رابط و تجربه کاربری</span></li>
-        </ul>
-
-        <p><strong><span class="en">Tools, Analytics &amp; Media:</span><span class="fa">ابزارها، تحلیل و رسانه:</span></strong></p>
-        <ul class="tag-list">
-          <li><span class="en">Power BI</span><span class="fa">پاور بی‌آی</span></li>
-          <li><span class="en">Git &amp; GitHub</span><span class="fa">گیت و گیت‌هاب</span></li>
-          <li><span class="en">Office &amp; Google Workspace</span><span class="fa">مجموعه آفیس و گوگل</span></li>
-          <li><span class="en">Photoshop</span><span class="fa">فتوشاپ</span></li>
-          <li><span class="en">Premiere</span><span class="fa">پریمیر</span></li>
-        </ul>
+        <div id="skills-technical-container">
+          <p><strong><span class="en">AI &amp; Data Science:</span><span class="fa">هوش مصنوعی و علم داده:</span></strong></p>
+          <ul class="tag-list">
+            <li><span class="en">AI Integration</span><span class="fa">یکپارچه‌سازی هوش مصنوعی</span></li>
+            <li><span class="en">LLM Applications</span><span class="fa">اپلیکیشن‌های مدل زبانی</span></li>
+            <li><span class="en">Python</span><span class="fa">پایتون</span></li>
+          </ul>
+        </div>
       </section>
 
       <section>
         <h2><span class="number">۰۲</span><span class="en">Leadership &amp; Soft Skills</span><span class="fa">مهارت‌های مدیریتی و نرم</span></h2>
-        <ul class="tag-list">
+        <ul class="tag-list" id="skills-soft-list">
           <li><span class="en">Startup Leadership</span><span class="fa">رهبری استارتاپ و کارآفرینی</span></li>
           <li><span class="en">Product &amp; Project Management</span><span class="fa">مدیریت محصول و پروژه</span></li>
-          <li><span class="en">Strategic Thinking</span><span class="fa">تفکر راهبردی و حل مسئله</span></li>
-          <li><span class="en">Public Speaking &amp; Networking</span><span class="fa">سخنرانی، داستان‌سرایی و شبکه‌سازی</span></li>
         </ul>
       </section>
 
       <section>
         <h2><span class="number">۰۳</span><span class="en">Languages</span><span class="fa">زبان‌ها</span></h2>
-        <ul class="plain-list">
+        <ul class="plain-list" id="skills-languages-list">
           <li><span class="en"><strong>Persian</strong> — Native</span><span class="fa"><strong>فارسی</strong> — زبان مادری</span></li>
           <li><span class="en"><strong>Turkish</strong> — Native</span><span class="fa"><strong>ترکی</strong> — زبان مادری</span></li>
           <li><span class="en"><strong>English</strong> — Professional Working Proficiency</span><span class="fa"><strong>انگلیسی</strong> — تسلط حرفه‌ای کاری</span></li>
@@ -102,7 +85,7 @@
 
     <footer class="site-footer">
       <span><span class="en">© 2026 Aref Asadi</span><span class="fa">© ۱۴۰۵ عارف اسدی</span></span>
-      <span><a href="index.html"><span class="en">← Back to Home</span><span class="fa">بازگشت به خانه →</span></a></span>
+      <span><a href="resume-pdf.html" target="_blank" rel="noopener"><span class="en">Resume PDF</span><span class="fa">دانلود رزومه</span></a> · <a href="index.html"><span class="en">← Back to Home</span><span class="fa">بازگشت به خانه →</span></a></span>
     </footer>
   </div>
 
