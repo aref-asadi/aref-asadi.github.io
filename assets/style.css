@@ -57,9 +57,11 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 /* Unified mobile-width single column across all screens */
@@ -159,7 +161,7 @@ html[lang="fa"] .site-brand {
   color: var(--accent);
 }
 
-/* Minimal 3-link navigation */
+/* Clean 4-link navigation */
 .nav-bar {
   display: flex;
   flex-wrap: wrap;
@@ -203,6 +205,27 @@ html[lang="fa"] .site-brand {
   align-items: center;
   justify-content: space-between;
   gap: 10px 12px;
+}
+
+.section-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 28px 0 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.section-head-row h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.section-more-link {
+  font-size: 11.5px;
+  white-space: nowrap;
 }
 
 /* Prominent PDF Resume button on About page */
@@ -291,11 +314,86 @@ time {
 }
 
 .home-intro {
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .home-blog-section {
-  padding-top: 4px;
+  padding-top: 2px;
+}
+
+/* Blog Search & Filter Toolbar */
+.blog-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  background: var(--soft);
+  border-radius: 2px;
+}
+
+.blog-search-input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.blog-search-input::placeholder {
+  color: var(--muted);
+}
+
+.blog-filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.blog-filter-select {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.blog-filter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.blog-reset-btn {
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.essay-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 10px;
 }
 
 .entry {
@@ -320,10 +418,13 @@ time {
 }
 
 .entry-meta {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   color: var(--muted);
   font-size: 11px;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 .entry p {
@@ -376,7 +477,7 @@ time {
   content: "—";
 }
 
-/* Blog posts list on homepage */
+/* Blog posts list */
 .essay-item {
   padding: 13px 0;
   border-bottom: 1px dotted var(--rule);

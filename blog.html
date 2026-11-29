@@ -1,12 +1,271 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=index.html#writing">
-  <link rel="canonical" href="https://aref-asadi.github.io/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blog — Aref Asadi</title>
+  <meta name="description" content="Searchable archive of essays and notes by Aref Asadi on clinical pharmacy, HealthTech, applied AI, startups, and building software.">
+  <meta name="keywords" content="Aref Asadi blog, عارف اسدی وبلاگ, HealthTech essays, Clinical AI, Pharmacy software, Startups">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aref-asadi.github.io/blog.html">
+  <link rel="alternate" type="application/rss+xml" title="Aref Asadi — Blog RSS" href="https://aref-asadi.github.io/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog — Aref Asadi">
+  <meta property="og:description" content="Essays and notes on clinical pharmacy, HealthTech, applied AI, and startups.">
+  <meta property="og:url" content="https://aref-asadi.github.io/blog.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Aref Asadi — Blog",
+    "url": "https://aref-asadi.github.io/blog.html",
+    "author": { "@type": "Person", "name": "Aref Asadi", "url": "https://aref-asadi.github.io/" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <p>Redirecting to <a href="index.html#writing">Aref Asadi's blog</a>…</p>
+  <div class="shell">
+    <div class="sticky-top">
+      <div class="topline">
+        <span class="topline-label"><span class="en">A small corner of the web</span><span class="fa">گوشه‌ای کوچک از وب</span></span>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark</span><span class="fa">تاریک</span></button>
+          <button id="language-toggle" type="button" lang="fa" aria-label="Switch language">فارسی</button>
+        </div>
+      </div>
+
+      <header class="top-nav-wrap">
+        <div class="brand-row">
+          <a class="site-brand" href="index.html"><span class="en">Aref Asadi</span><span class="fa">عارف اسدی</span></a>
+          <span class="muted" style="font-size: 11px;"><span class="en">Robat Karim, Tehran</span><span class="fa">رباط کریم، تهران</span></span>
+        </div>
+        <nav class="nav-bar" aria-label="Site navigation">
+          <a href="index.html"><span class="en">Home</span><span class="fa">خانه</span></a>
+          <a href="blog.html"><span class="en">Blog</span><span class="fa">وبلاگ</span></a>
+          <a href="about.html"><span class="en">About</span><span class="fa">درباره من</span></a>
+          <a href="contact.html"><span class="en">Contact</span><span class="fa">ارتباط با من</span></a>
+        </nav>
+      </header>
+    </div>
+
+    <main class="pg-main">
+      <header class="page-header">
+        <h1><span class="en">Blog</span><span class="fa">وبلاگ و یادداشت‌ها</span></h1>
+        <p class="subtitle"><span class="en">Search and filter posts by topic or date</span><span class="fa">جستجو و فیلتر نوشته‌ها بر اساس موضوع و زمان</span></p>
+      </header>
+
+      <section aria-label="Search and filter posts">
+        <div class="blog-controls">
+          <input
+            type="search"
+            id="blog-search"
+            class="blog-search-input"
+            placeholder="Search posts…"
+            aria-label="Search blog posts"
+            autocomplete="off"
+          >
+          <div class="blog-filter-row">
+            <select id="blog-category-filter" class="blog-filter-select" aria-label="Filter by topic">
+              <option value="all">All topics</option>
+            </select>
+            <select id="blog-time-filter" class="blog-filter-select" aria-label="Filter by time">
+              <option value="all">All time</option>
+            </select>
+          </div>
+          <div class="blog-filter-meta">
+            <span id="blog-result-count"></span>
+            <button type="button" id="blog-reset-filters" class="blog-reset-btn" style="display: none;"></button>
+          </div>
+        </div>
+
+        <div id="blog-list-container" aria-live="polite">
+          <article class="essay-item">
+            <div class="essay-item-head">
+              <a class="essay-title-link" href="posts/university-years.html"><span class="en">Looking Back at My University Years: From Robat Karim and IPhSA to Arshid Tech</span><span class="fa">مرور دوران دانشجویی؛ از رباط کریم و ایفسا تا آرشید تک</span></a>
+              <span class="entry-meta"><time datetime="2026-11-29">2026-11-29</time></span>
+            </div>
+            <p class="essay-excerpt"><span class="en">A personal reflection on my PharmD years — from student associations like IPhSA and early startups to building Arshid Tech and its clinical software ecosystem.</span><span class="fa">مروری خاطره‌طور بر سال‌های دانشجویی در داروسازی البرز؛ از فعالیت در ایفسا، یوسرن و استارتاپ‌های اولیه تا راه‌اندازی آرشید تک و ساخت محصولات سلامت دیجیتال.</span></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span><span class="en">© 2026 Aref Asadi</span><span class="fa">© ۱۴۰۵ عارف اسدی</span></span>
+      <span><a href="feed.xml">RSS</a> · <a href="index.html"><span class="en">← Home</span><span class="fa">خانه →</span></a></span>
+    </footer>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      let allPosts = [];
+      const searchInput = document.getElementById("blog-search");
+      const categorySelect = document.getElementById("blog-category-filter");
+      const timeSelect = document.getElementById("blog-time-filter");
+      const countEl = document.getElementById("blog-result-count");
+      const resetBtn = document.getElementById("blog-reset-filters");
+      const container = document.getElementById("blog-list-container");
+
+      function populateFilters() {
+        const isFa = document.documentElement.lang === "fa";
+        const prevCat = categorySelect.value || "all";
+        const prevTime = timeSelect.value || "all";
+
+        searchInput.placeholder = isFa ? "جستجو در عنوان، خلاصه یا کلیدواژه‌ها…" : "Search titles, summaries, or keywords…";
+        resetBtn.textContent = isFa ? "پاک کردن فیلترها" : "Clear filters";
+
+        // Unique categories
+        const categories = Array.from(
+          new Set(allPosts.map((p) => p.category || "Essay").filter(Boolean))
+        );
+        categorySelect.innerHTML =
+          `<option value="all">${isFa ? "همه موضوعات" : "All topics"}</option>` +
+          categories
+            .map(
+              (c) =>
+                `<option value="${window.SiteBlog.escapeHtml(c)}">${window.SiteBlog.escapeHtml(
+                  window.SiteBlog.translateCategory(c, isFa)
+                )}</option>`
+            )
+            .join("");
+        categorySelect.value = categories.includes(prevCat) ? prevCat : "all";
+
+        // Unique years (based on Gregorian YYYY key, displayed in Jalali in Persian mode)
+        const years = Array.from(
+          new Set(
+            allPosts
+              .map((p) => (p.date ? String(p.date).slice(0, 4) : ""))
+              .filter(Boolean)
+          )
+        ).sort((a, b) => b.localeCompare(a));
+
+        const timeOptions = [
+          `<option value="all">${isFa ? "همه زمان‌ها (جدیدترین)" : "All time (newest)"}</option>`,
+          `<option value="oldest">${isFa ? "مرتب‌سازی: قدیمی‌ترین" : "Sort: oldest first"}</option>`,
+          `<option value="30d">${isFa ? "۳۰ روز اخیر" : "Last 30 days"}</option>`,
+          `<option value="1y">${isFa ? "یک سال اخیر" : "Last 12 months"}</option>`,
+          ...years.map((y) => {
+            const sample = allPosts.find((p) => String(p.date || "").startsWith(y));
+            const label = isFa
+              ? `سال ${window.SiteBlog.getPostYear(sample ? sample.date : `${y}-06-01`, true)}`
+              : `Year ${y}`;
+            return `<option value="year:${y}">${window.SiteBlog.escapeHtml(label)}</option>`;
+          }),
+        ];
+        timeSelect.innerHTML = timeOptions.join("");
+        if ([...timeSelect.options].some((o) => o.value === prevTime)) {
+          timeSelect.value = prevTime;
+        }
+      }
+
+      function renderFiltered() {
+        const isFa = document.documentElement.lang === "fa";
+        const query = (searchInput.value || "").trim().toLowerCase();
+        const selectedCat = categorySelect.value || "all";
+        const selectedTime = timeSelect.value || "all";
+
+        const nowMs = Date.now();
+        let filtered = allPosts.filter((post) => {
+          if (selectedCat !== "all" && (post.category || "Essay") !== selectedCat) {
+            return false;
+          }
+
+          if (selectedTime.startsWith("year:")) {
+            const yr = selectedTime.slice(5);
+            if (!String(post.date || "").startsWith(yr)) return false;
+          } else if (selectedTime === "30d" || selectedTime === "1y") {
+            const postMs = Date.parse(post.date || "");
+            if (!Number.isNaN(postMs)) {
+              const limitDays = selectedTime === "30d" ? 30 : 365;
+              if (nowMs - postMs > limitDays * 86400000) return false;
+            }
+          }
+
+          if (query) {
+            const haystack = [
+              post.title_en,
+              post.title_fa,
+              post.summary_en,
+              post.summary_fa,
+              post.keywords,
+              post.category,
+              window.SiteBlog.translateCategory(post.category, true),
+            ]
+              .join(" ")
+              .toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (selectedTime === "oldest") {
+          filtered = filtered.slice().sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        } else {
+          filtered = filtered.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        }
+
+        const hasActiveFilter = Boolean(query || selectedCat !== "all" || selectedTime !== "all");
+        resetBtn.style.display = hasActiveFilter ? "inline" : "none";
+        countEl.textContent = isFa
+          ? `${filtered.length.toLocaleString("fa-IR")} نوشته`
+          : `${filtered.length} ${filtered.length === 1 ? "post" : "posts"}`;
+
+        if (!filtered.length) {
+          container.innerHTML = `<p class="muted">${
+            isFa ? "هیچ نوشته‌ای با این فیلتر پیدا نشد." : "No posts match your search or filter."
+          }</p>`;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map(function (post) {
+            const title = window.SiteBlog.escapeHtml(isFa ? post.title_fa : post.title_en);
+            const excerpt = window.SiteBlog.escapeHtml(window.SiteBlog.makeExcerpt(post, isFa));
+            const formattedDate = window.SiteBlog.escapeHtml(window.SiteBlog.formatDisplayDate(post.date, isFa));
+            const catLabel = window.SiteBlog.escapeHtml(window.SiteBlog.translateCategory(post.category, isFa));
+            const url = window.SiteBlog.getPostUrl(post);
+            return `
+              <article class="essay-item">
+                <div class="essay-item-head">
+                  <a class="essay-title-link" href="${url}">${title}</a>
+                  <span class="entry-meta">
+                    <time datetime="${window.SiteBlog.escapeHtml(post.date)}">${formattedDate}</time>
+                    ${catLabel ? `<span class="essay-badge">${catLabel}</span>` : ""}
+                  </span>
+                </div>
+                <p class="essay-excerpt">${excerpt}</p>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      searchInput.addEventListener("input", renderFiltered);
+      categorySelect.addEventListener("change", renderFiltered);
+      timeSelect.addEventListener("change", renderFiltered);
+      resetBtn.addEventListener("click", function () {
+        searchInput.value = "";
+        categorySelect.value = "all";
+        timeSelect.value = "all";
+        renderFiltered();
+      });
+
+      window.SiteBlog.fetchAllBlogPosts().then(function (posts) {
+        allPosts = posts;
+        populateFilters();
+        renderFiltered();
+      });
+
+      window.addEventListener("site:languagechange", function () {
+        populateFilters();
+        renderFiltered();
+      });
+    })();
+  </script>
 </body>
 </html>

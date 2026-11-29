@@ -29,6 +29,7 @@
         </div>
         <nav class="nav-bar" aria-label="Site navigation">
           <a href="index.html"><span class="en">Home</span><span class="fa">خانه</span></a>
+          <a href="blog.html"><span class="en">Blog</span><span class="fa">وبلاگ</span></a>
           <a href="about.html"><span class="en">About</span><span class="fa">درباره من</span></a>
           <a href="contact.html"><span class="en">Contact</span><span class="fa">ارتباط با من</span></a>
         </nav>
@@ -42,7 +43,7 @@
     </main>
 
     <footer class="site-footer">
-      <span><a href="index.html"><span class="en">← All posts</span><span class="fa">همه نوشته‌ها →</span></a></span>
+      <span><a href="blog.html"><span class="en">← All posts</span><span class="fa">همه نوشته‌ها →</span></a></span>
       <span><a href="about.html"><span class="en">About</span><span class="fa">درباره من</span></a></span>
     </footer>
   </div>
@@ -66,7 +67,7 @@
               <h1>${isPersian ? "نوشته پیدا نشد" : "Post not found"}</h1>
             </header>
             <p class="muted">${isPersian ? "این نوشته وجود ندارد یا هنوز منتشر نشده است." : "This post does not exist or has not been published yet."}</p>
-            <p><a href="index.html">${isPersian ? "بازگشت به خانه ←" : "← Back to home"}</a></p>
+            <p><a href="blog.html">${isPersian ? "بازگشت به وبلاگ ←" : "← Back to blog"}</a></p>
           `;
           return;
         }

@@ -45,7 +45,7 @@
       {
         "@type": "Blog",
         "name": "Aref Asadi — Blog",
-        "url": "https://aref-asadi.github.io/",
+        "url": "https://aref-asadi.github.io/blog.html",
         "inLanguage": ["en", "fa"],
         "author": { "@type": "Person", "name": "Aref Asadi" }
       }
@@ -75,6 +75,7 @@
         </div>
         <nav class="nav-bar" aria-label="Site navigation">
           <a href="index.html"><span class="en">Home</span><span class="fa">خانه</span></a>
+          <a href="blog.html"><span class="en">Blog</span><span class="fa">وبلاگ</span></a>
           <a href="about.html"><span class="en">About</span><span class="fa">درباره من</span></a>
           <a href="contact.html"><span class="en">Contact</span><span class="fa">ارتباط با من</span></a>
         </nav>
@@ -89,14 +90,17 @@
         </p>
 
         <p>
-          <span class="en">Here's what's around here: right below you'll find my blog posts and notes. If you want to know more about my background, projects, and full resume (plus a clean 1-page PDF), check out the <a href="about.html">About</a> page. And if you want to say hi or chat about an idea, head over to <a href="contact.html">Contact</a>.</span>
-          <span class="fa">اینجا چه خبره؟ همین پایین نوشته‌ها و یادداشت‌های وبلاگم رو می‌بینید. اگر خواستید بیشتر با من، پروژه‌هام و رزومهٔ کاملم (همراه با نسخهٔ PDF یک‌صفحه‌ای) آشنا بشید، یه سر به صفحهٔ <a href="about.html">درباره من</a> بزنید؛ و برای پیام دادن یا گپ زدن هم صفحهٔ <a href="contact.html">ارتباط با من</a> همیشه بازه.</span>
+          <span class="en">Here's what's around here: right below you'll find my latest posts (and the full searchable archive on the <a href="blog.html">Blog</a> page). If you want to know more about my background, projects, and full resume (plus a clean 1-page PDF), check out <a href="about.html">About</a>. And if you want to say hi or chat about an idea, head over to <a href="contact.html">Contact</a>.</span>
+          <span class="fa">اینجا چه خبره؟ همین پایین تازه‌ترین نوشته‌هام رو می‌بینید و آرشیو کامل با جستجو و فیلتر توی صفحهٔ <a href="blog.html">وبلاگ</a> هست. اگر خواستید بیشتر با من، پروژه‌هام و رزومهٔ کاملم (همراه با نسخهٔ PDF یک‌صفحه‌ای) آشنا بشید، یه سر به <a href="about.html">درباره من</a> بزنید؛ و برای پیام دادن هم <a href="contact.html">ارتباط با من</a> همیشه بازه.</span>
         </p>
       </section>
 
-      <section class="home-blog-section" id="writing" aria-label="Blog Posts">
-        <h2><span class="number">#</span><span class="en">Writing &amp; Notes</span><span class="fa">وبلاگ و یادداشت‌ها</span></h2>
-        <div id="blog-list-container" aria-live="polite">
+      <section class="home-blog-section" id="writing" aria-label="Latest Blog Posts">
+        <div class="section-head-row">
+          <h2><span class="number">#</span><span class="en">Latest Posts</span><span class="fa">تازه‌ترین نوشته‌ها</span></h2>
+          <a class="section-more-link" href="blog.html"><span class="en">All posts →</span><span class="fa">همه نوشته‌ها ←</span></a>
+        </div>
+        <div id="home-blog-container" aria-live="polite">
           <article class="essay-item">
             <div class="essay-item-head">
               <a class="essay-title-link" href="posts/university-years.html"><span class="en">Looking Back at My University Years: From Robat Karim and IPhSA to Arshid Tech</span><span class="fa">مرور دوران دانشجویی؛ از رباط کریم و ایفسا تا آرشید تک</span></a>
@@ -110,7 +114,7 @@
 
     <footer class="site-footer">
       <span><span class="en">© 2026 Aref Asadi</span><span class="fa">© ۱۴۰۵ عارف اسدی</span></span>
-      <span><a href="feed.xml">RSS</a> · <a href="about.html"><span class="en">About</span><span class="fa">درباره من</span></a> · <a href="contact.html"><span class="en">Contact</span><span class="fa">ارتباط با من</span></a></span>
+      <span><a href="feed.xml">RSS</a> · <a href="blog.html"><span class="en">Blog</span><span class="fa">وبلاگ</span></a> · <a href="about.html"><span class="en">About</span><span class="fa">درباره من</span></a> · <a href="contact.html"><span class="en">Contact</span><span class="fa">ارتباط با من</span></a></span>
     </footer>
   </div>
 
@@ -119,8 +123,8 @@
     (function () {
       let cachedPosts = [];
 
-      function renderPosts(posts) {
-        const container = document.getElementById("blog-list-container");
+      function renderLatestPosts(posts) {
+        const container = document.getElementById("home-blog-container");
         if (!container) return;
         const isPersian = document.documentElement.lang === "fa";
 
@@ -129,16 +133,20 @@
           return;
         }
 
-        container.innerHTML = posts.map(function (post) {
+        container.innerHTML = posts.slice(0, 3).map(function (post) {
           const title = window.SiteBlog.escapeHtml(isPersian ? post.title_fa : post.title_en);
           const excerpt = window.SiteBlog.escapeHtml(window.SiteBlog.makeExcerpt(post, isPersian));
           const formattedDate = window.SiteBlog.escapeHtml(window.SiteBlog.formatDisplayDate(post.date, isPersian));
+          const catLabel = window.SiteBlog.escapeHtml(window.SiteBlog.translateCategory(post.category, isPersian));
           const url = window.SiteBlog.getPostUrl(post);
           return `
             <article class="essay-item">
               <div class="essay-item-head">
                 <a class="essay-title-link" href="${url}">${title}</a>
-                <span class="entry-meta"><time datetime="${window.SiteBlog.escapeHtml(post.date)}">${formattedDate}</time></span>
+                <span class="entry-meta">
+                  <time datetime="${window.SiteBlog.escapeHtml(post.date)}">${formattedDate}</time>
+                  ${catLabel ? `<span class="essay-badge">${catLabel}</span>` : ""}
+                </span>
               </div>
               <p class="essay-excerpt">${excerpt}</p>
             </article>
@@ -148,11 +156,11 @@
 
       window.SiteBlog.fetchAllBlogPosts().then(function (posts) {
         cachedPosts = posts;
-        renderPosts(posts);
+        renderLatestPosts(posts);
       });
 
       window.addEventListener("site:languagechange", function () {
-        if (cachedPosts.length) renderPosts(cachedPosts);
+        if (cachedPosts.length) renderLatestPosts(cachedPosts);
       });
     })();
   </script>
