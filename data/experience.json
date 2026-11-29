@@ -8,12 +8,12 @@
       "period_en": "Jul 2026 – Present",
       "period_fa": "تیر ۱۴۰۵ – تاکنون",
       "bullets_en": [
-        "Founded and leading a technology and AI-driven venture focused on digital health, pharmaceutical, and web solutions.",
-        "Architecting and deploying clinical and educational platforms, including GeriaPharm and RheumaPharm."
+        "Founded a healthcare technology venture building vertical and horizontal software to solve real clinical and educational bottlenecks.",
+        "Shipped GeriaPharm (AI-assisted geriatric pharmacotherapy reference), RheumaPharm, AntibioticPlay, Pharmacochem (medicinal chemistry escape-room game), and Hamrah-IV (offline IV drug compatibility mobile app)."
       ],
       "bullets_fa": [
-        "بنیان‌گذاری و راهبری یک مجموعه فناورانه و مبتنی بر هوش مصنوعی با تمرکز بر سلامت دیجیتال، داروسازی و وب.",
-        "طراحی و پیاده‌سازی پلتفرم‌های بالینی و آموزشی از جمله جریافارم و روماتوفارم."
+        "راه‌اندازی و راهبری یک مجموعه فناوری سلامت برای توسعه نرم‌افزارهای تخصصی و حل گلوگاه‌های واقعی بالینی و آموزشی.",
+        "توسعه و انتشار جریافارم (مرجع دارودرمانی سالمندان با دستیار هوش مصنوعی)، رومافارم، آنتی‌بیوتیک‌پلی، فارماکوکم و اپلیکیشن آفلاین همراه IV."
       ],
       "show_in_pdf": true
     },
@@ -25,10 +25,10 @@
       "period_en": "Oct 2025 – Jun 2026",
       "period_fa": "مهر ۱۴۰۴ – خرداد ۱۴۰۵",
       "bullets_en": [
-        "Led project execution workflows and created targeted content strategies to support startup growth and user engagement."
+        "Executed research and academic projects (including elite military service reduction projects and university theses), wrote SEO-optimized blog content, and built workflow automations."
       ],
       "bullets_fa": [
-        "هدایت جریان‌های اجرای پروژه و طراحی راهبرد محتوا برای رشد استارتاپ و تعامل کاربران."
+        "اجرای پروژه‌های پژوهشی و دانشگاهی (از جمله پروژه‌های کسر خدمت، سرباز نخبگی و پایان‌نامه‌های دانشجویی)، تولید محتوای سئوشده و کار روی خودکارسازی فرآیندها."
       ],
       "show_in_pdf": true
     },
@@ -40,10 +40,10 @@
       "period_en": "Sep 2024 – Sep 2025",
       "period_fa": "شهریور ۱۴۰۳ – شهریور ۱۴۰۴",
       "bullets_en": [
-        "Founded and managed an early-stage startup, overseeing product ideation, business modeling, and operations over a one-year lifecycle."
+        "Founded an early-stage group-buying startup aimed at localizing the Pinduoduo model; led ideation, business modeling, co-founder recruitment, and operational execution."
       ],
       "bullets_fa": [
-        "بنیان‌گذاری و مدیریت یک استارتاپ نوپا؛ از ایده‌پردازی محصول و مدل کسب‌وکار تا اجرای عملیات در یک دوره یک‌ساله."
+        "راه‌اندازی استارتاپ خرید گروهی با هدف بومی‌سازی مدل پیندودو (Pinduoduo)؛ مسئول ایده‌پردازی، طراحی مدل کسب‌وکار، جذب هم‌بنیان‌گذار و اجرای عملیات."
       ],
       "show_in_pdf": true
     },
@@ -55,10 +55,10 @@
       "period_en": "Dec 2023 – Sep 2024",
       "period_fa": "آذر ۱۴۰۲ – شهریور ۱۴۰۳",
       "bullets_en": [
-        "Co-founded a health-focused startup, driving product strategy, team coordination, and early-stage market validation."
+        "Co-founded a HealthTech media and community initiative; handled website setup, graphic design, blogging, event coordination, internal systems, and speaker/contributor outreach."
       ],
       "bullets_fa": [
-        "هم‌بنیان‌گذاری یک استارتاپ سلامت‌محور، هدایت راهبرد محصول، هماهنگی تیم و اعتبارسنجی اولیه بازار."
+        "هم‌بنیان‌گذاری یک ابتکار رسانه‌ای و جامعه‌محور در حوزه سلامت دیجیتال؛ از راه‌اندازی سایت، طراحی گرافیک و وبلاگ‌نویسی تا برگزاری جلسات، راه‌اندازی سیستم‌های داخلی و ارتباط با مدرسان و مشارکت‌کنندگان."
       ],
       "show_in_pdf": true
     },
@@ -70,10 +70,10 @@
       "period_en": "Oct 2023 – Nov 2023",
       "period_fa": "مهر ۱۴۰۲ – آبان ۱۴۰۲",
       "bullets_en": [
-        "Transitioned from internship to part-time product management, assisting in product roadmap execution and feature prioritization."
+        "Transitioned from internship to part-time APM; led product research, user interviews, pain-point discovery, problem-solution fit, feedback loops, and alignment with the engineering team."
       ],
       "bullets_fa": [
-        "ارتقا از دوره کارآموزی به مدیریت محصول پاره‌وقت و مشارکت در اجرای نقشه راه محصول و اولویت‌بندی قابلیت‌ها."
+        "ارتقا از دوره کارآموزی به دستیار مدیر محصول؛ تمرکز بر پروداکت ریسرچ، مصاحبه با کاربر و کشف مسئله، هم‌راستاسازی راه‌حل با نیاز کاربر، دریافت بازخورد و انتقال دقیق نیازمندی‌ها به تیم فنی."
       ],
       "show_in_pdf": true
     },
@@ -85,25 +85,25 @@
       "period_en": "Aug 2023 – Sep 2023",
       "period_fa": "مرداد ۱۴۰۲ – شهریور ۱۴۰۲",
       "bullets_en": [
-        "Assisted with user feedback synthesis, sprint tracking, and early feature scoping for digital product initiatives."
+        "Learned core product discovery, design principles, user research, feedback synthesis, and sprint coordination alongside product and technical teams."
       ],
       "bullets_fa": [
-        "همکاری در تحلیل بازخورد کاربران، پیگیری اسپرینت‌ها و تعریف اولیه قابلیت‌های محصول."
+        "یادگیری عملی اصول طراحی و ساخت محصول، ریسرچ، تحلیل بازخورد کاربران و هماهنگی با تیم‌های محصول و فنی."
       ],
       "show_in_pdf": false
     },
     {
-      "role_en": "Market Researcher (Intern)",
-      "role_fa": "کارآموز تحقیقات بازار",
+      "role_en": "Market Research & Data Analytics (Intern)",
+      "role_fa": "کارآموز تحقیقات بازار و تحلیل داده",
       "company_en": "ARAS Pharmaceutical",
       "company_fa": "داروسازی ارس",
       "period_en": "Jul 2023 – Oct 2023",
       "period_fa": "تیر ۱۴۰۲ – مهر ۱۴۰۲",
       "bullets_en": [
-        "Conducted pharmaceutical market landscape analysis, competitor benchmarking, and product positioning research."
+        "Cleaned national pharmaceutical statistical yearbook datasets using Python and built executive Power BI dashboards, actionable market insights, and management presentations."
       ],
       "bullets_fa": [
-        "تحلیل فضای بازار دارویی، بررسی رقبا و پژوهش برای جایگاه‌یابی محصولات دارویی."
+        "پاکسازی داده‌های آمارنامه‌های دارویی با پایتون و ساخت داشبوردهای مدیریتی در پاور بی‌آی برای استخراج بینش‌های کاربردی بازار و تهیه ارائه‌های مدیریتی."
       ],
       "show_in_pdf": true
     },
@@ -115,25 +115,25 @@
       "period_en": "Mar 2023 – Oct 2023 · Contract",
       "period_fa": "اسفند ۱۴۰۱ – مهر ۱۴۰۲ · قراردادی",
       "bullets_en": [
-        "Led scientific associations within a network of science Olympiad medalists, top entrance exam ranks, and scientific elites."
+        "Led the Data Science and Pharmacy scientific associations within a national network of science Olympiad medalists, top entrance exam ranks, and academic elites."
       ],
       "bullets_fa": [
-        "مدیریت انجمن‌های علمی در شبکه‌ای از مدال‌آوران المپیادهای علمی، رتبه‌های برتر کنکور و نخبگان علمی."
+        "مدیریت و فعالیت در انجمن‌های علوم داده و داروسازی در شبکه‌ای از مدال‌آوران المپیادهای علمی، رتبه‌های برتر کنکور و نخبگان علمی."
       ],
       "show_in_pdf": true
     },
     {
-      "role_en": "Scientific Team Member",
-      "role_fa": "عضو تیم علمی",
+      "role_en": "Teaching Assistant & Scientific Team Member",
+      "role_fa": "دستیار آموزشی (TA) و عضو تیم علمی",
       "company_en": "CS50x Iran",
-      "company_fa": "دوره علوم کامپیوتر هاروارد در ایران",
+      "company_fa": "دوره علوم کامپیوتر هاروارد در ایران (CS50x)",
       "period_en": "Apr 2023 – Jul 2023 · Freelance",
       "period_fa": "فروردین ۱۴۰۲ – تیر ۱۴۰۲ · آزاد",
       "bullets_en": [
-        "Supported learners with problem sets, algorithmic thinking, and programming fundamentals."
+        "Prepared curriculum materials for upcoming cohorts and supported learners with problem sets, algorithmic thinking, and programming fundamentals."
       ],
       "bullets_fa": [
-        "پشتیبانی علمی از دانشجویان در حل تمرین‌ها، تفکر الگوریتمی و مبانی برنامه‌نویسی."
+        "آماده‌سازی محتوای آموزشی دوره‌های بعدی و پشتیبانی و راهنمایی شرکت‌کنندگان در حل تمرین‌ها و مبانی علوم کامپیوتر."
       ],
       "show_in_pdf": false
     },
@@ -141,11 +141,11 @@
       "role_en": "Graphic Designer (Part-Time)",
       "role_fa": "طراح گرافیک (پاره‌وقت)",
       "company_en": "StuUp",
-      "company_fa": "استواپ",
+      "company_fa": "استوآپ",
       "period_en": "Jan 2023 – Mar 2023",
       "period_fa": "دی ۱۴۰۱ – اسفند ۱۴۰۱",
       "bullets_en": [
-        "Designed visual communication assets and graphics for student entrepreneurship programs."
+        "Designed visual communication assets and social media graphics for student entrepreneurship programs."
       ],
       "bullets_fa": [
         "طراحی محتوای بصری و گرافیکی برای برنامه‌ها و رویدادهای کارآفرینی دانشجویی."
@@ -153,17 +153,17 @@
       "show_in_pdf": false
     },
     {
-      "role_en": "Team Member (Part-Time)",
-      "role_fa": "عضو تیم (پاره‌وقت)",
+      "role_en": "Operations Team Member (First Wave)",
+      "role_fa": "عضو تیم اجرایی (دور اول جذب عضو)",
       "company_en": "TieUp",
       "company_fa": "تای‌آپ",
       "period_en": "Sep 2022 – Mar 2023",
       "period_fa": "شهریور ۱۴۰۱ – اسفند ۱۴۰۱",
       "bullets_en": [
-        "Contributed to a talent management startup focused on recruitment and training in the health system."
+        "Joined in the first recruitment wave after the founders at a health-system talent management startup, handling cross-functional operational tasks."
       ],
       "bullets_fa": [
-        "همکاری در استارتاپ مدیریت استعداد فعال در جذب و آموزش تخصصی نظام سلامت برای اتصال کارجویان و کارفرمایان."
+        "همکاری در دور اول جذب عضو پس از بنیان‌گذاران در یک استارتاپ مدیریت استعداد نظام سلامت و انجام طیف گسترده‌ای از کارهای اجرایی."
       ],
       "show_in_pdf": false
     },
@@ -175,20 +175,20 @@
       "period_en": "Feb 2022 – Jul 2022",
       "period_fa": "بهمن ۱۴۰۰ – تیر ۱۴۰۱",
       "bullets_en": [
-        "Assisted with startup ecosystem outreach, event communications, and community coordination."
+        "Assisted with outreach to instructors and ecosystem partners, event announcements, and community communications."
       ],
       "bullets_fa": [
-        "همکاری در ارتباطات اکوسیستم استارتاپی، اطلاع‌رسانی رویدادها و هماهنگی جامعه کارآفرینی."
+        "ارتباط با مدرسان و افراد مختلف اکوسیستم استارتاپی و همکاری در اطلاع‌رسانی رویدادها."
       ],
       "show_in_pdf": false
     }
   ],
   "volunteer": [
     {
-      "role_en": "Internal Relations Chairperson",
-      "role_fa": "رئیس روابط داخلی",
-      "org_en": "IPhSA Iran",
-      "org_fa": "انجمن دانشجویان داروسازی ایران",
+      "role_en": "Internal Relations Chairperson (Deputy Secretary-General)",
+      "role_fa": "دبیر روابط داخلی (تقریباً نایب‌دبیرکل)",
+      "org_en": "IPhSA Iran — Coordinated national events, built an active-member database & documentation, reactivated dormant chapters, improved Member of the Month, and grew membership",
+      "org_fa": "انجمن دانشجویان داروسازی ایران (ایفسا) — برنامه‌ریزی و نظارت رویدادهای کشوری، ساخت بانک اطلاعاتی و مستندسازی اعضا، فعال‌سازی انجمن‌های زیرمجموعه، بهبود انتخاب عضو برتر ماه و افزایش جذب عضو",
       "period_en": "Mar 2023 – Sep 2024",
       "period_fa": "اسفند ۱۴۰۱ – شهریور ۱۴۰۳",
       "show_in_pdf": true
@@ -196,8 +196,8 @@
     {
       "role_en": "Representative in Alborz UMS",
       "role_fa": "نماینده دانشگاه علوم پزشکی البرز",
-      "org_en": "Surena Pharmed",
-      "org_fa": "سورنا فارمد",
+      "org_en": "Surena Pharmed — Promoted educational courses and workshops at the pharmacy faculty",
+      "org_fa": "سورنا فارمد — اطلاع‌رسانی و تبلیغ دوره‌های آموزشی در دانشکده داروسازی",
       "period_en": "Nov 2020 – Sep 2024",
       "period_fa": "آبان ۱۳۹۹ – شهریور ۱۴۰۳",
       "show_in_pdf": true
@@ -205,35 +205,17 @@
     {
       "role_en": "Head of Public Relations",
       "role_fa": "سرپرست روابط عمومی",
-      "org_en": "Pharmacy Mentoring Office, Alborz UMS",
-      "org_fa": "دفتر منتورینگ دانشکده داروسازی البرز",
-      "period_en": "Apr 2022 – Sep 2023",
-      "period_fa": "فروردین ۱۴۰۱ – شهریور ۱۴۰۲",
+      "org_en": "Pharmacy Mentoring Office & Research Committee, Alborz UMS — Redesigned workshop poster templates and led event outreach",
+      "org_fa": "دفتر منتورینگ و کمیته تحقیقات دانشکده داروسازی البرز — بازطراحی قالب پوسترهای دوره‌ها و کارگاه‌ها و مدیریت اطلاع‌رسانی",
+      "period_en": "Jan 2022 – Sep 2023",
+      "period_fa": "دی ۱۴۰۰ – شهریور ۱۴۰۲",
       "show_in_pdf": true
     },
     {
-      "role_en": "Head of Public Relations",
-      "role_fa": "سرپرست روابط عمومی",
-      "org_en": "Pharmacy Students' Research Committee, Alborz UMS",
-      "org_fa": "کمیته تحقیقات دانشجویی داروسازی البرز",
-      "period_en": "Jan 2022 – Sep 2023",
-      "period_fa": "دی ۱۴۰۰ – شهریور ۱۴۰۲",
-      "show_in_pdf": false
-    },
-    {
-      "role_en": "Social Media Coordinator",
-      "role_fa": "هماهنگ‌کننده شبکه‌های اجتماعی",
-      "org_en": "IPhSA Iran",
-      "org_fa": "انجمن دانشجویان داروسازی ایران",
-      "period_en": "Apr 2022 – Mar 2023",
-      "period_fa": "فروردین ۱۴۰۱ – اسفند ۱۴۰۱",
-      "show_in_pdf": false
-    },
-    {
-      "role_en": "Policy Team Member",
-      "role_fa": "عضو تیم سیاست‌گذاری",
-      "org_en": "IPhSA Iran",
-      "org_fa": "انجمن دانشجویان داروسازی ایران",
+      "role_en": "Social Media Manager & Policy Team Member",
+      "role_fa": "مسئول شبکه‌های اجتماعی و عضو تیم سیاست‌گذاری",
+      "org_en": "IPhSA Iran — Led digital marketing, social media administration, and organizational problem-solving",
+      "org_fa": "انجمن دانشجویان داروسازی ایران (ایفسا) — دیجیتال مارکتینگ، مدیریت شبکه‌های اجتماعی و تدوین راه‌حل برای چالش‌های انجمن",
       "period_en": "Apr 2022 – Mar 2023",
       "period_fa": "فروردین ۱۴۰۱ – اسفند ۱۴۰۱",
       "show_in_pdf": false
@@ -241,46 +223,28 @@
     {
       "role_en": "Executive Assistant",
       "role_fa": "دستیار اجرایی",
-      "org_en": "ABZUMS' English Club",
-      "org_fa": "کلوپ زبان انگلیسی دانشگاه علوم پزشکی البرز",
-      "period_en": "Apr 2022 – Mar 2023",
-      "period_fa": "فروردین ۱۴۰۱ – اسفند ۱۴۰۱",
-      "show_in_pdf": false
-    },
-    {
-      "role_en": "Executive Assistant",
-      "role_fa": "دستیار اجرایی",
-      "org_en": "USERN",
-      "org_fa": "شبکه جهانی آموزش و پژوهش‌های علمی یوسرن",
+      "org_en": "USERN, MAIA & ABZUMS English Club — Content production, workshop execution, speaker coordination, permits, and certificates",
+      "org_fa": "یوسرن، انجمن هوش مصنوعی پزشکی (مایا) و انجمن زبان دانشگاه علوم پزشکی البرز — تولید محتوا، برگزاری کارگاه، ارتباط با مدرسان، پیگیری مجوزها و صدور گواهی",
       "period_en": "Feb 2022 – Mar 2023",
       "period_fa": "بهمن ۱۴۰۰ – اسفند ۱۴۰۱",
       "show_in_pdf": true
     },
     {
-      "role_en": "Headmaster",
-      "role_fa": "مدیرمسئول",
-      "org_en": "Zange Tafrih Publication",
-      "org_fa": "نشریه زنگ تفریح",
+      "role_en": "Founder & Editor-in-Chief",
+      "role_fa": "بنیان‌گذار و مدیرمسئول",
+      "org_en": "Zange Tafrih Student Publication — Launched and published Issue #1 and prepared Issue #2",
+      "org_fa": "نشریه دانشجویی زنگ تفریح — راه‌اندازی نشریه، انتشار شماره اول و آماده‌سازی شماره دوم",
       "period_en": "Dec 2021 – Nov 2022",
       "period_fa": "آذر ۱۴۰۰ – آبان ۱۴۰۱",
       "show_in_pdf": false
     },
     {
-      "role_en": "Graphic Designer",
-      "role_fa": "طراح گرافیک",
-      "org_en": "IPhSA Iran",
-      "org_fa": "انجمن دانشجویان داروسازی ایران",
+      "role_en": "Media & Design Committee Member (Alborz & National)",
+      "role_fa": "عضو کمیته مدیا و دیزاین (البرز و کشوری)",
+      "org_en": "IPhSA Iran — Poster design and video editing with Adobe Creative Suite across national pharmacy chapters",
+      "org_fa": "انجمن دانشجویان داروسازی ایران (ایفسا) — طراحی پوستر و تدوین ویدئو با نرم‌افزارهای ادوبی در سطح دانشکده و کشور",
       "period_en": "Nov 2020 – Oct 2022",
       "period_fa": "آبان ۱۳۹۹ – مهر ۱۴۰۱",
-      "show_in_pdf": false
-    },
-    {
-      "role_en": "Event Assistant",
-      "role_fa": "دستیار رویداد",
-      "org_en": "Medical Artificial Intelligence Association",
-      "org_fa": "انجمن هوش مصنوعی پزشکی",
-      "period_en": "Feb – Jun 2022",
-      "period_fa": "بهمن ۱۴۰۰ – خرداد ۱۴۰۱",
       "show_in_pdf": false
     }
   ]
