@@ -1,0 +1,66 @@
+{
+  "projects": [
+    {
+      "name_en": "GeriaPharm",
+      "name_fa": "جریافارم (GeriaPharm)",
+      "links": [
+        { "label_en": "geriapharm.arshid.tech", "label_fa": "geriapharm.arshid.tech", "url": "https://geriapharm.arshid.tech/" },
+        { "label_en": "mirror", "label_fa": "نسخه پشتیبان", "url": "https://geriapharm.onrender.com/" }
+      ],
+      "description_en": "Specialized geriatric pharmacy web platform designed to assist healthcare professionals and students with medication management, Beers criteria screening, and safer prescribing in elderly patients.",
+      "description_fa": "پلتفرم تخصصی داروسازی سالمندان که برای کمک به متخصصان و دانشجویان علوم پزشکی در مدیریت دارویی، پایش تداخلات بر اساس معیار بیرز و تجویز ایمن‌تر در بیماران سالمند طراحی شده است.",
+      "show_in_pdf": true
+    },
+    {
+      "name_en": "RheumaPharm",
+      "name_fa": "روماتوفارم (RheumaPharm)",
+      "links": [
+        { "label_en": "rheumapharm.arshid.tech", "label_fa": "rheumapharm.arshid.tech", "url": "https://rheumapharm.arshid.tech/" }
+      ],
+      "description_en": "Web-based clinical decision support and educational tool focused on rheumatology pharmacotherapy, DMARDs, biologics, and monitoring protocols.",
+      "description_fa": "ابزار تصمیم‌یار بالینی و آموزشی مبتنی بر وب با تمرکز بر دارودرمانی بیماری‌های روماتولوژی، داروهای تعدیل‌کننده بیماری، داروهای بیولوژیک و پروتکل‌های پایش.",
+      "show_in_pdf": true
+    },
+    {
+      "name_en": "Antibiotic Play",
+      "name_fa": "آنتی‌بیوتیک پلی (Antibiotic Play)",
+      "links": [
+        { "label_en": "antibioticplay.ir", "label_fa": "antibioticplay.ir", "url": "https://antibioticplay.ir/" }
+      ],
+      "description_en": "Interactive educational web platform aimed at simplifying antimicrobial stewardship and empirical antibiotic selection through engaging clinical learning mechanics.",
+      "description_fa": "پلتفرم آموزشی تعاملی با هدف ساده‌سازی مدیریت مصرف آنتی‌میکروبیال‌ها و انتخاب منطقی آنتی‌بیوتیک با روش‌های یادگیری تعاملی.",
+      "show_in_pdf": true
+    },
+    {
+      "name_en": "Hamrah IV",
+      "name_fa": "همراه تزریقی (Hamrah IV)",
+      "links": [
+        { "label_en": "GitHub", "label_fa": "مخزن گیت‌هاب", "url": "https://github.com/aref-asadi/IV-Drug-Compatibility" }
+      ],
+      "description_en": "Specialized clinical application designed for intravenous (IV) drug Y-site compatibility, dilution, stability, and safe parenteral administration guidance.",
+      "description_fa": "اپلیکیشن تخصصی بالینی برای بررسی سازگاری داروهای تزریقی وریدی، راهنمای رقیق‌سازی، پایداری و تجویز ایمن داروها.",
+      "show_in_pdf": true
+    },
+    {
+      "name_en": "StartupLab & PubLab",
+      "name_fa": "استارتاپ‌لب و پاب‌لب",
+      "links": [
+        { "label_en": "startuplab.site", "label_fa": "startuplab.site", "url": "https://startuplab.site/" },
+        { "label_en": "publab.startuplab.site", "label_fa": "publab.startuplab.site", "url": "https://publab.startuplab.site/" }
+      ],
+      "description_en": "Full-featured WordPress platforms designed and deployed for startup incubation and scientific publishing initiatives.",
+      "description_fa": "پلتفرم‌های کامل وردپرسی طراحی و استقرار یافته برای برنامه‌های شتاب‌دهی استارتاپ‌ها و نشر علمی.",
+      "show_in_pdf": false
+    },
+    {
+      "name_en": "Nota",
+      "name_fa": "نوتا (Nota)",
+      "links": [
+        { "label_en": "GitHub", "label_fa": "مخزن گیت‌هاب", "url": "https://github.com/aref-asadi/nota" }
+      ],
+      "description_en": "Software tool built around personal productivity, structured note-taking, and daily workflows.",
+      "description_fa": "ابزار نرم‌افزاری ساخته‌شده برای بهره‌وری شخصی، یادداشت‌برداری ساختاریافته و مدیریت کارهای روزمره.",
+      "show_in_pdf": false
+    }
+  ]
+}

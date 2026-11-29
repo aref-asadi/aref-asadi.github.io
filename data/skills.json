@@ -1,0 +1,52 @@
+{
+  "technical_groups": [
+    {
+      "title_en": "AI & Data Science",
+      "title_fa": "هوش مصنوعی و علم داده",
+      "items": [
+        { "en": "AI Integration", "fa": "یکپارچه‌سازی هوش مصنوعی" },
+        { "en": "LLM Applications", "fa": "اپلیکیشن‌های مدل زبانی" },
+        { "en": "Prompt Engineering", "fa": "مهندسی پرامپت" },
+        { "en": "Data Analysis", "fa": "تحلیل داده" },
+        { "en": "Python", "fa": "پایتون" },
+        { "en": "SQL", "fa": "پایگاه داده" }
+      ]
+    },
+    {
+      "title_en": "Web & App Development",
+      "title_fa": "توسعه وب و اپلیکیشن",
+      "items": [
+        { "en": "Full-Stack Web", "fa": "توسعه فول‌استک وب" },
+        { "en": "React & TypeScript", "fa": "ری‌اکت و تایپ‌اسکریپت" },
+        { "en": "Tailwind CSS", "fa": "تیلویند" },
+        { "en": "Django", "fa": "جنگو" },
+        { "en": "React Native / Expo", "fa": "ری‌اکت نیتیو" },
+        { "en": "SQLite", "fa": "اس‌کیوال‌لایت" },
+        { "en": "WordPress", "fa": "وردپرس" },
+        { "en": "UI/UX Design", "fa": "طراحی رابط و تجربه کاربری" }
+      ]
+    },
+    {
+      "title_en": "Tools, Analytics & Media",
+      "title_fa": "ابزارها، تحلیل و رسانه",
+      "items": [
+        { "en": "Power BI", "fa": "پاور بی‌آی" },
+        { "en": "Git & GitHub", "fa": "گیت و گیت‌هاب" },
+        { "en": "Office & Google Workspace", "fa": "مجموعه آفیس و گوگل" },
+        { "en": "Photoshop", "fa": "فتوشاپ" },
+        { "en": "Premiere", "fa": "پریمیر" }
+      ]
+    }
+  ],
+  "soft_skills": [
+    { "en": "Startup Leadership", "fa": "رهبری استارتاپ و کارآفرینی" },
+    { "en": "Product & Project Management", "fa": "مدیریت محصول و پروژه" },
+    { "en": "Strategic Thinking", "fa": "تفکر راهبردی و حل مسئله" },
+    { "en": "Public Speaking & Networking", "fa": "سخنرانی، داستان‌سرایی و شبکه‌سازی" }
+  ],
+  "languages": [
+    { "name_en": "Persian", "name_fa": "فارسی", "level_en": "Native", "level_fa": "زبان مادری" },
+    { "name_en": "Turkish", "name_fa": "ترکی", "level_en": "Native", "level_fa": "زبان مادری" },
+    { "name_en": "English", "name_fa": "انگلیسی", "level_en": "Professional Working Proficiency", "level_fa": "تسلط حرفه‌ای کاری" }
+  ]
+}

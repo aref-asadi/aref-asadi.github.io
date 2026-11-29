@@ -1,0 +1,94 @@
+{
+  "degrees": [
+    {
+      "title_en": "Doctor of Pharmacy (PharmD)",
+      "title_fa": "دکترای حرفه‌ای داروسازی",
+      "institution_en": "Alborz University of Medical Sciences (ABZUMS)",
+      "institution_fa": "دانشگاه علوم پزشکی البرز",
+      "period_en": "Sep 2020 – Present",
+      "period_fa": "مهر ۱۳۹۹ – تاکنون"
+    },
+    {
+      "title_en": "High School Diploma — Experimental Sciences",
+      "title_fa": "دیپلم علوم تجربی",
+      "institution_en": "Shahid Rajaei NODET (Sampad) High School, Islamshahr",
+      "institution_fa": "دبیرستان استعدادهای درخشان شهید رجایی اسلامشهر",
+      "period_en": "Sep 2013 – Aug 2019",
+      "period_fa": "مهر ۱۳۹۲ – مرداد ۱۳۹۸"
+    }
+  ],
+  "certifications": [
+    {
+      "title_en": "CS50’s Introduction to Programming with Python (CS50P)",
+      "title_fa": "مبانی برنامه‌نویسی با پایتون (CS50P)",
+      "issuer_en": "Harvard / CS50",
+      "issuer_fa": "دانشگاه هاروارد",
+      "date_en": "Aug 2023",
+      "date_fa": "مرداد ۱۴۰۲",
+      "show_in_pdf": true
+    },
+    {
+      "title_en": "CS50’s Introduction to Computer Science (CS50x)",
+      "title_fa": "مبانی علوم کامپیوتر (CS50x)",
+      "issuer_en": "Harvard / CS50",
+      "issuer_fa": "دانشگاه هاروارد",
+      "date_en": "Jul 2023",
+      "date_fa": "تیر ۱۴۰۲",
+      "show_in_pdf": true
+    },
+    {
+      "title_en": "IBM Data Science Professional Certificate",
+      "title_fa": "گواهینامه حرفه‌ای علم داده آی‌بی‌ام",
+      "issuer_en": "Coursera / IBM",
+      "issuer_fa": "کورسرا",
+      "date_en": "Nov 2022",
+      "date_fa": "آبان ۱۴۰۱",
+      "show_in_pdf": true
+    },
+    {
+      "title_en": "AI for Everyone",
+      "title_fa": "هوش مصنوعی برای همه",
+      "issuer_en": "Coursera / DeepLearning.AI",
+      "issuer_fa": "کورسرا",
+      "date_en": "Jun 2022",
+      "date_fa": "خرداد ۱۴۰۱",
+      "show_in_pdf": true
+    },
+    {
+      "title_en": "Machine Learning, from Principles to Applications",
+      "title_fa": "یادگیری ماشین، از اصول تا کاربرد",
+      "issuer_en": "Interdisciplinary Schools",
+      "issuer_fa": "مدارس میان‌رشته‌ای",
+      "date_en": "Jun 2022",
+      "date_fa": "خرداد ۱۴۰۱",
+      "show_in_pdf": false
+    },
+    {
+      "title_en": "Artificial Intelligence: From Brain Imaging Data Analysis to Neural Networking",
+      "title_fa": "هوش مصنوعی: از تحلیل داده‌های تصویربرداری مغز تا شبکه‌های عصبی",
+      "issuer_en": "GABA Neuroscience Association",
+      "issuer_fa": "انجمن علوم اعصاب گابا",
+      "date_en": "Apr 2022",
+      "date_fa": "فروردین ۱۴۰۱",
+      "show_in_pdf": false
+    },
+    {
+      "title_en": "Marketing & Sales in Cosmetic Products",
+      "title_fa": "بازاریابی و فروش محصولات آرایشی و بهداشتی",
+      "issuer_en": "Surena Pharmed",
+      "issuer_fa": "سورنا فارمد",
+      "date_en": "Feb 2022",
+      "date_fa": "بهمن ۱۴۰۰",
+      "show_in_pdf": false
+    },
+    {
+      "title_en": "Novel Management Techniques for Young Leaders",
+      "title_fa": "تکنیک‌های نوین مدیریت برای رهبران جوان",
+      "issuer_en": "Surena Pharmed",
+      "issuer_fa": "سورنا فارمد",
+      "date_en": "Dec 2021",
+      "date_fa": "آذر ۱۴۰۰",
+      "show_in_pdf": false
+    }
+  ]
+}
