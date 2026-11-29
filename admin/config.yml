@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: contrarianist/aref-asadi.github.io
+  repo: aref-asadi/aref-asadi.github.io
   branch: main
 
 site_url: "https://aref-asadi.github.io"

@@ -5,7 +5,7 @@
 
   const BASE_PATH = root.dataset.basePath || "";
   const SITE_URL = "https://aref-asadi.github.io";
-  const GITHUB_OWNER = "contrarianist";
+  const GITHUB_OWNER = "aref-asadi";
   const GITHUB_REPO = "aref-asadi.github.io";
   const GITHUB_BRANCH = "main";
 
@@ -68,12 +68,12 @@
   setTheme(savedTheme === "dark" ? "dark" : "light", false);
   setLanguage(savedLanguage === "fa" ? "fa" : "en", false);
 
-  // Highlight active navigation link (Home, About, Contact)
+  // Highlight active navigation link (Home, Blog, About, Contact)
   const currentPath = window.location.pathname.split("/").pop() || "index.html";
   const isPostPage = currentPath === "post.html" || window.location.pathname.includes("/posts/");
   document.querySelectorAll(".nav-bar a").forEach(function (link) {
     const href = (link.getAttribute("href") || "").replace(/^\.\.\//, "");
-    if (href === currentPath || (isPostPage && href === "index.html")) {
+    if (href === currentPath || (isPostPage && href === "blog.html")) {
       link.setAttribute("aria-current", "page");
     }
   });
@@ -102,6 +102,21 @@
       );
   }
 
+  const CATEGORY_LABELS_FA = {
+    Essay: "جستار و یادداشت",
+    HealthTech: "سلامت دیجیتال",
+    "AI & Software": "هوش مصنوعی و نرم‌افزار",
+    Startups: "استارتاپ",
+    Pharmacy: "داروسازی",
+    Notes: "یادداشت کوتاه",
+  };
+
+  function translateCategory(cat, isPersian) {
+    if (!cat) return "";
+    if (!isPersian) return cat;
+    return CATEGORY_LABELS_FA[cat] || cat;
+  }
+
   function formatDisplayDate(dateStr, isPersian) {
     if (!dateStr) return "";
     if (!isPersian) return dateStr;
@@ -116,6 +131,19 @@
       }).format(d);
     } catch (e) {
       return dateStr;
+    }
+  }
+
+  function getPostYear(dateStr, isPersian) {
+    if (!dateStr) return "";
+    const match = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return String(dateStr).slice(0, 4);
+    if (!isPersian) return match[1];
+    try {
+      const d = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+      return new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric" }).format(d);
+    } catch (e) {
+      return match[1];
     }
   }
 
@@ -160,8 +188,8 @@
   }
 
   async function fetchAllBlogPosts() {
-    const cacheKey = "pg_blog_posts_cache_v4";
-    const cacheTimeKey = "pg_blog_posts_cache_time_v4";
+    const cacheKey = "pg_blog_posts_cache_v5";
+    const cacheTimeKey = "pg_blog_posts_cache_time_v5";
     const now = Date.now();
 
     try {
@@ -313,7 +341,6 @@
 
   // Hydrate CMS-managed pages dynamically from data/*.json
   async function hydrateCmsPages() {
-    // 1. Home welcome paragraphs
     const homeBio = document.getElementById("home-bio-container");
     if (homeBio) {
       const profile = await fetchJsonSafe("data/profile.json");
@@ -327,7 +354,6 @@
       }
     }
 
-    // 2. About page bio
     const aboutBio = document.getElementById("about-bio-container");
     if (aboutBio) {
       const profile = await fetchJsonSafe("data/profile.json");
@@ -336,7 +362,6 @@
       }
     }
 
-    // 3. Experience & Volunteer
     const workList = document.getElementById("work-experience-list");
     const volList = document.getElementById("volunteer-list");
     if (workList || volList) {
@@ -385,7 +410,6 @@
       }
     }
 
-    // 4. Projects
     const projectsList = document.getElementById("projects-list");
     if (projectsList) {
       const data = await fetchJsonSafe("data/projects.json");
@@ -412,7 +436,6 @@
       }
     }
 
-    // 5. Education & Certifications
     const degreesList = document.getElementById("degrees-list");
     const certsList = document.getElementById("certs-list");
     if (degreesList || certsList) {
@@ -444,7 +467,6 @@
       }
     }
 
-    // 6. Skills & Languages
     const techContainer = document.getElementById("skills-technical-container");
     const softList = document.getElementById("skills-soft-list");
     const langList = document.getElementById("skills-languages-list");
@@ -487,7 +509,6 @@
       }
     }
 
-    // 7. Contact page
     const contactIntro = document.getElementById("contact-intro-container");
     const contactList = document.getElementById("contact-list-container");
     if (contactList) {
@@ -525,6 +546,8 @@
     makeExcerpt,
     escapeHtml,
     formatDisplayDate,
+    getPostYear,
+    translateCategory,
     getPostUrl,
     updatePostSeoMeta,
   };
