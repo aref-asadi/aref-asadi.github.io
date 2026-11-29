@@ -1,0 +1,300 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const SITE_URL = "https://aref-asadi.github.io";
+const BLOG_DIR = path.resolve("blog");
+const POSTS_DIR = path.resolve("posts");
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function escapeXml(str) {
+  return escapeHtml(str).replace(/'/g, "&apos;");
+}
+
+function renderInlineMarkdown(text) {
+  let s = escapeHtml(text);
+  s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+    const fixedUrl = url.startsWith("/assets/") ? `..${url}` : url;
+    return `<img src="${fixedUrl}" alt="${alt}" loading="lazy">`;
+  });
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
+  s = s.replace(/_([^_]+)_/g, "<em>$1</em>");
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  return s;
+}
+
+function renderMarkdown(md) {
+  if (!md) return "";
+  const lines = String(md).replace(/\r\n/g, "\n").split("\n");
+  const out = [];
+  let inList = false;
+
+  const closeList = () => {
+    if (inList) {
+      out.push("</ul>");
+      inList = false;
+    }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      closeList();
+      continue;
+    }
+    if (line.startsWith("### ")) {
+      closeList();
+      out.push(`<h3>${renderInlineMarkdown(line.slice(4))}</h3>`);
+    } else if (line.startsWith("## ")) {
+      closeList();
+      out.push(`<h2>${renderInlineMarkdown(line.slice(3))}</h2>`);
+    } else if (line.startsWith("> ")) {
+      closeList();
+      out.push(`<blockquote>${renderInlineMarkdown(line.slice(2))}</blockquote>`);
+    } else if (line.startsWith("- ") || line.startsWith("* ")) {
+      if (!inList) {
+        out.push("<ul>");
+        inList = true;
+      }
+      out.push(`<li>${renderInlineMarkdown(line.slice(2))}</li>`);
+    } else {
+      closeList();
+      out.push(`<p>${renderInlineMarkdown(line)}</p>`);
+    }
+  }
+  closeList();
+  return out.join("\n            ");
+}
+
+function makeExcerpt(post, isFa) {
+  const explicit = isFa ? post.summary_fa : post.summary_en;
+  if (explicit) return explicit;
+  const raw = (isFa ? post.body_fa : post.body_en) || "";
+  const plain = raw.replace(/[#>*_`[\]()]/g, "").trim();
+  return plain.length > 160 ? plain.slice(0, 160) + "…" : plain;
+}
+
+function buildPostHtml(post) {
+  const titleEn = post.title_en || post.title_fa || post.slug;
+  const titleFa = post.title_fa || titleEn;
+  const descEn = makeExcerpt(post, false);
+  const canonical = `${SITE_URL}/posts/${encodeURIComponent(post.slug)}.html`;
+  const keywords = post.keywords || "Aref Asadi, HealthTech, Pharmacy, AI";
+  const coverUrl = post.cover_image
+    ? post.cover_image.startsWith("http")
+      ? post.cover_image
+      : `${SITE_URL}${post.cover_image.startsWith("/") ? "" : "/"}${post.cover_image}`
+    : "";
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: titleEn,
+    alternativeHeadline: titleFa,
+    description: descEn,
+    datePublished: post.date || undefined,
+    inLanguage: ["en", "fa"],
+    author: { "@type": "Person", name: "Aref Asadi", url: `${SITE_URL}/` },
+    publisher: { "@type": "Person", name: "Aref Asadi" },
+    mainEntityOfPage: canonical,
+    ...(coverUrl ? { image: coverUrl } : {}),
+  };
+
+  return `<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light" data-base-path="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(titleEn)} — Aref Asadi</title>
+  <meta name="description" content="${escapeHtml(descEn)}">
+  <meta name="keywords" content="${escapeHtml(keywords)}">
+  <meta name="author" content="Aref Asadi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="${canonical}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aref Asadi">
+  <meta property="og:title" content="${escapeHtml(titleEn)} — Aref Asadi">
+  <meta property="og:description" content="${escapeHtml(descEn)}">
+  <meta property="og:url" content="${canonical}">
+  ${post.date ? `<meta property="article:published_time" content="${escapeHtml(post.date)}">` : ""}
+  ${coverUrl ? `<meta property="og:image" content="${escapeHtml(coverUrl)}">` : ""}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(titleEn)} — Aref Asadi">
+  <meta name="twitter:description" content="${escapeHtml(descEn)}">
+  <script type="application/ld+json">
+  ${JSON.stringify(jsonLd, null, 2)}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="sticky-top">
+      <div class="topline">
+        <span class="topline-label"><span class="en">Aref Asadi · Notebook</span><span class="fa">عارف اسدی · دفتر یادداشت</span></span>
+        <div class="controls">
+          <a class="pdf-btn" href="../resume-pdf.html" target="_blank" rel="noopener"><span class="en">PDF CV</span><span class="fa">رزومه PDF</span></a>
+          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark</span><span class="fa">تاریک</span></button>
+          <button id="language-toggle" type="button" lang="fa" aria-label="Switch language">فارسی</button>
+        </div>
+      </div>
+
+      <header class="top-nav-wrap">
+        <div class="brand-row">
+          <a class="site-brand" href="../blog.html"><span class="en">Aref's Notebook</span><span class="fa">دفتر یادداشت‌های عارف</span></a>
+          <div style="display: flex; gap: 12px; font-size: 11px;">
+            <a href="../blog.html"><span class="en">← All posts</span><span class="fa">همه نوشته‌ها →</span></a>
+            <a href="../index.html"><span class="en">Home</span><span class="fa">خانه</span></a>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <main class="pg-main">
+      <article>
+        <header class="page-header">
+          <h1><span class="en">${escapeHtml(titleEn)}</span><span class="fa">${escapeHtml(titleFa)}</span></h1>
+          <p class="subtitle">
+            <time datetime="${escapeHtml(post.date)}" id="post-date-display">${escapeHtml(post.date)}</time>
+          </p>
+        </header>
+
+        <div class="essay-body">
+          <div class="en">
+            ${renderMarkdown(post.body_en)}
+          </div>
+          <div class="fa">
+            ${renderMarkdown(post.body_fa)}
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span><a href="../blog.html"><span class="en">← Back to blog</span><span class="fa">بازگشت به وبلاگ →</span></a></span>
+      <span><a href="../index.html"><span class="en">Aref Asadi</span><span class="fa">عارف اسدی</span></a></span>
+    </footer>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      const el = document.getElementById("post-date-display");
+      function syncDate() {
+        if (!el || !window.SiteBlog) return;
+        const isFa = document.documentElement.lang === "fa";
+        el.textContent = window.SiteBlog.formatDisplayDate(el.getAttribute("datetime"), isFa);
+      }
+      syncDate();
+      window.addEventListener("site:languagechange", syncDate);
+    })();
+  </script>
+</body>
+</html>
+`;
+}
+
+function main() {
+  fs.mkdirSync(POSTS_DIR, { recursive: true });
+  const files = fs
+    .readdirSync(BLOG_DIR)
+    .filter((f) => f.endsWith(".json") && f !== "index.json");
+
+  const posts = [];
+  for (const file of files) {
+    const slug = file.replace(/\.json$/, "");
+    const raw = fs.readFileSync(path.join(BLOG_DIR, file), "utf8");
+    const data = JSON.parse(raw);
+    if (data.published === false) continue;
+
+    const post = {
+      slug,
+      title_en: data.title_en || data.title_fa || slug,
+      title_fa: data.title_fa || data.title_en || slug,
+      date: data.date || "",
+      published: true,
+      category: data.category || "Essay",
+      summary_en: data.summary_en || "",
+      summary_fa: data.summary_fa || "",
+      keywords: data.keywords || "",
+      cover_image: data.cover_image || "",
+      body_en: data.body_en || "",
+      body_fa: data.body_fa || "",
+      static_url: `posts/${slug}.html`,
+    };
+    posts.push(post);
+    fs.writeFileSync(path.join(POSTS_DIR, `${slug}.html`), buildPostHtml(post), "utf8");
+  }
+
+  posts.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+  const indexData = posts.map(({ body_en, body_fa, ...meta }) => meta);
+  fs.writeFileSync(path.join(BLOG_DIR, "index.json"), JSON.stringify(indexData, null, 2) + "\n", "utf8");
+
+  const today = new Date().toISOString().slice(0, 10);
+  const staticPages = [
+    { loc: "/", priority: "1.0" },
+    { loc: "/experience.html", priority: "0.8" },
+    { loc: "/projects.html", priority: "0.9" },
+    { loc: "/education.html", priority: "0.7" },
+    { loc: "/skills.html", priority: "0.7" },
+    { loc: "/contact.html", priority: "0.7" },
+    { loc: "/resume-pdf.html", priority: "0.8" },
+    { loc: "/blog.html", priority: "0.9" },
+  ];
+
+  const sitemapUrls = [
+    ...staticPages.map(
+      (p) => `  <url>\n    <loc>${SITE_URL}${p.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${p.priority}</priority>\n  </url>`
+    ),
+    ...posts.map(
+      (p) =>
+        `  <url>\n    <loc>${SITE_URL}/posts/${encodeURIComponent(p.slug)}.html</loc>\n    <lastmod>${p.date || today}</lastmod>\n    <priority>0.8</priority>\n  </url>`
+    ),
+  ].join("\n");
+
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`;
+  fs.writeFileSync(path.resolve("sitemap.xml"), sitemap, "utf8");
+
+  const feedItems = posts
+    .map((p) => {
+      const link = `${SITE_URL}/posts/${encodeURIComponent(p.slug)}.html`;
+      const pubDate = p.date ? new Date(`${p.date}T00:00:00Z`).toUTCString() : new Date().toUTCString();
+      return `    <item>
+      <title>${escapeXml(p.title_en)}</title>
+      <link>${link}</link>
+      <guid>${link}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <description>${escapeXml(makeExcerpt(p, false))}</description>
+    </item>`;
+    })
+    .join("\n");
+
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Aref Asadi — Notebook &amp; Essays</title>
+    <link>${SITE_URL}/blog.html</link>
+    <description>Essays and notes on clinical pharmacy, HealthTech, applied AI, startups, and software by Aref Asadi.</description>
+    <language>en</language>
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+${feedItems}
+  </channel>
+</rss>
+`;
+  fs.writeFileSync(path.resolve("feed.xml"), feed, "utf8");
+
+  console.log(`Generated ${posts.length} static SEO post page(s), blog/index.json, sitemap.xml, and feed.xml.`);
+}
+
+main();
