@@ -3,8 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Essays and weblog notes by Aref Asadi.">
   <title>Blog — Aref Asadi</title>
+  <meta name="description" content="Essays and notes by Aref Asadi on clinical pharmacy, HealthTech, applied AI, startups, and building software.">
+  <meta name="keywords" content="Aref Asadi blog, HealthTech essays, Clinical AI, Pharmacy software, Startups, عارف اسدی وبلاگ">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aref-asadi.github.io/blog.html">
+  <link rel="alternate" type="application/rss+xml" title="Aref Asadi — Blog RSS" href="https://aref-asadi.github.io/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog — Aref Asadi">
+  <meta property="og:description" content="Essays and notes on clinical pharmacy, HealthTech, applied AI, and startups.">
+  <meta property="og:url" content="https://aref-asadi.github.io/blog.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Aref's Notebook",
+    "url": "https://aref-asadi.github.io/blog.html",
+    "author": { "@type": "Person", "name": "Aref Asadi", "url": "https://aref-asadi.github.io/" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +33,8 @@
       <div class="topline">
         <span class="topline-label"><span class="en">Aref Asadi · Notebook</span><span class="fa">عارف اسدی · دفتر یادداشت</span></span>
         <div class="controls">
-          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark mode</span><span class="fa">حالت تاریک</span></button>
+          <a class="pdf-btn" href="resume-pdf.html" target="_blank" rel="noopener"><span class="en">PDF CV</span><span class="fa">رزومه PDF</span></a>
+          <button id="theme-toggle" type="button" aria-pressed="false"><span class="en">Dark</span><span class="fa">تاریک</span></button>
           <button id="language-toggle" type="button" lang="fa" aria-label="Switch language">فارسی</button>
         </div>
       </div>
@@ -32,47 +50,64 @@
     <main class="pg-main">
       <section>
         <div id="blog-list-container" aria-live="polite">
-          <p class="muted"><span class="en">Loading…</span><span class="fa">در حال بارگذاری…</span></p>
+          <article class="essay-item">
+            <div class="essay-item-head">
+              <a class="essay-title-link" href="posts/welcome.html"><span class="en">Welcome to my Retro Weblog</span><span class="fa">به وبلاگ شخصی من خوش آمدید</span></a>
+              <span class="entry-meta"><time datetime="2026-11-16">2026-11-16</time></span>
+            </div>
+            <p class="essay-excerpt"><span class="en">Why I built a quiet Web 1.0 corner of the internet to write about pharmacy, clinical AI, and building software.</span><span class="fa">چرا گوشه‌ای آرام با حال‌وهوای وب ۱.۰ ساختم تا درباره داروسازی، هوش مصنوعی بالینی و ساخت نرم‌افزار بنویسم.</span></p>
+          </article>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span><a href="index.html"><span class="en">← Aref Asadi</span><span class="fa">عارف اسدی →</span></a></span>
+      <span><a href="index.html"><span class="en">← Aref Asadi</span><span class="fa">عارف اسدی →</span></a> · <a href="feed.xml">RSS</a></span>
       <span><span class="en">© 2026</span><span class="fa">© ۱۴۰۵</span></span>
     </footer>
   </div>
 
   <script src="assets/app.js"></script>
   <script>
-    async function renderBlogArchive() {
-      const container = document.getElementById("blog-list-container");
-      const posts = await window.SiteBlog.fetchAllBlogPosts();
-      const isPersian = document.documentElement.lang === "fa";
+    (function () {
+      let cachedPosts = [];
 
-      if (!posts.length) {
-        container.innerHTML = `<p class="muted">${isPersian ? "هنوز هیچ نوشته‌ای منتشر نشده است." : "No posts yet."}</p>`;
-        return;
+      function renderPosts(posts) {
+        const container = document.getElementById("blog-list-container");
+        if (!container) return;
+        const isPersian = document.documentElement.lang === "fa";
+
+        if (!posts.length) {
+          container.innerHTML = `<p class="muted">${isPersian ? "هنوز هیچ نوشته‌ای منتشر نشده است." : "No posts yet."}</p>`;
+          return;
+        }
+
+        container.innerHTML = posts.map(function (post) {
+          const title = window.SiteBlog.escapeHtml(isPersian ? post.title_fa : post.title_en);
+          const excerpt = window.SiteBlog.escapeHtml(window.SiteBlog.makeExcerpt(post, isPersian));
+          const formattedDate = window.SiteBlog.escapeHtml(window.SiteBlog.formatDisplayDate(post.date, isPersian));
+          const url = window.SiteBlog.getPostUrl(post);
+          return `
+            <article class="essay-item">
+              <div class="essay-item-head">
+                <a class="essay-title-link" href="${url}">${title}</a>
+                <span class="entry-meta"><time datetime="${window.SiteBlog.escapeHtml(post.date)}">${formattedDate}</time></span>
+              </div>
+              <p class="essay-excerpt">${excerpt}</p>
+            </article>
+          `;
+        }).join("");
       }
 
-      container.innerHTML = posts.map(function (post) {
-        const title = window.SiteBlog.escapeHtml(isPersian ? post.title_fa : post.title_en);
-        const excerpt = window.SiteBlog.escapeHtml(window.SiteBlog.makeExcerpt(post, isPersian));
-        const formattedDate = window.SiteBlog.escapeHtml(window.SiteBlog.formatDisplayDate(post.date, isPersian));
-        return `
-          <article class="essay-item">
-            <div class="essay-item-head">
-              <a class="essay-title-link" href="post.html?slug=${encodeURIComponent(post.slug)}">${title}</a>
-              <span class="entry-meta"><time datetime="${window.SiteBlog.escapeHtml(post.date)}">${formattedDate}</time></span>
-            </div>
-            <p class="essay-excerpt">${excerpt}</p>
-          </article>
-        `;
-      }).join("");
-    }
+      window.SiteBlog.fetchAllBlogPosts().then(function (posts) {
+        cachedPosts = posts;
+        renderPosts(posts);
+      });
 
-    renderBlogArchive();
-    window.addEventListener("site:languagechange", renderBlogArchive);
+      window.addEventListener("site:languagechange", function () {
+        if (cachedPosts.length) renderPosts(cachedPosts);
+      });
+    })();
   </script>
 </body>
 </html>
