@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Aref Asadi — Blog &amp; Notes</title>
-    <link>https://aref-asadi.github.io/</link>
+    <link>https://aref-asadi.github.io/blog.html</link>
     <description>Personal blog and essays by Aref Asadi on clinical pharmacy, HealthTech, AI, startups, and software.</description>
     <language>fa</language>
     <atom:link href="https://aref-asadi.github.io/feed.xml" rel="self" type="application/rss+xml" />
