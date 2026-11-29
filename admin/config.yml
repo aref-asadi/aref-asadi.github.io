@@ -13,7 +13,7 @@ collections:
     delete: false
     files:
       - name: "profile"
-        label: "Home, Profile & Contact"
+        label: "Home, About Intro & Contact"
         file: "data/profile.json"
         format: "json"
         fields:
@@ -27,14 +27,16 @@ collections:
           - { label: "موقعیت کامل (فارسی)", name: "location_full_fa", widget: "string" }
           - { label: "Top Bar Tagline (English)", name: "topline_en", widget: "string" }
           - { label: "متن بالای سایت (فارسی)", name: "topline_fa", widget: "string" }
-          - { label: "1-Page PDF Resume Summary (English)", name: "pdf_summary_en", widget: "text" }
-          - { label: "خلاصه رزومه PDF (فارسی)", name: "pdf_summary_fa", widget: "text" }
-          - label: "Home Page Bio Paragraphs"
+          - label: "Home Page Welcome Paragraphs"
             name: "home_paragraphs"
             widget: "list"
             fields:
               - { label: "Paragraph (English)", name: "en", widget: "text" }
               - { label: "پاراگراف (فارسی)", name: "fa", widget: "text" }
+          - { label: "About Page Bio (English)", name: "about_bio_en", widget: "text" }
+          - { label: "معرفی صفحه درباره من (فارسی)", name: "about_bio_fa", widget: "text" }
+          - { label: "1-Page PDF Resume Summary (English)", name: "pdf_summary_en", widget: "text" }
+          - { label: "خلاصه رزومه PDF (فارسی)", name: "pdf_summary_fa", widget: "text" }
           - { label: "Contact Intro (English)", name: "contact_intro_en", widget: "text" }
           - { label: "متن مقدمه تماس (فارسی)", name: "contact_intro_fa", widget: "text" }
           - label: "Contact Links & Info"

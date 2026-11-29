@@ -111,8 +111,7 @@ html[lang="fa"] .topline-label {
   flex-shrink: 0;
 }
 
-.controls button,
-.controls .pdf-btn {
+.controls button {
   border: 1px solid var(--rule);
   border-radius: 2px;
   padding: 3px 8px;
@@ -121,27 +120,14 @@ html[lang="fa"] .topline-label {
   cursor: pointer;
   font: inherit;
   font-size: 11px;
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
   line-height: 1.4;
 }
 
-.controls button:hover,
-.controls .pdf-btn:hover {
+.controls button:hover {
   border-color: var(--accent);
   color: var(--accent);
-}
-
-.controls .pdf-btn {
-  border-color: var(--accent);
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.controls .pdf-btn:hover {
-  background: var(--accent);
-  color: var(--paper);
 }
 
 .top-nav-wrap {
@@ -173,27 +159,19 @@ html[lang="fa"] .site-brand {
   color: var(--accent);
 }
 
-/* Navigation: Home, Experience, Projects, Education, Skills, Contact on start side; Blog pushed to opposite side */
+/* Minimal 3-link navigation */
 .nav-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px 10px;
-  font-size: 11.5px;
-}
-
-.nav-main-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 9px;
+  gap: 6px 14px;
+  font-size: 12px;
 }
 
 .nav-bar a {
   text-decoration: none;
   color: var(--link);
-  padding: 2px 3px;
+  padding: 2px 4px;
   border-radius: 2px;
 }
 
@@ -209,21 +187,6 @@ html[lang="fa"] .site-brand {
   border-bottom: 2px solid var(--accent);
 }
 
-/* Blog link clearly separated and aligned to the opposite edge */
-.nav-blog-link {
-  margin-inline-start: auto;
-  padding: 2px 7px !important;
-  border: 1px solid var(--rule);
-  background: var(--soft);
-  color: var(--accent) !important;
-  font-weight: 600;
-}
-
-.nav-blog-link[aria-current="page"] {
-  color: var(--ink) !important;
-  border-color: var(--accent);
-}
-
 .pg-main {
   min-width: 0;
 }
@@ -232,6 +195,35 @@ html[lang="fa"] .site-brand {
   margin-bottom: 20px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--rule);
+}
+
+.page-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+
+/* Prominent PDF Resume button on About page */
+.about-pdf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: var(--soft);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.about-pdf-cta:hover {
+  background: var(--accent);
+  color: var(--paper);
 }
 
 h1 {
@@ -255,7 +247,7 @@ h2 {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin: 26px 0 12px;
+  margin: 28px 0 12px;
   padding-bottom: 5px;
   border-bottom: 1px dashed var(--rule);
   font-size: 14px;
@@ -296,6 +288,14 @@ p {
 .muted,
 time {
   color: var(--muted);
+}
+
+.home-intro {
+  margin-bottom: 26px;
+}
+
+.home-blog-section {
+  padding-top: 4px;
 }
 
 .entry {
@@ -376,47 +376,18 @@ time {
   content: "—";
 }
 
-/* Simple non-table list rows */
-.simple-row {
-  padding: 8px 0;
-  border-bottom: 1px dotted var(--rule);
-  font-size: 12.5px;
-}
-
-.simple-row:last-child {
-  border-bottom: none;
-}
-
-/* Writing / Blog callout & list */
-.writing-box {
-  margin: 26px 0 0;
-  padding: 13px 14px;
-  border: 1px solid var(--rule);
-  border-inline-start: 3px solid var(--accent);
-  background: var(--soft);
-}
-
-.writing-box-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.writing-box-title {
-  font-weight: 600;
-  font-size: 12.5px;
-  color: var(--ink);
-}
-
+/* Blog posts list on homepage */
 .essay-item {
-  padding: 12px 0;
+  padding: 13px 0;
   border-bottom: 1px dotted var(--rule);
 }
 
 .essay-item:first-child {
-  padding-top: 0;
+  padding-top: 2px;
+}
+
+.essay-item:last-child {
+  border-bottom: none;
 }
 
 .essay-item-head {
@@ -425,7 +396,7 @@ time {
 
 .essay-title-link {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .essay-excerpt {

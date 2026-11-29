@@ -13,23 +13,17 @@
   "pdf_summary_fa": "دانشجوی سال آخر دکترای حرفه‌ای داروسازی و بنیان‌گذار آرشید تک؛ فعال در طراحی و توسعه ابزارهای تصمیم‌یار بالینی، اپلیکیشن‌های آفلاین پرستاری و داروسازی و پلتفرم‌های بازی‌وارسازی‌شده آموزش علوم پزشکی. دارای تجربه در بنیان‌گذاری استارتاپ، مدیریت محصول، تحلیل داده بازار دارویی و توسعه نرم‌افزار.",
   "home_paragraphs": [
     {
-      "en": "Hey, I'm Aref. I don't really like social media, so I built this quiet corner of the web to introduce myself and write about whatever is on my mind. Telegram is the one place I actually connect with well — you can follow my channel (@the_contrarianism) or message me directly (@r_aref_f).",
-      "fa": "سلام، من عارفم. از شبکه‌های اجتماعی متنفرم و برای همین اینجا را ساختم تا هم خودم را معرفی کنم و هم چیزهایی را که می‌خواهم بنویسم. البته بین شبکه‌های اجتماعی مختلف با تلگرام بهتر ارتباط برقرار می‌کنم؛ اگر دوست داشتید می‌توانید کانالم (@the_contrarianism) را دنبال کنید یا مستقیم بهم پیام بدهید (@r_aref_f)."
+      "en": "Hey, I'm Aref. I'm not a big fan of social media, so I built this quiet little corner of the web to write down whatever is on my mind — mostly about pharmacy, HealthTech, startups, building software, and things I'm learning along the way.",
+      "fa": "سلام، من عارفم. خیلی میانه‌ای با شبکه‌های اجتماعی ندارم و برای همین این گوشهٔ دنج رو درست کردم تا هر چی تو ذهنمه و دلم می‌خواد رو اینجا بنویسم؛ بیشتر دربارهٔ داروسازی، سلامت دیجیتال، استارتاپ، ساخت نرم‌افزار و تجربه‌هایی که تو مسیر به دست میارم."
     },
     {
-      "en": "I was born in 2000 (1379 SH), live in Robat Karim, Tehran Province (it has great sunsets), and I'm currently a final-year PharmD student at Alborz University of Medical Sciences.",
-      "fa": "متولد ۱۳۷۹ هستم و در رباط کریم استان تهران زندگی می‌کنم (غروب‌های قشنگی دارد). دانشجوی سال آخر دکترای حرفه‌ای داروسازی دانشگاه علوم پزشکی البرز هستم."
-    },
-    {
-      "en": "Right now I'm building Arshid Tech (arshid.tech), driven by a simple belief: the real bottlenecks in healthcare can only be solved by pushing science and technology forward. So far, we've shipped clinical references like GeriaPharm and RheumaPharm, gamified pharmacy web apps like AntibioticPlay and Pharmacochem, and the offline-first mobile app Hamrah-IV for nurses and clinicians.",
-      "fa": "این روزها روی آرشید تک (arshid.tech) کار می‌کنم؛ با این باور که گره‌های اصلی حوزه سلامت فقط با پیشرفت علم و فناوری باز می‌شوند. تا امروز محصولاتی مثل جریافارم و رومافارم، وب‌اپ‌های بازی‌وارسازی‌شده آنتی‌بیوتیک‌پلی و فارماکوکم، و اپلیکیشن آفلاین همراه IV را برای پرستاران و کادر درمان توسعه داده‌ایم."
-    },
-    {
-      "en": "Before Arshid Tech, my university years were packed with student leadership (IPhSA Iran, USERN, MAIA, Zange Tafrih) and startup building — from TieUp, StuUp, Raman Accelerator, CS50x Iran, Iran Elites Network, ARAS Pharma, and NeuroBI to co-founding MedX, founding Hambaha, and working at Balenj.",
-      "fa": "پیش از آرشید تک، دوران دانشجویی‌ام با فعالیت‌های دانشجویی (ایفسا، یوسرن، مایا، نشریه زنگ تفریح) و تجربهٔ فضای استارتاپی گذشت؛ از تای‌آپ، استوآپ، شتاب‌دهنده رامان، CS50x ایران، شبکه نخبگان، داروسازی ارس و نوروبی‌آی تا هم‌بنیان‌گذاری مدایکس، راه‌اندازی هم‌بها و همکاری با بالنج."
+      "en": "Here's what's around here: right below you'll find my blog posts and notes. If you want to know more about my background, projects, and full resume (plus a clean 1-page PDF), check out the About page. And if you want to say hi or chat about an idea, head over to Contact.",
+      "fa": "اینجا چه خبره؟ همین پایین نوشته‌ها و یادداشت‌های وبلاگم رو می‌بینید. اگر خواستید بیشتر با من، پروژه‌هام و رزومهٔ کاملم (همراه با نسخهٔ PDF یک‌صفحه‌ای) آشنا بشید، یه سر به صفحهٔ درباره من بزنید؛ و برای پیام دادن یا گپ زدن هم صفحهٔ ارتباط با من همیشه بازه."
     }
   ],
-  "contact_intro_en": "I stay away from most social networks, so email and Telegram are the best ways to reach me. Got a question, an idea, or working on something interesting in health and software? Drop me a message anytime.",
+  "about_bio_en": "Born in 2000 (1379 SH) and living in Robat Karim, Tehran Province (it has great sunsets). I'm a final-year PharmD student at Alborz University of Medical Sciences and the founder of Arshid Tech (arshid.tech), where we build practical software to solve real bottlenecks in healthcare, clinical pharmacy, and medical education.",
+  "about_bio_fa": "متولد ۱۳۷۹ هستم و در رباط کریم استان تهران زندگی می‌کنم (غروب‌های قشنگی دارد). دانشجوی سال آخر دکترای حرفه‌ای داروسازی دانشگاه علوم پزشکی البرز و بنیان‌گذار آرشید تک (arshid.tech) هستم؛ جایی که روی ساخت نرم‌افزارهای کاربردی برای حل چالش‌های واقعی حوزه سلامت، داروسازی بالینی و آموزش علوم پزشکی کار می‌کنیم.",
+  "contact_intro_en": "I stay away from most social networks, so Telegram and email are the best ways to reach me. Got a question, an idea, or working on something interesting in health and software? Drop me a message anytime.",
   "contact_intro_fa": "از بیشتر شبکه‌های اجتماعی دورم و بهترین راه ارتباطی با من تلگرام و ایمیل است. اگر سوالی دارید، ایده‌ای در ذهن‌تان است یا روی موضوع جالبی در حوزه سلامت و نرم‌افزار کار می‌کنید، خوشحال می‌شوم پیام بدهید.",
   "contact": {
     "email": "rf.aref.asadi@gmail.com",
