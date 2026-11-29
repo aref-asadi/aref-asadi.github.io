@@ -156,6 +156,7 @@ function buildPostHtml(post) {
         </div>
         <nav class="nav-bar" aria-label="Site navigation">
           <a href="../index.html"><span class="en">Home</span><span class="fa">خانه</span></a>
+          <a href="../blog.html"><span class="en">Blog</span><span class="fa">وبلاگ</span></a>
           <a href="../about.html"><span class="en">About</span><span class="fa">درباره من</span></a>
           <a href="../contact.html"><span class="en">Contact</span><span class="fa">ارتباط با من</span></a>
         </nav>
@@ -183,7 +184,7 @@ function buildPostHtml(post) {
     </main>
 
     <footer class="site-footer">
-      <span><a href="../index.html"><span class="en">← All posts</span><span class="fa">همه نوشته‌ها →</span></a></span>
+      <span><a href="../blog.html"><span class="en">← All posts</span><span class="fa">همه نوشته‌ها →</span></a></span>
       <span><a href="../about.html"><span class="en">About</span><span class="fa">درباره من</span></a></span>
     </footer>
   </div>
@@ -246,6 +247,7 @@ function main() {
   const today = new Date().toISOString().slice(0, 10);
   const staticPages = [
     { loc: "/", priority: "1.0" },
+    { loc: "/blog.html", priority: "0.9" },
     { loc: "/about.html", priority: "0.9" },
     { loc: "/contact.html", priority: "0.7" },
     { loc: "/resume-pdf.html", priority: "0.8" },
@@ -282,7 +284,7 @@ function main() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Aref Asadi — Blog &amp; Notes</title>
-    <link>${SITE_URL}/</link>
+    <link>${SITE_URL}/blog.html</link>
     <description>Personal blog and essays by Aref Asadi on clinical pharmacy, HealthTech, AI, startups, and software.</description>
     <language>fa</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
