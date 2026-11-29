@@ -84,7 +84,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--rule);
   color: var(--muted);
@@ -94,6 +94,9 @@ button:focus-visible {
 .topline-label {
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 html[lang="fa"] .topline-label {
@@ -103,10 +106,13 @@ html[lang="fa"] .topline-label {
 
 .controls {
   display: flex;
+  align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
-.controls button {
+.controls button,
+.controls .pdf-btn {
   border: 1px solid var(--rule);
   border-radius: 2px;
   padding: 3px 8px;
@@ -115,10 +121,27 @@ html[lang="fa"] .topline-label {
   cursor: pointer;
   font: inherit;
   font-size: 11px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.4;
 }
 
-.controls button:hover {
+.controls button:hover,
+.controls .pdf-btn:hover {
   border-color: var(--accent);
+  color: var(--accent);
+}
+
+.controls .pdf-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.controls .pdf-btn:hover {
+  background: var(--accent);
+  color: var(--paper);
 }
 
 .top-nav-wrap {
@@ -259,16 +282,15 @@ h3 {
 p,
 .entry p,
 .entry li,
-.plain-list li,
+.essay-excerpt,
 .essay-body p,
-.essay-body li,
-.essay-excerpt {
+.essay-body li {
   text-align: justify;
   text-justify: inter-word;
 }
 
 p {
-  margin: 11px 0;
+  margin: 10px 0;
 }
 
 .muted,
@@ -305,7 +327,7 @@ time {
 }
 
 .entry p {
-  margin: 5px 0 0;
+  margin: 4px 0 0;
   font-size: 12.5px;
 }
 
@@ -316,7 +338,7 @@ time {
 }
 
 .entry li {
-  margin: 4px 0;
+  margin: 3px 0;
 }
 
 .tag-list {
@@ -335,7 +357,6 @@ time {
   background: var(--soft);
   color: var(--ink);
   font-size: 11px;
-  text-align: start;
 }
 
 .plain-list {
@@ -384,13 +405,13 @@ time {
 }
 
 .writing-box-title {
-  font-weight: 700;
-  font-size: 13.5px;
+  font-weight: 600;
+  font-size: 12.5px;
   color: var(--ink);
 }
 
 .essay-item {
-  padding: 13px 0;
+  padding: 12px 0;
   border-bottom: 1px dotted var(--rule);
 }
 
@@ -451,8 +472,6 @@ html[lang="fa"] .essay-body {
 .essay-body pre {
   padding: 10px 12px;
   overflow-x: auto;
-  text-align: left;
-  direction: ltr;
 }
 
 .essay-body pre code {
