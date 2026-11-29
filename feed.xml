@@ -7,11 +7,11 @@
     <language>en</language>
     <atom:link href="https://aref-asadi.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Welcome to my Retro Weblog</title>
-      <link>https://aref-asadi.github.io/posts/welcome.html</link>
-      <guid>https://aref-asadi.github.io/posts/welcome.html</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Why I built a quiet Web 1.0 corner of the internet to write about pharmacy, clinical AI, and building software.</description>
+      <title>Looking Back at My University Years: From Robat Karim and IPhSA to Arshid Tech</title>
+      <link>https://aref-asadi.github.io/posts/university-years.html</link>
+      <guid>https://aref-asadi.github.io/posts/university-years.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A personal reflection on my PharmD years — from student associations like IPhSA and early startups to building Arshid Tech and its clinical software ecosystem.</description>
     </item>
   </channel>
 </rss>

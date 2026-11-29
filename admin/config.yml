@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: aref-asadi/aref-asadi.github.io
+  repo: contrarianist/aref-asadi.github.io
   branch: main
 
 site_url: "https://aref-asadi.github.io"
@@ -48,8 +48,10 @@ collections:
               - { label: "GitHub Label", name: "github_label", widget: "string" }
               - { label: "LinkedIn URL", name: "linkedin_url", widget: "string" }
               - { label: "LinkedIn Label", name: "linkedin_label", widget: "string" }
-              - { label: "Telegram URL", name: "telegram_url", widget: "string" }
-              - { label: "Telegram Label", name: "telegram_label", widget: "string" }
+              - { label: "Telegram Direct URL", name: "telegram_url", widget: "string" }
+              - { label: "Telegram Direct Label", name: "telegram_label", widget: "string" }
+              - { label: "Telegram Channel URL", name: "telegram_channel_url", widget: "string", required: false }
+              - { label: "Telegram Channel Label", name: "telegram_channel_label", widget: "string", required: false }
               - { label: "Instagram / X Handle", name: "social_handle", widget: "string" }
               - { label: "Website URL", name: "website", widget: "string" }
 

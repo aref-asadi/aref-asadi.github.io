@@ -1,40 +1,36 @@
 {
   "name_en": "Aref Asadi",
   "name_fa": "عارف اسدی",
-  "headline_en": "PharmD Student · HealthTech Founder & AI Product Builder",
-  "headline_fa": "دانشجوی دکترای داروسازی · بنیان‌گذار هلث‌تک و توسعه‌دهنده محصولات هوش مصنوعی",
-  "location_short_en": "Tehran",
-  "location_short_fa": "تهران",
-  "location_full_en": "Tehran, Iran",
-  "location_full_fa": "تهران، ایران",
+  "headline_en": "PharmD Candidate · Founder of Arshid Tech & HealthTech Builder",
+  "headline_fa": "دانشجوی سال آخر دکترای داروسازی · بنیان‌گذار آرشید تک و توسعه‌دهنده محصولات سلامت دیجیتال",
+  "location_short_en": "Robat Karim, Tehran",
+  "location_short_fa": "رباط کریم، تهران",
+  "location_full_en": "Robat Karim, Tehran Province, Iran",
+  "location_full_fa": "رباط کریم، استان تهران",
   "topline_en": "A small corner of the web",
   "topline_fa": "گوشه‌ای کوچک از وب",
-  "pdf_summary_en": "PharmD candidate and HealthTech founder building clinical decision-support tools, digital pharmacy platforms, and applied AI software. Experienced in startup leadership, product management, and full-stack web development.",
-  "pdf_summary_fa": "دانشجوی دکترای حرفه‌ای داروسازی و بنیان‌گذار حوزه سلامت دیجیتال با تمرکز بر ساخت ابزارهای تصمیم‌یار بالینی، پلتفرم‌های داروسازی و نرم‌افزارهای مبتنی بر هوش مصنوعی. دارای تجربه در راهبری استارتاپ، مدیریت محصول و توسعه وب.",
+  "pdf_summary_en": "Final-year PharmD candidate and founder of Arshid Tech building clinical decision-support systems, offline-first nursing/pharmacy tools, and gamified medical education platforms. Experienced in startup founding, product management, pharmaceutical market analytics, and full-stack software development.",
+  "pdf_summary_fa": "دانشجوی سال آخر دکترای حرفه‌ای داروسازی و بنیان‌گذار آرشید تک؛ فعال در طراحی و توسعه ابزارهای تصمیم‌یار بالینی، اپلیکیشن‌های آفلاین پرستاری و داروسازی و پلتفرم‌های بازی‌وارسازی‌شده آموزش علوم پزشکی. دارای تجربه در بنیان‌گذاری استارتاپ، مدیریت محصول، تحلیل داده بازار دارویی و توسعه نرم‌افزار.",
   "home_paragraphs": [
     {
-      "en": "Hey, I'm Aref.",
-      "fa": "سلام، من عارفم."
+      "en": "Hey, I'm Aref. I don't really like social media, so I built this quiet corner of the web to introduce myself and write about whatever is on my mind. Telegram is the one place I actually connect with well — you can follow my channel (@the_contrarianism) or message me directly (@r_aref_f).",
+      "fa": "سلام، من عارفم. از شبکه‌های اجتماعی متنفرم و برای همین اینجا را ساختم تا هم خودم را معرفی کنم و هم چیزهایی را که می‌خواهم بنویسم. البته بین شبکه‌های اجتماعی مختلف با تلگرام بهتر ارتباط برقرار می‌کنم؛ اگر دوست داشتید می‌توانید کانالم (@the_contrarianism) را دنبال کنید یا مستقیم بهم پیام بدهید (@r_aref_f)."
     },
     {
-      "en": "I study pharmacy at Alborz University of Medical Sciences and live in Tehran. Most days I spend my time building software for healthcare and pharmacy, experimenting with AI, and trying to turn messy clinical problems into simple tools people actually enjoy using.",
-      "fa": "داروسازی می‌خوانم و در تهران زندگی می‌کنم. بیشتر روزهایم به ساختن نرم‌افزار برای داروسازی و سلامت، بازی کردن با هوش مصنوعی و تبدیل کردن دردسرهای واقعی بالینی به ابزارهای ساده و به درد بخور می‌گذرد."
+      "en": "I was born in 2000 (1379 SH), live in Robat Karim, Tehran Province (it has great sunsets), and I'm currently a final-year PharmD student at Alborz University of Medical Sciences.",
+      "fa": "متولد ۱۳۷۹ هستم و در رباط کریم استان تهران زندگی می‌کنم (غروب‌های قشنگی دارد). دانشجوی سال آخر دکترای حرفه‌ای داروسازی دانشگاه علوم پزشکی البرز هستم."
     },
     {
-      "en": "Right now I'm running Arshid Tech, where we're building tools like GeriaPharm (for safer prescriptions in older adults), RheumaPharm, Antibiotic Play, and Hamrah IV.",
-      "fa": "این روزها مشغول اداره آرشید تک هستم و روی چیزهایی مثل جریافارم (برای تجویز امن‌تر دارو در سالمندان)، روماتوفارم، آنتی‌بیوتیک پلی و همراه تزریقی کار می‌کنیم."
+      "en": "Right now I'm building Arshid Tech (arshid.tech), driven by a simple belief: the real bottlenecks in healthcare can only be solved by pushing science and technology forward. So far, we've shipped clinical references like GeriaPharm and RheumaPharm, gamified pharmacy web apps like AntibioticPlay and Pharmacochem, and the offline-first mobile app Hamrah-IV for nurses and clinicians.",
+      "fa": "این روزها روی آرشید تک (arshid.tech) کار می‌کنم؛ با این باور که گره‌های اصلی حوزه سلامت فقط با پیشرفت علم و فناوری باز می‌شوند. تا امروز محصولاتی مثل جریافارم و رومافارم، وب‌اپ‌های بازی‌وارسازی‌شده آنتی‌بیوتیک‌پلی و فارماکوکم، و اپلیکیشن آفلاین همراه IV را برای پرستاران و کادر درمان توسعه داده‌ایم."
     },
     {
-      "en": "Before this, I started Hambaha, co-founded MedX, worked on product at NeuroBI, ran the data science and pharmacy groups at the Iran Elites Network, and helped out on the scientific team at CS50x Iran.",
-      "fa": "قبل از این هم استارتاپ هم‌بها را راه انداختم، یکی از بنیان‌گذاران مدایکس بودم، در نوروبی‌آی روی محصول کار کردم، انجمن‌های علم داده و داروسازی شبکه نخبگان ایران را اداره کردم و در تیم علمی دوره علوم کامپیوتر هاروارد در ایران بودم."
-    },
-    {
-      "en": "When I'm away from pharmacy and code, I'm usually reading, listening to podcasts and music, or thinking about how businesses work.",
-      "fa": "وقتی هم سراغ درس و کدنویسی نیستم، معمولاً کتاب می‌خوانم، پادکست و موسیقی گوش می‌دهم یا به این فکر می‌کنم که کسب‌وکارها چطور کار می‌کنند."
+      "en": "Before Arshid Tech, my university years were packed with student leadership (IPhSA Iran, USERN, MAIA, Zange Tafrih) and startup building — from TieUp, StuUp, Raman Accelerator, CS50x Iran, Iran Elites Network, ARAS Pharma, and NeuroBI to co-founding MedX, founding Hambaha, and working at Balenj.",
+      "fa": "پیش از آرشید تک، دوران دانشجویی‌ام با فعالیت‌های دانشجویی (ایفسا، یوسرن، مایا، نشریه زنگ تفریح) و تجربهٔ فضای استارتاپی گذشت؛ از تای‌آپ، استوآپ، شتاب‌دهنده رامان، CS50x ایران، شبکه نخبگان، داروسازی ارس و نوروبی‌آی تا هم‌بنیان‌گذاری مدایکس، راه‌اندازی هم‌بها و همکاری با بالنج."
     }
   ],
-  "contact_intro_en": "Got a question, an idea, or working on something interesting in health and software? Drop me a message anytime.",
-  "contact_intro_fa": "اگر سوالی دارید، ایده‌ای در ذهن‌تان است یا روی موضوع جالبی در حوزه سلامت و نرم‌افزار کار می‌کنید، خوشحال می‌شوم پیام بدهید.",
+  "contact_intro_en": "I stay away from most social networks, so email and Telegram are the best ways to reach me. Got a question, an idea, or working on something interesting in health and software? Drop me a message anytime.",
+  "contact_intro_fa": "از بیشتر شبکه‌های اجتماعی دورم و بهترین راه ارتباطی با من تلگرام و ایمیل است. اگر سوالی دارید، ایده‌ای در ذهن‌تان است یا روی موضوع جالبی در حوزه سلامت و نرم‌افزار کار می‌کنید، خوشحال می‌شوم پیام بدهید.",
   "contact": {
     "email": "rf.aref.asadi@gmail.com",
     "phone_en": "+98 919-9959228",
@@ -45,6 +41,8 @@
     "linkedin_label": "linkedin.com/in/aref-asadi",
     "telegram_url": "https://t.me/r_aref_f",
     "telegram_label": "@r_aref_f",
+    "telegram_channel_url": "https://t.me/the_contrarianism",
+    "telegram_channel_label": "@the_contrarianism",
     "social_handle": "@r_aref_f",
     "website": "https://aref-asadi.github.io"
   }
