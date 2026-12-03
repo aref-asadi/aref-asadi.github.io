@@ -2,10 +2,13 @@
   "projects": [
     {
       "name_en": "GeriaPharm",
-      "name_fa": "جریافارم (GeriaPharm)",
+      "name_fa": "GeriaPharm",
       "links": [
-        { "label_en": "geriapharm.arshid.tech", "label_fa": "geriapharm.arshid.tech", "url": "https://geriapharm.arshid.tech/" },
-        { "label_en": "mirror", "label_fa": "نسخه پشتیبان", "url": "https://geriapharm.onrender.com/" }
+        {
+          "label_en": "geriapharm.arshid.tech",
+          "label_fa": "geriapharm.arshid.tech",
+          "url": "https://geriapharm.arshid.tech/"
+        }
       ],
       "description_en": "Persian geriatric pharmacotherapy reference and AI-assisted clinical decision-support PWA (182+ drug registry) combining validated elderly prescribing criteria and clinical scores with offline reading, structured prescription review, and a backend-connected admin panel.",
       "description_fa": "مرجع فارسی و آفلاین (PWA) دارودرمانی سالمندان (با بیش از ۱۸۲ دارو) که منابع معتبر، معیارهای ارزیابی سالمندان (مانند Beers) و اسکورهای بالینی را با موتور دستیار هوش مصنوعی، ابزار بررسی نسخه و پنل مدیریت یکپارچه ترکیب کرده است.",
@@ -13,20 +16,27 @@
     },
     {
       "name_en": "Pharmacochem",
-      "name_fa": "فارماکوکم (Pharmacochem)",
+      "name_fa": "Pharmacochem",
       "links": [
-        { "label_en": "pharmacochem.arshid.tech", "label_fa": "pharmacochem.arshid.tech", "url": "https://pharmacochem.arshid.tech/" }
+        {
+          "label_en": "pharmacochem.arshid.tech",
+          "label_fa": "pharmacochem.arshid.tech",
+          "url": "https://pharmacochem.arshid.tech/"
+        }
       ],
-      "description_en": "Virtual escape-room serious game for teaching medicinal chemistry to pharmacy students — featuring interactive molecular docking, ring-structure editing, and biosynthesis puzzles; developed from a research project at Alborz University of Medical Sciences.",
-      "description_fa": "بازی آموزشی جدی (شبیه‌ساز اتاق فرار مجازی) برای یادگیری بازی‌وارسازی‌شده شیمی دارویی؛ شامل آزمایشگاه‌های تعاملی داکینگ مولکولی، ویرایش ساختارهای دارویی و معماهای بیوسنتز، توسعه‌یافته بر اساس طرح پژوهشی دانشکده داروسازی دانشگاه علوم پزشکی البرز.",
+      "description_en": "Virtual escape-room game for teaching medicinal chemistry to pharmacy students — featuring interactive molecular docking, ring-structure editing, and biosynthesis puzzles.",
+      "description_fa": "بازی آموزشی (شبیه‌ساز اتاق فرار مجازی) برای یادگیری بازی‌وارسازی‌شده شیمی دارویی؛ شامل آزمایشگاه‌های تعاملی داکینگ مولکولی، ویرایش ساختارهای دارویی و معماهای بیوسنتز.",
       "show_in_pdf": true
     },
     {
       "name_en": "AntibioticPlay",
-      "name_fa": "آنتی‌بیوتیک‌پلی (AntibioticPlay)",
+      "name_fa": "AntibioticPlay",
       "links": [
-        { "label_en": "antibioticplay.arshid.tech", "label_fa": "antibioticplay.arshid.tech", "url": "https://antibioticplay.arshid.tech/" },
-        { "label_en": "antibioticplay.ir", "label_fa": "antibioticplay.ir", "url": "https://antibioticplay.ir/" }
+        {
+          "label_en": "antibioticplay.arshid.tech",
+          "label_fa": "antibioticplay.arshid.tech",
+          "url": "https://antibioticplay.arshid.tech/"
+        }
       ],
       "description_en": "Gamified progressive web platform (Vue 3 PWA + Flask/PostgreSQL) designed for pharmacy students to master clinical antibiotics, empirical selection, dosing, mechanisms of action, and drug classifications through interactive flashcards and challenges.",
       "description_fa": "پلتفرم وب بازی‌وارسازی‌شده (PWA) برای دانشجویان داروسازی جهت یادگیری و تمرین آنتی‌بیوتیک‌ها در بالین، انتخاب تجربی، دوزاژ، مکانیسم اثر و دسته‌بندی‌های دارویی با فلش‌کارت و چالش‌های تعاملی.",
@@ -34,9 +44,13 @@
     },
     {
       "name_en": "Hamrah-IV",
-      "name_fa": "همراه IV (Hamrah-IV)",
+      "name_fa": "Hamrah-IV",
       "links": [
-        { "label_en": "arshid.tech/products/hamrah-iv", "label_fa": "صفحه معرفی محصول", "url": "https://arshid.tech/products/hamrah-iv/" }
+        {
+          "label_en": "arshid.tech/products/hamrah-iv",
+          "label_fa": "صفحه معرفی محصول",
+          "url": "https://arshid.tech/products/hamrah-iv/"
+        }
       ],
       "description_en": "Offline-first Persian mobile clinical app (React Native / Expo + embedded SQLite) built for nurses and hospital clinicians to rapidly check intravenous (IV) drug compatibility (Y-site, admixture), concentrations, and clinical notes based on official references, with verified versioned dataset sync.",
       "description_fa": "اپلیکیشن موبایل فارسی و کاملاً آفلاین (مبتنی بر SQLite) برای پرستاران، داروسازان و کادر درمان جهت بررسی سریع سازگاری داروهای تزریقی وریدی (Y-Site، Admixture و...)، غلظت‌ها و یادداشت‌های بالینی بر اساس رفرنس‌های رسمی با قابلیت به‌روزرسانی امن پایگاه داده.",
@@ -44,34 +58,36 @@
     },
     {
       "name_en": "RheumaPharm",
-      "name_fa": "رومافارم (RheumaPharm)",
+      "name_fa": "RheumaPharm",
       "links": [
-        { "label_en": "rheumapharm.arshid.tech", "label_fa": "rheumapharm.arshid.tech", "url": "https://rheumapharm.arshid.tech/" }
+        {
+          "label_en": "rheumapharm.arshid.tech",
+          "label_fa": "rheumapharm.arshid.tech",
+          "url": "https://rheumapharm.arshid.tech/"
+        }
       ],
-      "description_en": "The first reference-digitization project: a web-based clinical pharmacotherapy reference and decision-support tool for rheumatoid disorders, covering DMARDs, biologics, and monitoring protocols.",
-      "description_fa": "نخستین پروژه دیجیتالی‌سازی رفرنس‌های بالینی؛ ابزار وب مرجع برای دارودرمانی بیماری‌های روماتوئید و روماتولوژی شامل داروهای DMARD، بیولوژیک‌ها و پروتکل‌های پایش.",
-      "show_in_pdf": false
+      "description_en": "A web-based clinical pharmacotherapy reference and decision-support tool for rheumatoid disorders, covering DMARDs, biologics, and monitoring protocols.",
+      "description_fa": "ابزار وب مرجع برای دارودرمانی بیماری‌های روماتوئید و روماتولوژی شامل داروهای DMARD، بیولوژیک‌ها و پروتکل‌های پایش.",
+      "show_in_pdf": true
     },
     {
       "name_en": "StartupLab & PubLab",
       "name_fa": "استارتاپ‌لب و پاب‌لب",
       "links": [
-        { "label_en": "startuplab.site", "label_fa": "startuplab.site", "url": "https://startuplab.site/" },
-        { "label_en": "publab.startuplab.site", "label_fa": "publab.startuplab.site", "url": "https://publab.startuplab.site/" }
+        {
+          "label_en": "startuplab.site",
+          "label_fa": "startuplab.site",
+          "url": "https://startuplab.site/"
+        },
+        {
+          "label_en": "publab.startuplab.site",
+          "label_fa": "publab.startuplab.site",
+          "url": "https://publab.startuplab.site/"
+        }
       ],
       "description_en": "Full-featured WordPress platforms designed and deployed for startup incubation and scientific publishing initiatives.",
       "description_fa": "پلتفرم‌های کامل وردپرسی طراحی و استقرار یافته برای برنامه‌های شتاب‌دهی استارتاپ‌ها و نشر علمی.",
-      "show_in_pdf": false
-    },
-    {
-      "name_en": "Nota",
-      "name_fa": "نوتا (Nota)",
-      "links": [
-        { "label_en": "GitHub", "label_fa": "مخزن گیت‌هاب", "url": "https://github.com/aref-asadi/nota" }
-      ],
-      "description_en": "Software tool built around personal productivity, structured note-taking, and daily workflows.",
-      "description_fa": "ابزار نرم‌افزاری ساخته‌شده برای بهره‌وری شخصی، یادداشت‌برداری ساختاریافته و مدیریت کارهای روزمره.",
-      "show_in_pdf": false
+      "show_in_pdf": true
     }
   ]
 }
