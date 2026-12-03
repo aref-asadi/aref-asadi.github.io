@@ -61,7 +61,7 @@
       "issuer_fa": "مدارس میان‌رشته‌ای",
       "date_en": "Jun 2022",
       "date_fa": "خرداد ۱۴۰۱",
-      "show_in_pdf": false
+      "show_in_pdf": true
     },
     {
       "title_en": "Artificial Intelligence: From Brain Imaging Data Analysis to Neural Networking",
@@ -70,7 +70,7 @@
       "issuer_fa": "انجمن علوم اعصاب گابا",
       "date_en": "Apr 2022",
       "date_fa": "فروردین ۱۴۰۱",
-      "show_in_pdf": false
+      "show_in_pdf": true
     },
     {
       "title_en": "Marketing & Sales in Cosmetic Products",
@@ -79,7 +79,7 @@
       "issuer_fa": "سورنا فارمد",
       "date_en": "Feb 2022",
       "date_fa": "بهمن ۱۴۰۰",
-      "show_in_pdf": false
+      "show_in_pdf": true
     },
     {
       "title_en": "Novel Management Techniques for Young Leaders",
@@ -88,7 +88,7 @@
       "issuer_fa": "سورنا فارمد",
       "date_en": "Dec 2021",
       "date_fa": "آذر ۱۴۰۰",
-      "show_in_pdf": false
+      "show_in_pdf": true
     }
   ]
 }
