@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aref Asadi — 1-Page Minimal Resume (PDF)</title>
-  <meta name="description" content="One-page minimal executive resume of Aref Asadi — PharmD Candidate, HealthTech Founder, and AI Product Builder. View or download as PDF.">
-  <link rel="canonical" href="https://aref-asadi.github.io/resume-pdf.html">
+  <title>Aref Asadi — Minimal Resume (PDF)</title>
+  <meta name="description" content="Minimal executive resume of Aref Asadi — PharmD Candidate, HealthTech Founder, and AI Product Builder. View or download as PDF.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -116,14 +115,20 @@
     .a4-sheet {
       width: 210mm;
       height: 297mm;
+      min-height: 297mm;
       background: var(--sheet);
-      padding: 10mm 12mm 9.5mm;
+      padding: 10mm 12mm;
       box-shadow: 0 18px 48px rgba(20, 20, 19, 0.10), 0 2px 6px rgba(20, 20, 19, 0.05);
       border-radius: 2px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       gap: calc(3.2mm * var(--scale));
+    }
+
+    .a4-sheet.is-multipage {
+      height: auto;
+      overflow: visible;
     }
 
     /* Header */
@@ -235,6 +240,7 @@
       gap: 5.5mm;
       flex: 1;
       min-height: 0;
+      align-items: start;
     }
 
     .cv-col {
@@ -263,6 +269,8 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
     html[lang="fa"] .cv-section-title {
@@ -284,6 +292,8 @@
     /* Entries */
     .cv-item {
       margin-bottom: calc(2mm * var(--scale));
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .cv-item:last-child {
@@ -370,6 +380,8 @@
 
     .skill-group {
       margin-bottom: calc(1.5mm * var(--scale));
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .skill-group:last-child {
@@ -406,6 +418,8 @@
       font-size: calc(7.35pt * var(--scale));
       line-height: 1.34;
       color: var(--ink-soft);
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     html[lang="fa"] .compact-list li {
@@ -438,6 +452,8 @@
       font-size: calc(7.4pt * var(--scale));
       line-height: 1.4;
       color: var(--ink-soft);
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .lang-row strong {
@@ -445,16 +461,16 @@
       font-weight: 600;
     }
 
-    /* Strict 1-Page A4 Print Rules */
+    /* A4 Print Rules (supports crisp 1-page or clean multi-page flow) */
     @page {
       size: A4 portrait;
-      margin: 0;
+      margin: 10mm 12mm;
     }
 
     @media print {
       html, body {
-        width: 210mm;
-        height: 297mm;
+        width: auto;
+        height: auto;
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -472,13 +488,14 @@
       }
 
       .a4-sheet {
-        width: 210mm !important;
-        height: 297mm !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        overflow: visible !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         margin: 0 !important;
-        page-break-after: avoid;
-        page-break-inside: avoid;
       }
     }
 
@@ -506,7 +523,7 @@
   </div>
 
   <main class="sheet-stage">
-    <article class="a4-sheet" id="resume-sheet" aria-label="1-Page Resume">
+    <article class="a4-sheet" id="resume-sheet" aria-label="Resume">
       <header class="cv-header">
         <div class="cv-header-main">
           <h1 class="cv-name" id="cv-name">Aref Asadi</h1>
@@ -611,10 +628,13 @@
         },
       };
 
-      function fitToOnePage() {
+      function fitLayout() {
         const sheet = document.getElementById("resume-sheet");
         if (!sheet) return;
         const cols = Array.from(sheet.querySelectorAll(".cv-col"));
+
+        // Reset to 1-page measurement mode first
+        sheet.classList.remove("is-multipage");
         let scale = 1;
         sheet.style.setProperty("--scale", String(scale));
 
@@ -623,10 +643,16 @@
           return cols.some((col) => col.scrollHeight > col.clientHeight + 1);
         };
 
-        // Gracefully tighten scale only if needed so nothing is ever clipped across browsers/printers
-        while (hasOverflow() && scale > 0.78) {
+        // Gently tighten scale to keep near-1-page resumes on a single page
+        while (hasOverflow() && scale > 0.88) {
           scale = Number((scale - 0.015).toFixed(3));
           sheet.style.setProperty("--scale", String(scale));
+        }
+
+        // If user enabled more CMS items than comfortably fit on 1 page, switch to clean readable multi-page A4
+        if (hasOverflow()) {
+          sheet.style.setProperty("--scale", "1");
+          sheet.classList.add("is-multipage");
         }
       }
 
@@ -676,7 +702,7 @@
         }
 
         if (experience && Array.isArray(experience.work)) {
-          const pdfWork = experience.work.filter((w) => w.show_in_pdf !== false).slice(0, 7);
+          const pdfWork = experience.work.filter((w) => w.show_in_pdf !== false);
           document.getElementById("cv-experience").innerHTML = pdfWork
             .map((w) => {
               const role = isFa ? w.role_fa : w.role_en;
@@ -701,7 +727,7 @@
         }
 
         if (projects && Array.isArray(projects.projects)) {
-          const pdfProj = projects.projects.filter((p) => p.show_in_pdf !== false).slice(0, 4);
+          const pdfProj = projects.projects.filter((p) => p.show_in_pdf !== false);
           document.getElementById("cv-projects").innerHTML = pdfProj
             .map((p) => {
               const name = isFa ? p.name_fa : p.name_en;
@@ -726,6 +752,7 @@
 
         if (education) {
           document.getElementById("cv-education").innerHTML = (education.degrees || [])
+            .filter((d) => d.show_in_pdf !== false)
             .map(
               (d) => `
                 <div class="cv-item">
@@ -737,7 +764,7 @@
             )
             .join("");
 
-          const pdfCerts = (education.certifications || []).filter((c) => c.show_in_pdf !== false).slice(0, 5);
+          const pdfCerts = (education.certifications || []).filter((c) => c.show_in_pdf !== false);
           document.getElementById("cv-certs").innerHTML = pdfCerts
             .map(
               (c) => `
@@ -751,7 +778,7 @@
         }
 
         if (experience && Array.isArray(experience.volunteer)) {
-          const pdfVol = experience.volunteer.filter((v) => v.show_in_pdf !== false).slice(0, 4);
+          const pdfVol = experience.volunteer.filter((v) => v.show_in_pdf !== false);
           document.getElementById("cv-volunteer").innerHTML = pdfVol
             .map(
               (v) => `
@@ -793,28 +820,29 @@
             .join("");
         }
 
-        requestAnimationFrame(fitToOnePage);
+        requestAnimationFrame(fitLayout);
       }
 
       async function loadAll() {
+        const fetchOpts = { cache: "no-cache" };
         const [profile, experience, projects, education, skills] = await Promise.all([
-          fetch("data/profile.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch("data/experience.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch("data/projects.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch("data/education.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch("data/skills.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch("data/profile.json", fetchOpts).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch("data/experience.json", fetchOpts).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch("data/projects.json", fetchOpts).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch("data/education.json", fetchOpts).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch("data/skills.json", fetchOpts).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         ]);
         state = { profile, experience, projects, education, skills };
         render();
 
         if (document.fonts && document.fonts.ready) {
           await document.fonts.ready;
-          fitToOnePage();
+          fitLayout();
         }
 
         if (params.get("print") === "1") {
           setTimeout(() => {
-            fitToOnePage();
+            fitLayout();
             window.print();
           }, 250);
         }
@@ -829,11 +857,11 @@
       });
 
       document.getElementById("pdf-print-btn").addEventListener("click", function () {
-        fitToOnePage();
+        fitLayout();
         window.print();
       });
 
-      window.addEventListener("beforeprint", fitToOnePage);
+      window.addEventListener("beforeprint", fitLayout);
 
       loadAll();
     })();
