@@ -5,15 +5,13 @@
       "role_fa": "بنیان‌گذار",
       "company_en": "Arshid Tech",
       "company_fa": "آرشید تک",
-      "period_en": "Jul 2026 – Present",
-      "period_fa": "تیر ۱۴۰۵ – تاکنون",
+      "period_en": "Dec 2025 – Present",
+      "period_fa": "آذر ۱۴۰۴ – تاکنون",
       "bullets_en": [
-        "Founded a healthcare technology venture building vertical and horizontal software to solve real clinical and educational bottlenecks.",
-        "Shipped GeriaPharm (AI-assisted geriatric pharmacotherapy reference), RheumaPharm, AntibioticPlay, Pharmacochem (medicinal chemistry escape-room game), and Hamrah-IV (offline IV drug compatibility mobile app)."
+        "Founded a healthcare technology startup building vertical and horizontal software to solve real healthcare bottlenecks."
       ],
       "bullets_fa": [
-        "راه‌اندازی و راهبری یک مجموعه فناوری سلامت برای توسعه نرم‌افزارهای تخصصی و حل گلوگاه‌های واقعی بالینی و آموزشی.",
-        "توسعه و انتشار جریافارم (مرجع دارودرمانی سالمندان با دستیار هوش مصنوعی)، رومافارم، آنتی‌بیوتیک‌پلی، فارماکوکم و اپلیکیشن آفلاین همراه IV."
+        "راه‌اندازی و راهبری یک استارتاپ فناوری سلامت برای توسعه نرم‌افزارهای تخصصی عمودی و افقی و حل گلوگاه‌های واقعی سلامت."
       ],
       "show_in_pdf": true
     },
@@ -40,10 +38,10 @@
       "period_en": "Sep 2024 – Sep 2025",
       "period_fa": "شهریور ۱۴۰۳ – شهریور ۱۴۰۴",
       "bullets_en": [
-        "Founded an early-stage group-buying startup aimed at localizing the Pinduoduo model; led ideation, business modeling, co-founder recruitment, and operational execution."
+        "Founded an early-stage group-buying startup aimed at localizing the Pinduoduo model."
       ],
       "bullets_fa": [
-        "راه‌اندازی استارتاپ خرید گروهی با هدف بومی‌سازی مدل پیندودو (Pinduoduo)؛ مسئول ایده‌پردازی، طراحی مدل کسب‌وکار، جذب هم‌بنیان‌گذار و اجرای عملیات."
+        "راه‌اندازی استارتاپ خرید گروهی با هدف بومی‌سازی مدل پیندودو (Pinduoduo)."
       ],
       "show_in_pdf": true
     },
@@ -55,10 +53,10 @@
       "period_en": "Dec 2023 – Sep 2024",
       "period_fa": "آذر ۱۴۰۲ – شهریور ۱۴۰۳",
       "bullets_en": [
-        "Co-founded a HealthTech media and community initiative; handled website setup, graphic design, blogging, event coordination, internal systems, and speaker/contributor outreach."
+        "Co-founded a HealthTech media and community initiative; handled website setup, graphic design, blogging, event coordination, internal systems, and content creator/contributor outreach."
       ],
       "bullets_fa": [
-        "هم‌بنیان‌گذاری یک ابتکار رسانه‌ای و جامعه‌محور در حوزه سلامت دیجیتال؛ از راه‌اندازی سایت، طراحی گرافیک و وبلاگ‌نویسی تا برگزاری جلسات، راه‌اندازی سیستم‌های داخلی و ارتباط با مدرسان و مشارکت‌کنندگان."
+        "هم‌بنیان‌گذاری یک ابتکار رسانه‌ای و جامعه‌محور در حوزه سلامت دیجیتال؛ از راه‌اندازی سایت، طراحی گرافیک و وبلاگ‌نویسی تا برگزاری جلسات، راه‌اندازی سیستم‌های داخلی و ارتباط با تولیدکنندگان محتوا و مشارکت‌کنندگان."
       ],
       "show_in_pdf": true
     },
@@ -90,7 +88,7 @@
       "bullets_fa": [
         "یادگیری عملی اصول طراحی و ساخت محصول، ریسرچ، تحلیل بازخورد کاربران و هماهنگی با تیم‌های محصول و فنی."
       ],
-      "show_in_pdf": false
+      "show_in_pdf": true
     },
     {
       "role_en": "Market Research & Data Analytics (Intern)",
@@ -112,8 +110,8 @@
       "role_fa": "سرپرست انجمن علم داده و انجمن داروسازی",
       "company_en": "Iran Elites Network",
       "company_fa": "شبکه نخبگان ایران",
-      "period_en": "Mar 2023 – Oct 2023 · Contract",
-      "period_fa": "اسفند ۱۴۰۱ – مهر ۱۴۰۲ · قراردادی",
+      "period_en": "Mar 2023 – Oct 2023",
+      "period_fa": "اسفند ۱۴۰۱ – مهر ۱۴۰۲",
       "bullets_en": [
         "Led the Data Science and Pharmacy scientific associations within a national network of science Olympiad medalists, top entrance exam ranks, and academic elites."
       ],
@@ -127,15 +125,15 @@
       "role_fa": "دستیار آموزشی (TA) و عضو تیم علمی",
       "company_en": "CS50x Iran",
       "company_fa": "دوره علوم کامپیوتر هاروارد در ایران (CS50x)",
-      "period_en": "Apr 2023 – Jul 2023 · Freelance",
-      "period_fa": "فروردین ۱۴۰۲ – تیر ۱۴۰۲ · آزاد",
+      "period_en": "Apr 2023 – Jul 2023",
+      "period_fa": "فروردین ۱۴۰۲ – تیر ۱۴۰۲",
       "bullets_en": [
-        "Prepared curriculum materials for upcoming cohorts and supported learners with problem sets, algorithmic thinking, and programming fundamentals."
+        "Prepared curriculum materials for the course and supported learners with problem sets, algorithmic thinking, and programming fundamentals."
       ],
       "bullets_fa": [
-        "آماده‌سازی محتوای آموزشی دوره‌های بعدی و پشتیبانی و راهنمایی شرکت‌کنندگان در حل تمرین‌ها و مبانی علوم کامپیوتر."
+        "آماده‌سازی محتوای آموزشی دوره و پشتیبانی و راهنمایی شرکت‌کنندگان در حل تمرین‌ها و مبانی علوم کامپیوتر."
       ],
-      "show_in_pdf": false
+      "show_in_pdf": true
     },
     {
       "role_en": "Graphic Designer (Part-Time)",
@@ -150,11 +148,11 @@
       "bullets_fa": [
         "طراحی محتوای بصری و گرافیکی برای برنامه‌ها و رویدادهای کارآفرینی دانشجویی."
       ],
-      "show_in_pdf": false
+      "show_in_pdf": true
     },
     {
-      "role_en": "Operations Team Member (First Wave)",
-      "role_fa": "عضو تیم اجرایی (دور اول جذب عضو)",
+      "role_en": "Operations Team Member",
+      "role_fa": "عضو تیم اجرایی",
       "company_en": "TieUp",
       "company_fa": "تای‌آپ",
       "period_en": "Sep 2022 – Mar 2023",
@@ -165,7 +163,7 @@
       "bullets_fa": [
         "همکاری در دور اول جذب عضو پس از بنیان‌گذاران در یک استارتاپ مدیریت استعداد نظام سلامت و انجام طیف گسترده‌ای از کارهای اجرایی."
       ],
-      "show_in_pdf": false
+      "show_in_pdf": true
     },
     {
       "role_en": "Public Relations Assistant (Part-Time)",
@@ -180,13 +178,13 @@
       "bullets_fa": [
         "ارتباط با مدرسان و افراد مختلف اکوسیستم استارتاپی و همکاری در اطلاع‌رسانی رویدادها."
       ],
-      "show_in_pdf": false
+      "show_in_pdf": true
     }
   ],
   "volunteer": [
     {
-      "role_en": "Internal Relations Chairperson (Deputy Secretary-General)",
-      "role_fa": "دبیر روابط داخلی (تقریباً نایب‌دبیرکل)",
+      "role_en": "Internal Relations Chairperson",
+      "role_fa": "دبیر روابط داخلی",
       "org_en": "IPhSA Iran — Coordinated national events, built an active-member database & documentation, reactivated dormant chapters, improved Member of the Month, and grew membership",
       "org_fa": "انجمن دانشجویان داروسازی ایران (ایفسا) — برنامه‌ریزی و نظارت رویدادهای کشوری، ساخت بانک اطلاعاتی و مستندسازی اعضا، فعال‌سازی انجمن‌های زیرمجموعه، بهبود انتخاب عضو برتر ماه و افزایش جذب عضو",
       "period_en": "Mar 2023 – Sep 2024",
