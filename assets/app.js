@@ -378,6 +378,21 @@
     }
   }
 
+  async function counterDown(key) {
+    if (!key || isAnalyticsIgnored()) return null;
+    try {
+      const res = await fetch(`${COUNTER_API}/${ANALYTICS_NS}/${sanitizeKey(key)}/down`, {
+        method: "GET",
+        mode: "cors",
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return typeof data.count === "number" ? data.count : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   async function counterGet(key) {
     if (!key) return 0;
     try {
@@ -414,7 +429,6 @@
   function initSiteAnalytics() {
     if (isAnalyticsIgnored()) return;
 
-    // Optional GoatCounter loader from CMS config
     fetchJsonSafe("data/analytics-config.json").then(function (cfg) {
       if (cfg && cfg.goatcounter_code && typeof cfg.goatcounter_code === "string") {
         const code = cfg.goatcounter_code.trim().replace(/[^a-zA-Z0-9_-]/g, "");
@@ -428,7 +442,6 @@
       }
     });
 
-    // Count overall site view + page bucket
     counterHit("site_views");
     if (currentPath === "" || currentPath === "index.html") counterHit("page_home");
     else if (currentPath === "blog.html") counterHit("page_blog");
@@ -436,7 +449,6 @@
     else if (currentPath === "contact.html") counterHit("page_contact");
     else if (isPostPage) counterHit("page_post");
 
-    // Once-per-session audience breakdown (language, device, theme, referrer)
     try {
       if (!sessionStorage.getItem("site_analytics_session_v1")) {
         sessionStorage.setItem("site_analytics_session_v1", "1");
@@ -670,6 +682,7 @@
     endpoint: COUNTER_API,
     sanitizeKey,
     counterHit,
+    counterDown,
     counterGet,
     isAnalyticsIgnored,
   };

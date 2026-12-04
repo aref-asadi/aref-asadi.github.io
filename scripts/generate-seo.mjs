@@ -208,7 +208,6 @@ function buildPostHtml(post) {
         </div>
 
         <section id="post-engage-root" class="engage-box" aria-label="Post engagement"></section>
-        <nav id="post-prev-next" class="post-nav-links" aria-label="Post navigation"></nav>
       </article>
     </main>
 

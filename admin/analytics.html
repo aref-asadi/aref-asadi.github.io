@@ -349,13 +349,12 @@
                 <th data-sort="likes">لایک ♥</th>
                 <th data-sort="likeRate">نرخ لایک</th>
                 <th data-sort="shares">اشتراک ↗</th>
-                <th data-sort="reactions">واکنش‌ها (❤️🔥💡👏)</th>
                 <th data-sort="reads">مطالعه کامل (+۸۰٪)</th>
                 <th data-sort="completion">نرخ اتمام</th>
               </tr>
             </thead>
             <tbody id="posts-tbody">
-              <tr><td colspan="8">در حال بارگذاری…</td></tr>
+              <tr><td colspan="7">در حال بارگذاری…</td></tr>
             </tbody>
           </table>
         </div>
@@ -459,13 +458,12 @@
           });
           if (!res.ok) return 0;
           const data = await res.json();
-          return typeof data.count === "number" ? data.count : 0;
+          return typeof data.count === "number" ? Math.max(0, data.count) : 0;
         } catch (e) {
           return 0;
         }
       }
 
-      // Self-ignore toggle
       const ignoreBox = document.getElementById("ignore-self-toggle");
       try {
         ignoreBox.checked = localStorage.getItem("site_analytics_ignore") === "1";
@@ -515,7 +513,7 @@
         });
 
         if (!rows.length) {
-          tbody.innerHTML = `<tr><td colspan="8">هنوز پستی منتشر نشده است.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7">هنوز پستی منتشر نشده است.</td></tr>`;
           return;
         }
 
@@ -531,7 +529,6 @@
                 <td>${fmt(p.likes)}</td>
                 <td><span class="pill-badge">${pct(p.likes, p.views)}</span></td>
                 <td>${fmt(p.shares)}</td>
-                <td>❤️ ${fmt(p.heart)} · 🔥 ${fmt(p.fire)} · 💡 ${fmt(p.bulb)} · 👏 ${fmt(p.clap)}</td>
                 <td>${fmt(p.reads)}</td>
                 <td><span class="pill-badge">${pct(p.reads, p.views)}</span></td>
               </tr>
@@ -565,17 +562,12 @@
 
         const postRows = await Promise.all(
           (Array.isArray(postsIndex) ? postsIndex : []).map(async (p) => {
-            const [views, likes, shares, reads, heart, fire, bulb, clap] = await Promise.all([
+            const [views, likes, shares, reads] = await Promise.all([
               getCount(`p_${p.slug}_views`),
               getCount(`p_${p.slug}_likes`),
               getCount(`p_${p.slug}_shares`),
               getCount(`p_${p.slug}_reads`),
-              getCount(`p_${p.slug}_r_heart`),
-              getCount(`p_${p.slug}_r_fire`),
-              getCount(`p_${p.slug}_r_bulb`),
-              getCount(`p_${p.slug}_r_clap`),
             ]);
-            const reactions = heart + fire + bulb + clap;
             return {
               slug: p.slug,
               title: p.title_fa || p.title_en || p.slug,
@@ -588,11 +580,6 @@
               shares,
               reads,
               completion: views ? reads / views : 0,
-              heart,
-              fire,
-              bulb,
-              clap,
-              reactions,
             };
           })
         );
@@ -600,9 +587,8 @@
         const totalPostViews = postRows.reduce((s, r) => s + r.views, 0);
         const totalLikes = postRows.reduce((s, r) => s + r.likes, 0);
         const totalShares = postRows.reduce((s, r) => s + r.shares, 0);
-        const totalReactions = postRows.reduce((s, r) => s + r.reactions, 0);
         const totalReads = postRows.reduce((s, r) => s + r.reads, 0);
-        const totalEngagement = totalLikes + totalShares + totalReactions;
+        const totalEngagement = totalLikes + totalShares;
 
         latestSnapshot = {
           generated_at: new Date().toISOString(),
@@ -612,7 +598,6 @@
             total_post_views: totalPostViews,
             total_likes: totalLikes,
             total_shares: totalShares,
-            total_reactions: totalReactions,
             total_full_reads: totalReads,
             published_posts: postRows.length,
           },
@@ -624,7 +609,6 @@
           <div class="kpi-card"><div class="kpi-label">بازدید مقالات وبلاگ</div><div class="kpi-val">${fmt(totalPostViews)}</div><div class="kpi-sub">${fmt(postRows.length)} نوشته منتشرشده</div></div>
           <div class="kpi-card"><div class="kpi-label">کل لایک‌ها ♥</div><div class="kpi-val">${fmt(totalLikes)}</div><div class="kpi-sub">نرخ لایک: ${pct(totalLikes, totalPostViews)}</div></div>
           <div class="kpi-card"><div class="kpi-label">کل اشتراک‌گذاری‌ها ↗</div><div class="kpi-val">${fmt(totalShares)}</div><div class="kpi-sub">تلگرام، کپی، X و لینکدین</div></div>
-          <div class="kpi-card"><div class="kpi-label">کل واکنش‌های سریع</div><div class="kpi-val">${fmt(totalReactions)}</div><div class="kpi-sub">❤️ 🔥 💡 👏</div></div>
           <div class="kpi-card"><div class="kpi-label">نرخ مطالعه کامل (+۸۰٪)</div><div class="kpi-val">${pct(totalReads, totalPostViews)}</div><div class="kpi-sub">${fmt(totalReads)} مطالعه کامل</div></div>
           <div class="kpi-card"><div class="kpi-label">نرخ کل تعامل</div><div class="kpi-val">${pct(totalEngagement, totalPostViews)}</div><div class="kpi-sub">${fmt(totalEngagement)} تعامل ثبت‌شده</div></div>
         `;
@@ -682,7 +666,7 @@
           `;
         } else {
           gcBox.innerHTML = `
-            تمام آمارهای بالا (بازدید، لایک، اشتراک‌گذاری، واکنش‌ها، مطالعه کامل، منابع ورودی، دستگاه، زبان و تم) همین الان به‌صورت <strong>زنده و رایگان</strong> ثبت می‌شوند.<br>
+            تمام آمارهای بالا (بازدید، لایک، اشتراک‌گذاری، مطالعه کامل، منابع ورودی، دستگاه، زبان و تم) همین الان به‌صورت <strong>زنده و رایگان</strong> ثبت می‌شوند.<br>
             اگر علاوه بر این‌ها نمودار دقیق <strong>کشور/شهر، مدل مرورگر، سیستم‌عامل و نمودار ساعتی/روزانه</strong> هم می‌خواهید، کافیست در <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter (رایگان)</a> یک کد بسازید و در بخش <strong>تنظیمات آمار (Analytics)</strong> در همین CMS وارد کنید تا خودکار فعال شود.
           `;
         }
@@ -715,7 +699,7 @@
 
       document.getElementById("export-csv-btn").addEventListener("click", () => {
         if (!latestSnapshot) return;
-        const headers = ["slug", "title", "date", "views", "likes", "shares", "reads", "heart", "fire", "bulb", "clap"];
+        const headers = ["slug", "title", "date", "views", "likes", "shares", "reads"];
         const lines = [
           headers.join(","),
           ...latestSnapshot.posts.map((p) =>

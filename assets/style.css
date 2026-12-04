@@ -8,6 +8,7 @@
   --accent: #bd5b36;
   --link: #2f5b88;
   --focus: #bd5b36;
+  --heart-red: #dc2626;
 }
 
 html[data-theme="dark"] {
@@ -19,6 +20,7 @@ html[data-theme="dark"] {
   --accent: #e07b55;
   --link: #7fb2e5;
   --focus: #e07b55;
+  --heart-red: #ef4444;
 }
 
 * {
@@ -494,37 +496,11 @@ time {
   color: var(--muted);
 }
 
-/* Post Meta Bar, TOC, Engagement, Prev/Next */
+/* Post Meta Bar & TOC */
 .post-meta-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 11px;
   color: var(--muted);
-}
-
-.post-font-controls {
-  display: inline-flex;
-  gap: 4px;
-}
-
-.post-font-controls button {
-  border: 1px solid var(--rule);
-  background: var(--soft);
-  color: var(--ink);
-  border-radius: 2px;
-  padding: 1px 6px;
-  font: inherit;
-  font-size: 10.5px;
-  cursor: pointer;
-}
-
-.post-font-controls button:hover {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 
 .post-toc {
@@ -610,16 +586,16 @@ html[lang="fa"] .essay-body {
   margin: 10px 0;
 }
 
-/* Engagement Box (Like, Reactions, Share) */
+/* Engagement Box (Heart Like Toggle + Share) */
 .engage-box {
   margin-top: 28px;
-  padding: 14px;
+  padding: 12px 14px;
   border: 1px solid var(--rule);
   background: var(--soft);
   border-radius: 2px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
 }
 
 .engage-row {
@@ -630,41 +606,40 @@ html[lang="fa"] .essay-body {
   gap: 10px;
 }
 
-.like-btn {
+.like-heart-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   border: 1px solid var(--rule);
   border-radius: 2px;
   background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
+  color: var(--muted);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.14s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.like-btn:hover,
-.like-btn.is-liked {
-  border-color: var(--accent);
-  color: var(--accent);
+.like-heart-btn:hover {
+  border-color: var(--heart-red);
+  color: var(--heart-red);
 }
 
-.like-btn.is-liked {
-  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+.like-heart-btn:active {
+  transform: scale(0.9);
 }
 
-.like-icon {
-  font-size: 14px;
-  line-height: 1;
+.like-heart-btn.is-liked {
+  border-color: var(--heart-red);
+  color: var(--heart-red);
+  background: color-mix(in srgb, var(--heart-red) 9%, var(--paper));
 }
 
-.like-count {
-  padding-inline-start: 4px;
-  border-inline-start: 1px solid var(--rule);
-  font-weight: 600;
+.heart-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .share-group {
@@ -692,39 +667,6 @@ html[lang="fa"] .essay-body {
   color: var(--accent);
 }
 
-.reactions-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--rule);
-}
-
-.react-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.react-pill:hover,
-.react-pill.is-active {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.react-count {
-  color: var(--muted);
-  font-size: 10.5px;
-}
-
 .engage-toast {
   font-size: 11px;
   color: var(--accent);
@@ -735,39 +677,6 @@ html[lang="fa"] .essay-body {
 
 .engage-toast.show {
   opacity: 1;
-}
-
-.post-nav-links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.post-nav-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 9px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  text-decoration: none;
-  background: var(--soft);
-}
-
-.post-nav-card:hover {
-  border-color: var(--accent);
-}
-
-.post-nav-label {
-  font-size: 10.5px;
-  color: var(--muted);
-}
-
-.post-nav-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink);
 }
 
 .back-to-top-btn {

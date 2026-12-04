@@ -1,24 +1,7 @@
 (function () {
-  const REACTIONS = [
-    { id: "heart", emoji: "❤️", en: "Helpful", fa: "مفید بود" },
-    { id: "fire", emoji: "🔥", en: "Great", fa: "عالی" },
-    { id: "bulb", emoji: "💡", en: "Insightful", fa: "جالب" },
-    { id: "clap", emoji: "👏", en: "Respect", fa: "دمت گرم" },
-  ];
-
   let activeSlug = null;
-  let metrics = {
-    views: 0,
-    likes: 0,
-    shares: 0,
-    heart: 0,
-    fire: 0,
-    bulb: 0,
-    clap: 0,
-  };
   let readTracked = false;
   let startTime = Date.now();
-  let fontDelta = 0;
 
   function isFa() {
     return document.documentElement.lang === "fa";
@@ -40,6 +23,12 @@
   function storageSet(k, v) {
     try {
       localStorage.setItem(k, v);
+    } catch (e) {}
+  }
+
+  function storageRemove(k) {
+    try {
+      localStorage.removeItem(k);
     } catch (e) {}
   }
 
@@ -88,7 +77,7 @@
         bar.style.width = `${pct.toFixed(1)}%`;
         topBtn.classList.toggle("visible", scrollTop > 420);
 
-        // Track full read (80%+ scroll & >=12s reading time)
+        // Silently track full read (80%+ scroll & >=12s reading time) for admin analytics
         if (
           activeSlug &&
           !readTracked &&
@@ -110,13 +99,6 @@
     );
   }
 
-  function applyFontSize() {
-    const body = document.querySelector(".essay-body");
-    if (!body) return;
-    const base = isFa() ? 14 : 13.5;
-    body.style.fontSize = `${base + fontDelta}px`;
-  }
-
   function renderMetaBar() {
     const bar = document.getElementById("post-meta-bar");
     if (!bar) return;
@@ -125,33 +107,8 @@
     const readText = fa
       ? `${fmtNum(mins)} دقیقه مطالعه · ${fmtNum(words)} کلمه`
       : `${fmtNum(mins)} min read · ${fmtNum(words)} words`;
-    const viewsText = fa
-      ? `👁 ${fmtNum(metrics.views)} بازدید`
-      : `👁 ${fmtNum(metrics.views)} views`;
 
-    bar.innerHTML = `
-      <span class="post-meta-info">${readText} · <span id="post-views-badge">${viewsText}</span></span>
-      <span class="post-font-controls" aria-label="${fa ? "اندازه متن" : "Text size"}">
-        <button type="button" id="font-dec-btn" title="${fa ? "کوچک‌تر" : "Smaller"}">A-</button>
-        <button type="button" id="font-inc-btn" title="${fa ? "بزرگ‌تر" : "Larger"}">A+</button>
-      </span>
-    `;
-
-    const dec = document.getElementById("font-dec-btn");
-    const inc = document.getElementById("font-inc-btn");
-    if (dec) {
-      dec.addEventListener("click", function () {
-        fontDelta = Math.max(-2, fontDelta - 1);
-        applyFontSize();
-      });
-    }
-    if (inc) {
-      inc.addEventListener("click", function () {
-        fontDelta = Math.min(4, fontDelta + 1);
-        applyFontSize();
-      });
-    }
-    applyFontSize();
+    bar.innerHTML = `<span class="post-meta-info">${readText}</span>`;
   }
 
   function renderToc() {
@@ -196,17 +153,20 @@
     toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    toast._timer = setTimeout(() => toast.classList.remove("show"), 2000);
   }
 
   function recordShare(channel) {
-    metrics.shares += 1;
-    const sc = document.getElementById("share-count-label");
-    if (sc) sc.textContent = fmtNum(metrics.shares);
     if (window.SiteAnalytics && activeSlug) {
       window.SiteAnalytics.counterHit(`p_${activeSlug}_shares`);
       window.SiteAnalytics.counterHit(`share_${channel}`);
     }
+  }
+
+  function heartSvg(filled) {
+    return filled
+      ? '<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+      : '<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20.5l-1.35-1.23C5.6 14.7 2.5 11.9 2.5 8.5 2.5 5.8 4.6 3.7 7.3 3.7c1.6 0 3.1.78 4.7 2.3 1.6-1.52 3.1-2.3 4.7-2.3 2.7 0 4.8 2.1 4.8 4.8 0 3.4-3.1 6.2-8.15 10.77L12 20.5z"/></svg>';
   }
 
   function renderEngageBox() {
@@ -215,29 +175,22 @@
 
     const fa = isFa();
     const liked = storageGet(`post_liked_${activeSlug}`) === "1";
-
-    const reactionsHtml = REACTIONS.map(function (r) {
-      const active = storageGet(`post_react_${activeSlug}_${r.id}`) === "1";
-      return `
-        <button type="button" class="react-pill${active ? " is-active" : ""}" data-react="${r.id}" title="${fa ? r.fa : r.en}">
-          <span>${r.emoji}</span>
-          <span class="react-label">${fa ? r.fa : r.en}</span>
-          <span class="react-count" id="rc-${r.id}">${fmtNum(metrics[r.id])}</span>
-        </button>
-      `;
-    }).join("");
-
     const canNativeShare = typeof navigator.share === "function";
 
     root.innerHTML = `
       <div class="engage-row">
-        <button type="button" id="post-like-btn" class="like-btn${liked ? " is-liked" : ""}" aria-pressed="${liked}">
-          <span class="like-icon">${liked ? "♥" : "♡"}</span>
-          <span>${fa ? (liked ? "پسندیدید" : "پسندیدم") : liked ? "Liked" : "Like"}</span>
-          <span class="like-count" id="like-count-val">${fmtNum(metrics.likes)}</span>
+        <button
+          type="button"
+          id="post-like-btn"
+          class="like-heart-btn${liked ? " is-liked" : ""}"
+          aria-pressed="${liked}"
+          aria-label="${fa ? (liked ? "حذف لایک" : "لایک کردن نوشته") : liked ? "Unlike post" : "Like post"}"
+          title="${fa ? (liked ? "حذف لایک" : "لایک") : liked ? "Unlike" : "Like"}"
+        >
+          ${heartSvg(liked)}
         </button>
         <div class="share-group">
-          <span class="share-heading">${fa ? "اشتراک‌گذاری" : "Share"} (<span id="share-count-label">${fmtNum(metrics.shares)}</span>):</span>
+          <span class="share-heading">${fa ? "اشتراک‌گذاری:" : "Share:"}</span>
           <button type="button" class="share-btn" data-share="copy">${fa ? "کپی لینک" : "Copy"}</button>
           <button type="button" class="share-btn" data-share="telegram">${fa ? "تلگرام" : "Telegram"}</button>
           <button type="button" class="share-btn" data-share="twitter">X</button>
@@ -245,60 +198,29 @@
           ${canNativeShare ? `<button type="button" class="share-btn" data-share="native">${fa ? "بیشتر" : "More"}</button>` : ""}
         </div>
       </div>
-      <div class="reactions-row" role="group" aria-label="${fa ? "واکنش سریع" : "Quick reactions"}">
-        ${reactionsHtml}
-      </div>
       <div id="engage-toast" class="engage-toast" aria-live="polite"></div>
     `;
 
-    // Like handler
     const likeBtn = document.getElementById("post-like-btn");
     if (likeBtn) {
-      likeBtn.addEventListener("click", async function () {
-        if (storageGet(`post_liked_${activeSlug}`) === "1") {
-          showToast(fa ? "قبلاً این نوشته را پسندیده‌اید ♥" : "You already liked this post ♥");
-          return;
-        }
-        storageSet(`post_liked_${activeSlug}`, "1");
-        metrics.likes += 1;
-        renderEngageBox();
-        showToast(fa ? "ممنون از همراهی‌تان ♥" : "Thanks for the like ♥");
-        if (window.SiteAnalytics) {
-          const updated = await window.SiteAnalytics.counterHit(`p_${activeSlug}_likes`);
-          if (typeof updated === "number" && updated >= metrics.likes) {
-            metrics.likes = updated;
-            const el = document.getElementById("like-count-val");
-            if (el) el.textContent = fmtNum(metrics.likes);
+      likeBtn.addEventListener("click", function () {
+        const currentlyLiked = storageGet(`post_liked_${activeSlug}`) === "1";
+        if (currentlyLiked) {
+          storageRemove(`post_liked_${activeSlug}`);
+          renderEngageBox();
+          if (window.SiteAnalytics && typeof window.SiteAnalytics.counterDown === "function") {
+            window.SiteAnalytics.counterDown(`p_${activeSlug}_likes`);
+          }
+        } else {
+          storageSet(`post_liked_${activeSlug}`, "1");
+          renderEngageBox();
+          if (window.SiteAnalytics) {
+            window.SiteAnalytics.counterHit(`p_${activeSlug}_likes`);
           }
         }
       });
     }
 
-    // Reactions handler
-    root.querySelectorAll(".react-pill").forEach(function (btn) {
-      btn.addEventListener("click", async function () {
-        const rId = btn.dataset.react;
-        if (!rId) return;
-        const key = `post_react_${activeSlug}_${rId}`;
-        if (storageGet(key) === "1") {
-          showToast(fa ? "واکنش شما ثبت شده است." : "Reaction already recorded.");
-          return;
-        }
-        storageSet(key, "1");
-        metrics[rId] = (metrics[rId] || 0) + 1;
-        renderEngageBox();
-        if (window.SiteAnalytics) {
-          const updated = await window.SiteAnalytics.counterHit(`p_${activeSlug}_r_${rId}`);
-          if (typeof updated === "number" && updated >= metrics[rId]) {
-            metrics[rId] = updated;
-            const el = document.getElementById(`rc-${rId}`);
-            if (el) el.textContent = fmtNum(metrics[rId]);
-          }
-        }
-      });
-    });
-
-    // Share handlers
     root.querySelectorAll(".share-btn").forEach(function (btn) {
       btn.addEventListener("click", async function () {
         const ch = btn.dataset.share;
@@ -334,57 +256,9 @@
     });
   }
 
-  async function renderPrevNext() {
-    const nav = document.getElementById("post-prev-next");
-    if (!nav || !activeSlug || !window.SiteBlog) return;
-    const posts = await window.SiteBlog.fetchAllBlogPosts();
-    const idx = posts.findIndex((p) => p.slug === activeSlug);
-    if (idx === -1 || posts.length < 2) {
-      nav.innerHTML = "";
-      return;
-    }
-    const fa = isFa();
-    const newer = idx > 0 ? posts[idx - 1] : null;
-    const older = idx < posts.length - 1 ? posts[idx + 1] : null;
-    const makeLink = (post, label) =>
-      post
-        ? `<a class="post-nav-card" href="${window.SiteBlog.getPostUrl(post)}"><span class="post-nav-label">${label}</span><span class="post-nav-title">${window.SiteBlog.escapeHtml(fa ? post.title_fa : post.title_en)}</span></a>`
-        : "<span></span>";
-    nav.innerHTML = `
-      ${makeLink(newer, fa ? "← نوشته جدیدتر" : "← Newer post")}
-      ${makeLink(older, fa ? "نوشته قدیمی‌تر →" : "Older post →")}
-    `;
-  }
-
-  async function syncRemoteMetrics(slug) {
+  function trackPostView(slug) {
     if (!window.SiteAnalytics || !slug) return;
-    const sa = window.SiteAnalytics;
-    const viewPromise = sa.isAnalyticsIgnored()
-      ? sa.counterGet(`p_${slug}_views`)
-      : sa.counterHit(`p_${slug}_views`);
-
-    const [views, likes, shares, heart, fire, bulb, clap] = await Promise.all([
-      viewPromise,
-      sa.counterGet(`p_${slug}_likes`),
-      sa.counterGet(`p_${slug}_shares`),
-      sa.counterGet(`p_${slug}_r_heart`),
-      sa.counterGet(`p_${slug}_r_fire`),
-      sa.counterGet(`p_${slug}_r_bulb`),
-      sa.counterGet(`p_${slug}_r_clap`),
-    ]);
-
-    metrics = {
-      views: typeof views === "number" ? views : 0,
-      likes: typeof likes === "number" ? likes : 0,
-      shares: typeof shares === "number" ? shares : 0,
-      heart: typeof heart === "number" ? heart : 0,
-      fire: typeof fire === "number" ? fire : 0,
-      bulb: typeof bulb === "number" ? bulb : 0,
-      clap: typeof clap === "number" ? clap : 0,
-    };
-
-    renderMetaBar();
-    renderEngageBox();
+    window.SiteAnalytics.counterHit(`p_${slug}_views`);
   }
 
   function mount(slug) {
@@ -396,8 +270,7 @@
     renderMetaBar();
     renderToc();
     renderEngageBox();
-    renderPrevNext();
-    syncRemoteMetrics(slug);
+    trackPostView(slug);
   }
 
   function autoInit() {
@@ -412,7 +285,6 @@
     renderMetaBar();
     renderToc();
     renderEngageBox();
-    renderPrevNext();
   });
 
   if (document.readyState === "loading") {
