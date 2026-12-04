@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /resume-pdf.html
 
 Sitemap: https://aref-asadi.github.io/sitemap.xml

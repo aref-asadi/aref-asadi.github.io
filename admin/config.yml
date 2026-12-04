@@ -44,17 +44,17 @@ collections:
             widget: "object"
             fields:
               - { label: "Email", name: "email", widget: "string" }
-              - { label: "Phone (English)", name: "phone_en", widget: "string" }
-              - { label: "تلفن (فارسی)", name: "phone_fa", widget: "string" }
+              - { label: "Phone (English — Resume PDF only)", name: "phone_en", widget: "string" }
+              - { label: "تلفن (فارسی — فقط در رزومه PDF)", name: "phone_fa", widget: "string" }
               - { label: "GitHub URL", name: "github_url", widget: "string" }
               - { label: "GitHub Label", name: "github_label", widget: "string" }
               - { label: "LinkedIn URL", name: "linkedin_url", widget: "string" }
               - { label: "LinkedIn Label", name: "linkedin_label", widget: "string" }
-              - { label: "Telegram Direct URL", name: "telegram_url", widget: "string" }
-              - { label: "Telegram Direct Label", name: "telegram_label", widget: "string" }
+              - { label: "Telegram URL", name: "telegram_url", widget: "string" }
+              - { label: "Telegram Label", name: "telegram_label", widget: "string" }
               - { label: "Telegram Channel URL", name: "telegram_channel_url", widget: "string", required: false }
               - { label: "Telegram Channel Label", name: "telegram_channel_label", widget: "string", required: false }
-              - { label: "Instagram / X Handle", name: "social_handle", widget: "string" }
+              - { label: "Instagram / X Handle", name: "social_handle", widget: "string", required: false }
               - { label: "Website URL", name: "website", widget: "string" }
 
       - name: "experience"
@@ -75,7 +75,7 @@ collections:
               - { label: "بازه زمانی (فارسی)", name: "period_fa", widget: "string" }
               - { label: "Description / Bullets (English)", name: "bullets_en", widget: "list", field: { label: "Item", name: "item", widget: "text" } }
               - { label: "توضیحات / موارد (فارسی)", name: "bullets_fa", widget: "list", field: { label: "مورد", name: "item", widget: "text" } }
-              - { label: "Include in 1-Page PDF Resume", name: "show_in_pdf", widget: "boolean", default: true }
+              - { label: "Include in PDF Resume", name: "show_in_pdf", widget: "boolean", default: true }
           - label: "Volunteer & Community Roles"
             name: "volunteer"
             widget: "list"
@@ -87,7 +87,7 @@ collections:
               - { label: "سازمان / انجمن (فارسی)", name: "org_fa", widget: "string" }
               - { label: "Period (English)", name: "period_en", widget: "string" }
               - { label: "بازه زمانی (فارسی)", name: "period_fa", widget: "string" }
-              - { label: "Include in 1-Page PDF Resume", name: "show_in_pdf", widget: "boolean", default: false }
+              - { label: "Include in PDF Resume", name: "show_in_pdf", widget: "boolean", default: false }
 
       - name: "projects"
         label: "Projects"
@@ -110,7 +110,7 @@ collections:
                   - { label: "URL", name: "url", widget: "string" }
               - { label: "Description (English)", name: "description_en", widget: "text" }
               - { label: "توضیحات (فارسی)", name: "description_fa", widget: "text" }
-              - { label: "Include in 1-Page PDF Resume", name: "show_in_pdf", widget: "boolean", default: true }
+              - { label: "Include in PDF Resume", name: "show_in_pdf", widget: "boolean", default: true }
 
       - name: "education"
         label: "Education & Certifications"
@@ -139,7 +139,7 @@ collections:
               - { label: "برگزارکننده (فارسی)", name: "issuer_fa", widget: "string" }
               - { label: "Date (English)", name: "date_en", widget: "string" }
               - { label: "تاریخ (فارسی)", name: "date_fa", widget: "string" }
-              - { label: "Include in 1-Page PDF Resume", name: "show_in_pdf", widget: "boolean", default: true }
+              - { label: "Include in PDF Resume", name: "show_in_pdf", widget: "boolean", default: true }
 
       - name: "skills"
         label: "Skills & Languages"
@@ -174,28 +174,27 @@ collections:
               - { label: "Proficiency (English)", name: "level_en", widget: "string" }
               - { label: "سطح تسلط (فارسی)", name: "level_fa", widget: "string" }
 
+      - name: "analytics_config"
+        label: "تنظیمات آمار پیشرفته (Analytics)"
+        file: "data/analytics-config.json"
+        format: "json"
+        fields:
+          - { label: "GoatCounter Site Code (اختیاری)", name: "goatcounter_code", widget: "string", required: false, hint: "مثال: aref-asadi (برای آمار کشور، مرورگر و نمودار روزانه)" }
+          - { label: "یادداشت", name: "notes", widget: "text", required: false }
+
   - name: "blog"
     label: "Blog Posts & Essays (SEO)"
     label_singular: "Essay"
     folder: "blog"
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "json"
     format: "json"
-    summary: "{{date}} — {{title_en}} ({{title_fa}})"
-    sortable_fields: ["date", "title_en"]
+    slug: "{{slug}}"
+    summary: "{{date}} — {{title_en}}"
     fields:
       - { label: "Title (English)", name: "title_en", widget: "string", required: true }
       - { label: "عنوان (فارسی)", name: "title_fa", widget: "string", required: true }
-      - {
-          label: "Publish Date",
-          name: "date",
-          widget: "datetime",
-          type: "date",
-          format: "YYYY-MM-DD",
-          date_format: "YYYY-MM-DD",
-          time_format: false,
-          required: true
-        }
+      - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: "Published", name: "published", widget: "boolean", default: true }
       - {
           label: "Category",

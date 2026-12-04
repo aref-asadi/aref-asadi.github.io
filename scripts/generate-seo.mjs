@@ -19,15 +19,38 @@ function escapeXml(str) {
 
 function renderInlineMarkdown(text) {
   let s = escapeHtml(text);
+  const tokens = [];
+  const stash = (html) => {
+    const id = tokens.length;
+    tokens.push(html);
+    return `\u0000T${id}\u0000`;
+  };
+
+  // 1. Protect inline code first so underscores/asterisks inside code are never formatted
+  s = s.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${code}</code>`));
+
+  // 2. Protect images
   s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
     const fixedUrl = url.startsWith("/assets/") ? `..${url}` : url;
-    return `<img src="${fixedUrl}" alt="${alt}" loading="lazy">`;
+    return stash(`<img src="${fixedUrl}" alt="${alt}" loading="lazy">`);
   });
-  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+  // 3. Protect links (format bold/italic only inside link text safely, never inside URL or attributes)
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+    let formattedLabel = label.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    formattedLabel = formattedLabel.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
+    const isHandle = /^@[A-Za-z0-9_]+$/.test(label.trim());
+    const dirAttr = isHandle ? ' dir="ltr"' : "";
+    return stash(`<a href="${url}" target="_blank" rel="noopener noreferrer"${dirAttr}>${formattedLabel}</a>`);
+  });
+
+  // 4. Apply bold and italic only outside protected tokens, and never on intra-word underscores
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  s = s.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
-  s = s.replace(/_([^_]+)_/g, "<em>$1</em>");
-  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, "<em>$1</em>");
+  s = s.replace(/(?<![\p{L}\p{N}_])_([^_\n]+)_(?![\p{L}\p{N}_])/gu, "<em>$1</em>");
+
+  // 5. Restore stashed HTML tokens
+  s = s.replace(/\u0000T(\d+)\u0000/g, (_, idx) => tokens[Number(idx)] || "");
   return s;
 }
 
@@ -164,13 +187,16 @@ function buildPostHtml(post) {
     </div>
 
     <main class="pg-main">
-      <article>
+      <article data-post-slug="${escapeHtml(post.slug)}">
         <header class="page-header">
           <h1><span class="en">${escapeHtml(titleEn)}</span><span class="fa">${escapeHtml(titleFa)}</span></h1>
           <p class="subtitle">
             <time datetime="${escapeHtml(post.date)}" id="post-date-display">${escapeHtml(post.date)}</time>
           </p>
+          <div id="post-meta-bar" class="post-meta-bar"></div>
         </header>
+
+        <div id="post-toc-container"></div>
 
         <div class="essay-body">
           <div class="en">
@@ -180,6 +206,8 @@ function buildPostHtml(post) {
             ${renderMarkdown(post.body_fa)}
           </div>
         </div>
+
+        <section id="post-engage-root" class="engage-box" aria-label="Post engagement"></section>
       </article>
     </main>
 
@@ -190,6 +218,7 @@ function buildPostHtml(post) {
   </div>
 
   <script src="../assets/app.js"></script>
+  <script src="../assets/blog-engage.js"></script>
   <script>
     (function () {
       const el = document.getElementById("post-date-display");
@@ -250,7 +279,6 @@ function main() {
     { loc: "/blog.html", priority: "0.9" },
     { loc: "/about.html", priority: "0.9" },
     { loc: "/contact.html", priority: "0.7" },
-    { loc: "/resume-pdf.html", priority: "0.8" },
   ];
 
   const sitemapUrls = [

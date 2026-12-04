@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>آمار و تحلیل‌ها — پنل مدیریت عارف اسدی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --card: #ffffff;
+      --ink: #161614;
+      --muted: #686660;
+      --rule: #e2e0d7;
+      --accent: #bd5b36;
+      --accent-soft: #f9ede8;
+      --ok: #1f7a4c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Vazirmatn", "Inter", -apple-system, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .admin-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #161614;
+      color: #ecebe4;
+      border-bottom: 1px solid #2f2f2a;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .admin-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .admin-bar a {
+      color: #d6d4cc;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .admin-bar a:hover { background: #2a2a26; color: #fff; }
+    .admin-bar a.is-active { background: var(--accent); color: #fff; font-weight: 600; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+    }
+
+    .top-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .top-head h1 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .top-head p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--rule);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .toggle-self {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .panel-head h2 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--rule);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    th:hover { color: var(--accent); }
+    td.title-cell { white-space: normal; min-width: 220px; font-weight: 600; }
+    td.title-cell a { color: var(--ink); text-decoration: none; }
+    td.title-cell a:hover { color: var(--accent); text-decoration: underline; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #efede7;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .admin-gate {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .admin-gate.visible { display: flex; }
+
+    .admin-gate-card {
+      max-width: 420px;
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .admin-gate-card h2 { font-size: 16px; margin-bottom: 8px; }
+    .admin-gate-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .admin-gate-card a {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .status-note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .gc-box {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .gc-box a { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="admin-gate" class="admin-gate">
+    <div class="admin-gate-card">
+      <h2>🔒 دسترسی محدود به پنل مدیریت</h2>
+      <p>داشبورد آمار فقط برای مدیر سایت در دسترس است. ابتدا از طریق پنل مدیریت (Sveltia CMS) وارد شوید.</p>
+      <a href="index.html">ورود به پنل مدیریت (CMS)</a>
+    </div>
+  </div>
+
+  <div id="admin-app" style="display: none;">
+    <nav class="admin-bar" aria-label="Admin Navigation">
+      <div class="admin-nav">
+        <a href="index.html">📝 مدیریت محتوا (CMS)</a>
+        <a href="analytics.html" class="is-active">📊 آمار و تحلیل‌ها</a>
+        <a href="resume-pdf.html">📄 خروجی PDF رزومه</a>
+      </div>
+      <a href="../index.html" target="_blank" rel="noopener">↗ مشاهده سایت</a>
+    </nav>
+
+    <main class="wrap">
+      <header class="top-head">
+        <div>
+          <h1>📊 داشبورد جامع آمار وبلاگ و سایت</h1>
+          <p id="last-updated">در حال دریافت آمار زنده…</p>
+        </div>
+        <div class="actions">
+          <label class="toggle-self">
+            <input type="checkbox" id="ignore-self-toggle">
+            <span>نادیده گرفتن بازدیدهای خودم در این مرورگر</span>
+          </label>
+          <button type="button" class="btn" id="export-csv-btn">خروجی CSV</button>
+          <button type="button" class="btn" id="export-json-btn">خروجی JSON</button>
+          <button type="button" class="btn btn-primary" id="refresh-btn">↻ به‌روزرسانی زنده</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" id="kpi-grid"></section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>📝 عملکرد تک‌تک نوشته‌های وبلاگ</h2>
+          <span class="status-note">برای مرتب‌سازی روی عنوان ستون‌ها کلیک کنید</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="title">عنوان نوشته</th>
+                <th data-sort="views">بازدید 👁</th>
+                <th data-sort="likes">لایک ♥</th>
+                <th data-sort="likeRate">نرخ لایک</th>
+                <th data-sort="shares">اشتراک ↗</th>
+                <th data-sort="reads">مطالعه کامل (+۸۰٪)</th>
+                <th data-sort="completion">نرخ اتمام</th>
+              </tr>
+            </thead>
+            <tbody id="posts-tbody">
+              <tr><td colspan="7">در حال بارگذاری…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="panel">
+          <div class="panel-head"><h2>📄 بازدید به تفکیک صفحات</h2></div>
+          <div class="bar-list" id="chart-pages"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>🌐 منابع ورودی (Referrers)</h2></div>
+          <div class="bar-list" id="chart-referrers"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>🔗 کانال‌های اشتراک‌گذاری</h2></div>
+          <div class="bar-list" id="chart-shares"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>📱 دستگاه مخاطبان</h2></div>
+          <div class="bar-list" id="chart-devices"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>🗣 زبان مخاطبان</h2></div>
+          <div class="bar-list" id="chart-langs"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>🎨 تم مورد علاقه</h2></div>
+          <div class="bar-list" id="chart-themes"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🌍 آمار تکمیلی پیشرفته (کشور، مرورگر، سیستم‌عامل و نمودار ساعتی/روزانه)</h2>
+        </div>
+        <div class="gc-box" id="goatcounter-box">در حال بررسی تنظیمات…</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const ANALYTICS_NS = "aref-asadi-site-v1";
+      const COUNTER_API = "https://api.counterapi.dev/v1";
+
+      function isAdminAuthenticated() {
+        try {
+          const keys = ["sveltia-cms.user", "decap-cms-user", "netlify-cms-user"];
+          for (const k of keys) {
+            const raw = localStorage.getItem(k);
+            if (raw && raw.includes("token")) return true;
+          }
+          if (document.referrer && document.referrer.includes("/admin/")) return true;
+        } catch (e) {}
+        return false;
+      }
+
+      if (!isAdminAuthenticated()) {
+        document.getElementById("admin-gate").classList.add("visible");
+        return;
+      }
+
+      document.getElementById("admin-app").style.display = "block";
+
+      function sanitizeKey(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9_-]/g, "_")
+          .replace(/_+/g, "_")
+          .slice(0, 60);
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fmt(n) {
+        return (Number(n) || 0).toLocaleString("fa-IR");
+      }
+
+      function pct(num, den) {
+        if (!den) return "۰٪";
+        return `${Math.min(100, Math.round((num / den) * 100)).toLocaleString("fa-IR")}٪`;
+      }
+
+      async function getCount(key) {
+        try {
+          const res = await fetch(`${COUNTER_API}/${ANALYTICS_NS}/${sanitizeKey(key)}/`, {
+            method: "GET",
+            mode: "cors",
+          });
+          if (!res.ok) return 0;
+          const data = await res.json();
+          return typeof data.count === "number" ? Math.max(0, data.count) : 0;
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      const ignoreBox = document.getElementById("ignore-self-toggle");
+      try {
+        ignoreBox.checked = localStorage.getItem("site_analytics_ignore") === "1";
+      } catch (e) {}
+      ignoreBox.addEventListener("change", function () {
+        try {
+          if (ignoreBox.checked) localStorage.setItem("site_analytics_ignore", "1");
+          else localStorage.removeItem("site_analytics_ignore");
+        } catch (e) {}
+      });
+
+      let latestSnapshot = null;
+      let sortField = "views";
+      let sortAsc = false;
+
+      function renderBarChart(containerId, rows) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const total = rows.reduce((s, r) => s + r.val, 0);
+        const max = Math.max(1, ...rows.map((r) => r.val));
+        el.innerHTML = rows
+          .map((r) => {
+            const widthPct = Math.round((r.val / max) * 100);
+            const sharePct = total ? Math.round((r.val / total) * 100) : 0;
+            return `
+              <div>
+                <div class="bar-row-top">
+                  <span>${esc(r.label)}</span>
+                  <span><strong>${fmt(r.val)}</strong> <span style="color:var(--muted)">(${sharePct.toLocaleString("fa-IR")}٪)</span></span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${widthPct}%"></div></div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderPostsTable() {
+        const tbody = document.getElementById("posts-tbody");
+        if (!latestSnapshot || !tbody) return;
+
+        const rows = latestSnapshot.posts.slice().sort((a, b) => {
+          const va = a[sortField];
+          const vb = b[sortField];
+          if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+          return sortAsc ? va - vb : vb - va;
+        });
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="7">هنوز پستی منتشر نشده است.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows
+          .map(
+            (p) => `
+              <tr>
+                <td class="title-cell">
+                  <a href="../${esc(p.static_url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
+                  <div style="font-size:11px; color:var(--muted); font-weight:400;">${esc(p.date)} · ${esc(p.category)}</div>
+                </td>
+                <td><strong>${fmt(p.views)}</strong></td>
+                <td>${fmt(p.likes)}</td>
+                <td><span class="pill-badge">${pct(p.likes, p.views)}</span></td>
+                <td>${fmt(p.shares)}</td>
+                <td>${fmt(p.reads)}</td>
+                <td><span class="pill-badge">${pct(p.reads, p.views)}</span></td>
+              </tr>
+            `
+          )
+          .join("");
+      }
+
+      async function loadAnalytics() {
+        const updatedEl = document.getElementById("last-updated");
+        updatedEl.textContent = "در حال دریافت آمار زنده از سرور…";
+
+        const [postsIndex, analyticsCfg] = await Promise.all([
+          fetch("../blog/index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+          fetch("../data/analytics-config.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        ]);
+
+        const siteKeys = [
+          "site_views",
+          "page_home", "page_blog", "page_about", "page_contact", "page_post",
+          "lang_fa", "lang_en",
+          "dev_mobile", "dev_desktop", "dev_tablet",
+          "theme_light", "theme_dark",
+          "ref_direct", "ref_google", "ref_telegram", "ref_github", "ref_linkedin", "ref_other",
+          "share_copy", "share_telegram", "share_twitter", "share_linkedin", "share_native",
+        ];
+
+        const siteValues = await Promise.all(siteKeys.map(getCount));
+        const site = {};
+        siteKeys.forEach((k, i) => (site[k] = siteValues[i]));
+
+        const postRows = await Promise.all(
+          (Array.isArray(postsIndex) ? postsIndex : []).map(async (p) => {
+            const [views, likes, shares, reads] = await Promise.all([
+              getCount(`p_${p.slug}_views`),
+              getCount(`p_${p.slug}_likes`),
+              getCount(`p_${p.slug}_shares`),
+              getCount(`p_${p.slug}_reads`),
+            ]);
+            return {
+              slug: p.slug,
+              title: p.title_fa || p.title_en || p.slug,
+              date: p.date || "",
+              category: p.category || "Essay",
+              static_url: p.static_url || `posts/${p.slug}.html`,
+              views,
+              likes,
+              likeRate: views ? likes / views : 0,
+              shares,
+              reads,
+              completion: views ? reads / views : 0,
+            };
+          })
+        );
+
+        const totalPostViews = postRows.reduce((s, r) => s + r.views, 0);
+        const totalLikes = postRows.reduce((s, r) => s + r.likes, 0);
+        const totalShares = postRows.reduce((s, r) => s + r.shares, 0);
+        const totalReads = postRows.reduce((s, r) => s + r.reads, 0);
+        const totalEngagement = totalLikes + totalShares;
+
+        latestSnapshot = {
+          generated_at: new Date().toISOString(),
+          site,
+          summary: {
+            site_views: site.site_views,
+            total_post_views: totalPostViews,
+            total_likes: totalLikes,
+            total_shares: totalShares,
+            total_full_reads: totalReads,
+            published_posts: postRows.length,
+          },
+          posts: postRows,
+        };
+
+        document.getElementById("kpi-grid").innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">کل بازدید سایت</div><div class="kpi-val">${fmt(site.site_views)}</div><div class="kpi-sub">همه صفحات</div></div>
+          <div class="kpi-card"><div class="kpi-label">بازدید مقالات وبلاگ</div><div class="kpi-val">${fmt(totalPostViews)}</div><div class="kpi-sub">${fmt(postRows.length)} نوشته منتشرشده</div></div>
+          <div class="kpi-card"><div class="kpi-label">کل لایک‌ها ♥</div><div class="kpi-val">${fmt(totalLikes)}</div><div class="kpi-sub">نرخ لایک: ${pct(totalLikes, totalPostViews)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">کل اشتراک‌گذاری‌ها ↗</div><div class="kpi-val">${fmt(totalShares)}</div><div class="kpi-sub">تلگرام، کپی، X و لینکدین</div></div>
+          <div class="kpi-card"><div class="kpi-label">نرخ مطالعه کامل (+۸۰٪)</div><div class="kpi-val">${pct(totalReads, totalPostViews)}</div><div class="kpi-sub">${fmt(totalReads)} مطالعه کامل</div></div>
+          <div class="kpi-card"><div class="kpi-label">نرخ کل تعامل</div><div class="kpi-val">${pct(totalEngagement, totalPostViews)}</div><div class="kpi-sub">${fmt(totalEngagement)} تعامل ثبت‌شده</div></div>
+        `;
+
+        renderPostsTable();
+
+        renderBarChart("chart-pages", [
+          { label: "خانه (Home)", val: site.page_home },
+          { label: "آرشیو وبلاگ (Blog)", val: site.page_blog },
+          { label: "نوشته‌ها (Posts)", val: site.page_post },
+          { label: "درباره من (About)", val: site.page_about },
+          { label: "ارتباط با من (Contact)", val: site.page_contact },
+        ]);
+
+        renderBarChart("chart-referrers", [
+          { label: "مستقیم (Direct)", val: site.ref_direct },
+          { label: "تلگرام (Telegram)", val: site.ref_telegram },
+          { label: "گوگل و جستجو (Search)", val: site.ref_google },
+          { label: "گیت‌هاب (GitHub)", val: site.ref_github },
+          { label: "لینکدین (LinkedIn)", val: site.ref_linkedin },
+          { label: "سایر منابع", val: site.ref_other },
+        ]);
+
+        renderBarChart("chart-shares", [
+          { label: "کپی لینک", val: site.share_copy },
+          { label: "تلگرام", val: site.share_telegram },
+          { label: "توییتر / X", val: site.share_twitter },
+          { label: "لینکدین", val: site.share_linkedin },
+          { label: "اشتراک بومی موبایل", val: site.share_native },
+        ]);
+
+        renderBarChart("chart-devices", [
+          { label: "موبایل (Mobile)", val: site.dev_mobile },
+          { label: "دسکتاپ (Desktop)", val: site.dev_desktop },
+          { label: "تبلت (Tablet)", val: site.dev_tablet },
+        ]);
+
+        renderBarChart("chart-langs", [
+          { label: "فارسی (FA)", val: site.lang_fa },
+          { label: "انگلیسی (EN)", val: site.lang_en },
+        ]);
+
+        renderBarChart("chart-themes", [
+          { label: "تم روشن (Light)", val: site.theme_light },
+          { label: "تم تاریک (Dark)", val: site.theme_dark },
+        ]);
+
+        const gcBox = document.getElementById("goatcounter-box");
+        const gcCode = analyticsCfg && analyticsCfg.goatcounter_code ? analyticsCfg.goatcounter_code.trim() : "";
+        if (gcCode) {
+          const gcUrl = `https://${encodeURIComponent(gcCode)}.goatcounter.com`;
+          gcBox.innerHTML = `
+            اتصال <strong>GoatCounter</strong> فعال است!
+            <a href="${gcUrl}" target="_blank" rel="noopener">باز کردن داشبورد کامل کشور/مرورگر/نمودار روزانه ↗</a>
+          `;
+        } else {
+          gcBox.innerHTML = `
+            تمام آمارهای بالا (بازدید، لایک، اشتراک‌گذاری، مطالعه کامل، منابع ورودی، دستگاه، زبان و تم) همین الان به‌صورت <strong>زنده و رایگان</strong> ثبت می‌شوند.<br>
+            اگر علاوه بر این‌ها نمودار دقیق <strong>کشور/شهر، مدل مرورگر، سیستم‌عامل و نمودار ساعتی/روزانه</strong> هم می‌خواهید، کافیست در <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter (رایگان)</a> یک کد بسازید و در بخش <strong>تنظیمات آمار (Analytics)</strong> در همین CMS وارد کنید تا خودکار فعال شود.
+          `;
+        }
+
+        updatedEl.textContent = `آخرین به‌روزرسانی زنده: ${new Date().toLocaleTimeString("fa-IR")}`;
+      }
+
+      document.querySelectorAll("th[data-sort]").forEach((th) => {
+        th.addEventListener("click", () => {
+          const f = th.dataset.sort;
+          if (sortField === f) sortAsc = !sortAsc;
+          else {
+            sortField = f;
+            sortAsc = false;
+          }
+          renderPostsTable();
+        });
+      });
+
+      document.getElementById("refresh-btn").addEventListener("click", loadAnalytics);
+
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        if (!latestSnapshot) return;
+        const blob = new Blob([JSON.stringify(latestSnapshot, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `blog-analytics-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      });
+
+      document.getElementById("export-csv-btn").addEventListener("click", () => {
+        if (!latestSnapshot) return;
+        const headers = ["slug", "title", "date", "views", "likes", "shares", "reads"];
+        const lines = [
+          headers.join(","),
+          ...latestSnapshot.posts.map((p) =>
+            headers.map((h) => `"${String(p[h] ?? "").replace(/"/g, '""')}"`).join(",")
+          ),
+        ];
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `blog-analytics-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      });
+
+      loadAnalytics();
+    })();
+  </script>
+</body>
+</html>
