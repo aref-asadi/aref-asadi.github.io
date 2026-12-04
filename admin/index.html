@@ -1,12 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin Panel — Aref Asadi</title>
+  <title>پنل مدیریت — عارف اسدی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .admin-hub-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      z-index: 99999;
+      background: #161614;
+      color: #ecebe4;
+      border-bottom: 1px solid #2f2f2a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px;
+      gap: 10px;
+    }
+    .admin-hub-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .admin-hub-bar a {
+      color: #d6d4cc;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .admin-hub-bar a:hover {
+      background: #2a2a26;
+      color: #ffffff;
+    }
+    .admin-hub-bar a.is-active {
+      background: #bd5b36;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .admin-hub-site {
+      color: #9d9b92 !important;
+      font-size: 11.5px;
+    }
+    body {
+      padding-top: 40px !important;
+    }
+    #nc-root, .sveltia-cms-root {
+      top: 40px !important;
+      height: calc(100vh - 40px) !important;
+    }
+  </style>
 </head>
 <body>
+  <nav class="admin-hub-bar" aria-label="Admin Navigation">
+    <div class="admin-hub-nav">
+      <a href="index.html" class="is-active">📝 مدیریت محتوا (CMS)</a>
+      <a href="analytics.html">📊 آمار و تحلیل‌ها</a>
+      <a href="resume-pdf.html">📄 خروجی PDF رزومه</a>
+    </div>
+    <a class="admin-hub-site" href="../index.html" target="_blank" rel="noopener">↗ مشاهده سایت</a>
+  </nav>
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
 </body>
 </html>
