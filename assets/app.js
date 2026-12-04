@@ -8,6 +8,8 @@
   const GITHUB_OWNER = "aref-asadi";
   const GITHUB_REPO = "aref-asadi.github.io";
   const GITHUB_BRANCH = "main";
+  const ANALYTICS_NS = "aref-asadi-site-v1";
+  const COUNTER_API = "https://api.counterapi.dev/v1";
 
   function savePreference(key, value) {
     try {
@@ -24,8 +26,8 @@
   }
 
   function setTheme(theme, persist) {
-    root.dataset.theme = theme;
     const isDark = theme === "dark";
+    root.dataset.theme = theme;
     if (themeButton) {
       themeButton.setAttribute("aria-pressed", String(isDark));
       themeButton.innerHTML = isDark
@@ -53,13 +55,15 @@
 
   if (themeButton) {
     themeButton.addEventListener("click", function () {
-      setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(nextTheme, true);
     });
   }
 
   if (languageButton) {
     languageButton.addEventListener("click", function () {
-      setLanguage(root.lang === "fa" ? "en" : "fa", true);
+      const nextLanguage = root.lang === "fa" ? "en" : "fa";
+      setLanguage(nextLanguage, true);
     });
   }
 
@@ -194,8 +198,8 @@
 
     try {
       const cached = sessionStorage.getItem(cacheKey);
-      const cachedTime = Number(sessionStorage.getItem(cacheTimeKey) || 0);
-      if (cached && now - cachedTime < 60000) {
+      const cachedAt = Number(sessionStorage.getItem(cacheTimeKey) || 0);
+      if (cached && now - cachedAt < 180000) {
         return JSON.parse(cached);
       }
     } catch (e) {}
@@ -337,6 +341,111 @@
       mainEntityOfPage: canonical,
     });
     document.head.appendChild(ld);
+  }
+
+  // Lightweight privacy-friendly site analytics engine
+  function sanitizeKey(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/g, "_")
+      .replace(/_+/g, "_")
+      .slice(0, 60);
+  }
+
+  function isAnalyticsIgnored() {
+    try {
+      return (
+        window.location.pathname.includes("/admin/") ||
+        localStorage.getItem("site_analytics_ignore") === "1"
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function counterHit(key) {
+    if (!key || isAnalyticsIgnored()) return null;
+    try {
+      const res = await fetch(`${COUNTER_API}/${ANALYTICS_NS}/${sanitizeKey(key)}/up`, {
+        method: "GET",
+        mode: "cors",
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return typeof data.count === "number" ? data.count : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function counterGet(key) {
+    if (!key) return 0;
+    try {
+      const res = await fetch(`${COUNTER_API}/${ANALYTICS_NS}/${sanitizeKey(key)}/`, {
+        method: "GET",
+        mode: "cors",
+      });
+      if (!res.ok) return 0;
+      const data = await res.json();
+      return typeof data.count === "number" ? data.count : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function detectReferrerBucket() {
+    const ref = (document.referrer || "").toLowerCase();
+    if (!ref || ref.includes(window.location.hostname)) return "direct";
+    if (ref.includes("google.") || ref.includes("bing.") || ref.includes("duckduckgo.")) return "google";
+    if (ref.includes("t.me") || ref.includes("telegram")) return "telegram";
+    if (ref.includes("github.")) return "github";
+    if (ref.includes("linkedin.")) return "linkedin";
+    return "other";
+  }
+
+  function detectDeviceBucket() {
+    const w = window.innerWidth || 1024;
+    const ua = navigator.userAgent || "";
+    if (/ipad|tablet/i.test(ua) || (w >= 640 && w <= 1024 && /android|mobile/i.test(ua))) return "tablet";
+    if (/mobi|android|iphone/i.test(ua) || w < 640) return "mobile";
+    return "desktop";
+  }
+
+  function initSiteAnalytics() {
+    if (isAnalyticsIgnored()) return;
+
+    // Optional GoatCounter loader from CMS config
+    fetchJsonSafe("data/analytics-config.json").then(function (cfg) {
+      if (cfg && cfg.goatcounter_code && typeof cfg.goatcounter_code === "string") {
+        const code = cfg.goatcounter_code.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+        if (code) {
+          const s = document.createElement("script");
+          s.async = true;
+          s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+          s.src = "https://gc.zgo.at/count.js";
+          document.head.appendChild(s);
+        }
+      }
+    });
+
+    // Count overall site view + page bucket
+    counterHit("site_views");
+    if (currentPath === "" || currentPath === "index.html") counterHit("page_home");
+    else if (currentPath === "blog.html") counterHit("page_blog");
+    else if (currentPath === "about.html") counterHit("page_about");
+    else if (currentPath === "contact.html") counterHit("page_contact");
+    else if (isPostPage) counterHit("page_post");
+
+    // Once-per-session audience breakdown (language, device, theme, referrer)
+    try {
+      if (!sessionStorage.getItem("site_analytics_session_v1")) {
+        sessionStorage.setItem("site_analytics_session_v1", "1");
+        counterHit(root.lang === "fa" ? "lang_fa" : "lang_en");
+        counterHit(`dev_${detectDeviceBucket()}`);
+        counterHit(root.dataset.theme === "dark" ? "theme_dark" : "theme_light");
+        counterHit(`ref_${detectReferrerBucket()}`);
+      }
+    } catch (e) {}
   }
 
   // Hydrate CMS-managed pages dynamically from data/*.json
@@ -527,17 +636,21 @@
           ${channelLi}
           <li><span class="en"><strong>GitHub:</strong> <a href="${escapeHtml(c.github_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.github_label)}</a></span><span class="fa"><strong>گیت‌هاب:</strong> <a href="${escapeHtml(c.github_url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${escapeHtml(c.github_label)}</a></span></li>
           <li><span class="en"><strong>LinkedIn:</strong> <a href="${escapeHtml(c.linkedin_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.linkedin_label)}</a></span><span class="fa"><strong>لینکدین:</strong> <a href="${escapeHtml(c.linkedin_url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${escapeHtml(c.linkedin_label)}</a></span></li>
-          <li><span class="en"><strong>Phone:</strong> ${escapeHtml(c.phone_en)}</span><span class="fa"><strong>تلفن:</strong> <span dir="ltr">${escapeHtml(c.phone_fa)}</span></span></li>
           <li><span class="en"><strong>Location:</strong> ${escapeHtml(profile.location_full_en)}</span><span class="fa"><strong>موقعیت:</strong> ${escapeHtml(profile.location_full_fa)}</span></li>
         `;
       }
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", hydrateCmsPages);
-  } else {
+  function boot() {
     hydrateCmsPages();
+    initSiteAnalytics();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
   }
 
   window.SiteBlog = {
@@ -550,5 +663,14 @@
     translateCategory,
     getPostUrl,
     updatePostSeoMeta,
+  };
+
+  window.SiteAnalytics = {
+    namespace: ANALYTICS_NS,
+    endpoint: COUNTER_API,
+    sanitizeKey,
+    counterHit,
+    counterGet,
+    isAnalyticsIgnored,
   };
 })();

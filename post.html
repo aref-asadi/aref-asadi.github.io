@@ -37,7 +37,7 @@
     </div>
 
     <main class="pg-main">
-      <article id="single-post-container" aria-live="polite">
+      <article id="single-post-container">
         <p class="muted"><span class="en">Loading…</span><span class="fa">در حال بارگذاری…</span></p>
       </article>
     </main>
@@ -50,6 +50,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/blog-engage.js"></script>
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
@@ -85,9 +86,17 @@
             <p class="subtitle">
               <time datetime="${window.SiteBlog.escapeHtml(post.date)}">${window.SiteBlog.escapeHtml(formattedDate)}</time>
             </p>
+            <div id="post-meta-bar" class="post-meta-bar"></div>
           </header>
+          <div id="post-toc-container"></div>
           <div class="essay-body">${renderedHtml}</div>
+          <section id="post-engage-root" class="engage-box" aria-label="Post engagement"></section>
+          <nav id="post-prev-next" class="post-nav-links" aria-label="Post navigation"></nav>
         `;
+
+        if (window.BlogEngage) {
+          window.BlogEngage.mount(post.slug);
+        }
       }
 
       window.SiteBlog.fetchAllBlogPosts().then(function (posts) {
